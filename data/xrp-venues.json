@@ -2,9 +2,9 @@
   "note": "Canonical XRP-yield product list for /report/xrp-yield-ranking. This is the ALLOWLIST: the report shows exactly these products, nothing else. scripts/fetch-xrp-yield.mjs hydrates each row's live rate/TVL from its `source`: kind=defillama (poolId -> yields.llama.fi, adds 30-day history for charts), kind=spectra-pt (Spectra API fixed rate + history, matched by address), kind=portals (api.portals.fi current APY for products DeFiLlama doesn't track; needs PORTALS_API_KEY, falls back to staticApy/staticTvl), kind=none (no public rate feed yet -> rate shown as n/a, optional staticTvl). Display fields: `asset` is the clean headline for the ranking's Product column, `detail` the smaller sub-line under it, `entity` the curator/operator, `exposure` drives the single/dual split. All venues are third-party protocols, not Harvest products.",
   "venues": [
     {
-      "slug": "spectra-pt-aug-2026",
+      "slug": "spectra-pt-dec-2026",
       "asset": "stXRP",
-      "detail": "PT · Aug 2026",
+      "detail": "PT · Dec 2026",
       "symbol": "stXRP",
       "assets": [
         "stXRP"
@@ -14,16 +14,16 @@
       "chain": "Flare",
       "productType": "Fixed-Rate",
       "exposure": "single",
-      "url": "https://app.spectra.finance/fixed-rate/flare:0x22ebdb0a469a9f7ba4a287ea3c1c420762d98db9",
+      "url": "https://app.spectra.finance/markets/flare:0x1f24ec2acfda3ecdaaf84dda2d707bb23a8d4ac4",
       "source": {
         "kind": "spectra-pt",
-        "address": "0x22ebdb0a469a9f7ba4a287ea3c1c420762d98db9"
+        "address": "0x1f24ec2acfda3ecdaaf84dda2d707bb23a8d4ac4"
       }
     },
     {
-      "slug": "spectra-pt-nov-2026",
+      "slug": "spectra-pt-feb-2027",
       "asset": "stXRP",
-      "detail": "PT · Nov 2026",
+      "detail": "PT · Feb 2027",
       "symbol": "stXRP",
       "assets": [
         "stXRP"
@@ -33,10 +33,29 @@
       "chain": "Flare",
       "productType": "Fixed-Rate",
       "exposure": "single",
-      "url": "https://app.spectra.finance/fixed-rate/flare:0x966d1f376457a3aca5fbc2a6be985f6e5e7708eb",
+      "url": "https://app.spectra.finance/markets/flare:0x41095f0845af7ef7ff4a1a9588159260ef1d2dd0",
       "source": {
         "kind": "spectra-pt",
-        "address": "0x966d1f376457a3aca5fbc2a6be985f6e5e7708eb"
+        "address": "0x41095f0845af7ef7ff4a1a9588159260ef1d2dd0"
+      }
+    },
+    {
+      "slug": "spectra-pt-mar-2027",
+      "asset": "stXRP",
+      "detail": "PT · Mar 2027",
+      "symbol": "stXRP",
+      "assets": [
+        "stXRP"
+      ],
+      "platform": "Spectra",
+      "entity": "Permissionless",
+      "chain": "Flare",
+      "productType": "Fixed-Rate",
+      "exposure": "single",
+      "url": "https://app.spectra.finance/markets/flare:0xe7c867e5d2c751967da19f6b4779daa895c0ba06",
+      "source": {
+        "kind": "spectra-pt",
+        "address": "0xe7c867e5d2c751967da19f6b4779daa895c0ba06"
       }
     },
     {
@@ -59,9 +78,9 @@
       }
     },
     {
-      "slug": "spectra-pool-aug-2026",
+      "slug": "spectra-pool-dec-2026",
       "asset": "stXRP",
-      "detail": "Pool · Aug 2026",
+      "detail": "Pool · Dec 2026",
       "symbol": "stXRP",
       "assets": [
         "stXRP"
@@ -71,16 +90,16 @@
       "chain": "Flare",
       "productType": "Liquidity pool",
       "exposure": "single",
-      "url": "https://app.spectra.finance/pools/flare:0x22ebdb0a469a9f7ba4a287ea3c1c420762d98db9",
+      "url": "https://app.spectra.finance/markets/flare:0x1f24ec2acfda3ecdaaf84dda2d707bb23a8d4ac4?s=lp",
       "source": {
         "kind": "spectra-pool",
-        "address": "0x22ebdb0a469a9f7ba4a287ea3c1c420762d98db9"
+        "address": "0x1f24ec2acfda3ecdaaf84dda2d707bb23a8d4ac4"
       }
     },
     {
-      "slug": "spectra-pool-nov-2026",
+      "slug": "spectra-pool-feb-2027",
       "asset": "stXRP",
-      "detail": "Pool · Nov 2026",
+      "detail": "Pool · Feb 2027",
       "symbol": "stXRP",
       "assets": [
         "stXRP"
@@ -90,10 +109,29 @@
       "chain": "Flare",
       "productType": "Liquidity pool",
       "exposure": "single",
-      "url": "https://app.spectra.finance/pools/flare:0x966d1f376457a3aca5fbc2a6be985f6e5e7708eb",
+      "url": "https://app.spectra.finance/markets/flare:0x41095f0845af7ef7ff4a1a9588159260ef1d2dd0?s=lp",
       "source": {
         "kind": "spectra-pool",
-        "address": "0x966d1f376457a3aca5fbc2a6be985f6e5e7708eb"
+        "address": "0x41095f0845af7ef7ff4a1a9588159260ef1d2dd0"
+      }
+    },
+    {
+      "slug": "spectra-pool-mar-2027",
+      "asset": "stXRP",
+      "detail": "Pool · Mar 2027",
+      "symbol": "stXRP",
+      "assets": [
+        "stXRP"
+      ],
+      "platform": "Spectra",
+      "entity": "Permissionless",
+      "chain": "Flare",
+      "productType": "Liquidity pool",
+      "exposure": "single",
+      "url": "https://app.spectra.finance/markets/flare:0xe7c867e5d2c751967da19f6b4779daa895c0ba06?s=lp",
+      "source": {
+        "kind": "spectra-pool",
+        "address": "0xe7c867e5d2c751967da19f6b4779daa895c0ba06"
       }
     },
     {

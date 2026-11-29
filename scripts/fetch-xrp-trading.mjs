@@ -115,6 +115,18 @@ const EXPIRED_STXRP_POOLS = [
     maturity: Math.floor(Date.UTC(2026, 5, 4) / 1000), // PT-stXRP 2026/06/04
     ibt: "stXRP",
   },
+  {
+    pool: "0x22ebdb0a469a9f7ba4a287ea3c1c420762d98db9",
+    yt: "0x772c974ff4f947f490627b6668450d3a6e0564e7",
+    maturity: 1787788803, // PT-stXRP 2026/08/27
+    ibt: "stXRP",
+  },
+  {
+    pool: "0x966d1f376457a3aca5fbc2a6be985f6e5e7708eb",
+    yt: "0x0bb1344e88effeb34e4b15013f99e3bd1542ab41",
+    maturity: 1795651204, // PT-stXRP 2026/11/26
+    ibt: "stXRP",
+  },
 ];
 const activePools = new Set(activeMarkets.map((m) => m.pool));
 const xrpMarkets = [
