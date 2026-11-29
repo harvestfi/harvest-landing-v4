@@ -1804,9 +1804,9 @@ export default function XrpYieldRankingPage() {
                       ))}
                     </div>
                     <p className="rp-source-note">
-                      Both maturities opened near {pct(ptOpenHi)} and have eased
-                      into the low single digits since, a gentle downtrend as
-                      early demand settled. The top fixed rate now sits around{" "}
+                      As of {updated}, both maturities have eased into the low
+                      single digits from an opening rate near {pct(ptOpenHi)}, a
+                      gentle downtrend as early demand settled. The top fixed rate now sits around{" "}
                       {pct(ptNowHi)}, still competitive with the single-sided
                       field, and the two Spectra pools together held {usd(ptTvl)} as of {updated}{" "}
                       in liquidity.
