@@ -335,7 +335,7 @@ export default function XrpYieldRankingPage() {
   // Hero hook: the rank-1 single-sided product — the highest-rate one-sided
   // position (no impermanent loss), whatever it currently is. Pools arrive
   // rate-sorted, so the first non-dual with a live rate is the top of the
-  // single-exposure table (today the stXRP PT · Nov 2026).
+  // single-exposure table.
   const featured =
     pools.find((p) => !isDual(p) && !p.rateNa) ??
     pools.find((p) => !isDual(p)) ??
@@ -422,8 +422,15 @@ export default function XrpYieldRankingPage() {
   const PT_RATE_CEILING = 60;
   const PT_TAIL_DAYS = 10;
   const dayNum = (d: string) => Date.parse(`${d}T00:00:00Z`);
+  // Live maturities get a lower bar: a fresh market has had little time to
+  // build volume, and without it the chart would show only matured lines.
+  const PT_OVERLAY_MIN_VOL_LIVE = 100_000;
   const ptOverlay = (data.yieldTrading?.markets ?? [])
-    .filter((m) => m.buyUsd + m.sellUsd >= PT_OVERLAY_MIN_VOL)
+    .filter(
+      (m) =>
+        m.buyUsd + m.sellUsd >=
+        (m.expired ? PT_OVERLAY_MIN_VOL : PT_OVERLAY_MIN_VOL_LIVE),
+    )
     .map((m) => {
       const matMs = m.maturityDate ? dayNum(m.maturityDate) : null;
       return {
@@ -439,7 +446,7 @@ export default function XrpYieldRankingPage() {
         }),
       };
     })
-    .filter((s) => s.points.length >= 8)
+    .filter((s) => s.points.length >= 5)
     .sort((a, b) => ((a.maturityDate ?? "") < (b.maturityDate ?? "") ? -1 : 1));
 
   // Early-answer snippet inputs: the top rate among non-PT single-exposure
@@ -949,7 +956,7 @@ export default function XrpYieldRankingPage() {
         apy30d: featured.apyMean30d ?? 0,
         tvl: featured.tvlUsd,
         // Real PT rate history drives the card's bars so it mirrors the
-        // stXRP PT · Aug 2026 opportunity, not a decorative series.
+        // featured opportunity, not a decorative series.
         apySpark:
           rateHist(featured).length >= 2
             ? rateHist(featured).map((h) => h.apy)
@@ -1774,8 +1781,9 @@ export default function XrpYieldRankingPage() {
                         <strong>latest</strong> reading, so it can differ
                         slightly from the ranking table above, which sorts on the
                         30-day average. Only markets that carried real volume are
-                        overlaid; the thinnest maturities are left out. The two
-                        live Spectra PTs together held {usd(ptTvl)} in liquidity as of {updated}.
+                        overlaid; the thinnest maturities are left out. The{" "}
+                        {ptRows.length === 1 ? "live Spectra PT" : `${ptRows.length} live Spectra PTs`}{" "}
+                        together held {usd(ptTvl)} in liquidity as of {updated}.
                         The maturity table below covers every market over its full
                         life.
                       </p>
@@ -1804,12 +1812,12 @@ export default function XrpYieldRankingPage() {
                       ))}
                     </div>
                     <p className="rp-source-note">
-                      As of {updated}, both maturities have eased into the low
-                      single digits from an opening rate near {pct(ptOpenHi)}, a
-                      gentle downtrend as early demand settled. The top fixed rate now sits around{" "}
-                      {pct(ptNowHi)}, still competitive with the single-sided
-                      field, and the two Spectra pools together held {usd(ptTvl)} as of {updated}{" "}
-                      in liquidity.
+                      As of {updated}, the highest opening rate across the{" "}
+                      {ptRows.length === 1 ? "charted maturity" : `${ptRows.length} charted maturities`}{" "}
+                      was {pct(ptOpenHi)}, and the top fixed rate on offer was{" "}
+                      {pct(ptNowHi)}. The{" "}
+                      {ptRows.length === 1 ? "Spectra pool" : `${ptRows.length} Spectra pools`}{" "}
+                      together held {usd(ptTvl)} in liquidity as of {updated}.
                     </p>
                   </>
                 )}

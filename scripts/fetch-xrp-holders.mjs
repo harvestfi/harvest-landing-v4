@@ -38,10 +38,12 @@ const HOLDER_TOKEN = {
   "upshift-earnxrp": "0xe533e447fd7720b2f8654da2b1953efa06b60bfa", // earnXRP vault
   "upshift-mxrpy": "0x36f236af59cb279bab884e464ef1bc23c7b1a115", // MXRPY vault
   "superform-bizfxrp": "0x34f90dfa0f1b2f691ee3a3a87954f8d282193c16", // bizFXRP vault
-  "spectra-pt-aug-2026": "0x91bada8de2119aaab49bf1d5e3daafd707b088a6", // PT token
-  "spectra-pt-nov-2026": "0xa7cb1fa9aab0157f0380b29e48dfe2b305171181", // PT token
-  "spectra-pool-aug-2026": "0x22ebdb0a469a9f7ba4a287ea3c1c420762d98db9", // LP token
-  "spectra-pool-nov-2026": "0x966d1f376457a3aca5fbc2a6be985f6e5e7708eb", // LP token
+  "spectra-pt-dec-2026": "0x60b2fdbe6c56c9cacb4c4093c95d26a20a05449b", // PT-stXRP(FXRP)-2026/12/31
+  "spectra-pt-feb-2027": "0x5d7e27a363bdb8b4255bfe730890485461f04797", // PT-stXRP(FXRP)-2027/02/19
+  "spectra-pt-mar-2027": "0xead511d637634c2dab091235dcde507f7fd0bda9", // PT-stXRP(FXRP)-2027/03/31
+  "spectra-pool-dec-2026": "0x1f24ec2acfda3ecdaaf84dda2d707bb23a8d4ac4", // LP token
+  "spectra-pool-feb-2027": "0x41095f0845af7ef7ff4a1a9588159260ef1d2dd0", // LP token
+  "spectra-pool-mar-2027": "0xe7c867e5d2c751967da19f6b4779daa895c0ba06", // LP token
   "spectra-metavault-fxrp": "0x6420a613e936602ca3f1ad5680b3f4d47d473bf1", // Gami Labs MetaVault token (user-provided)
   "kinetic-fxrp": "0xd1b7a5efa9bd88f291f7a4563a8f6185c0249cb3", // isoFXRP lending receipt (Kinetic docs)
   "mystic-vault": "0x53184adabf312b490bf1ebcfdc896feff6019a14", // csXRP vault
