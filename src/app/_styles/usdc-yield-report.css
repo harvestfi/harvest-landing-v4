@@ -430,3 +430,57 @@
 @media (max-width: 720px) {
   .uni-hub-test.uh-page.ae.ld.uyr .rk-table tbody :is(th, td) { padding-top: 12px !important; padding-bottom: 12px !important; }
 }
+
+/* ---- "You are leaving Harvest", final: centred in the viewport, on the page's own
+   surface colours in both themes (the site's resets otherwise pin a dialog top-left). ---- */
+.uyr dialog.uyr-leave {
+  position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100vh - 32px);
+  width: min(440px, calc(100vw - 32px)); padding: 0; overflow: auto;
+  border: 1px solid var(--ld-line-2, #dedee6); border-radius: 16px;
+  background: var(--ld-bg, #fff); color: var(--ld-text, #404146);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, .28);
+}
+:root[data-theme="dark"] .uyr dialog.uyr-leave { background: var(--ld-soft, #232325); box-shadow: 0 24px 64px rgba(0, 0, 0, .6); }
+.uyr dialog.uyr-leave::backdrop { background: rgba(10, 10, 12, .55); backdrop-filter: blur(2px); }
+.uyr .uyr-leave-in { padding: 24px 24px 20px; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-leave h2 {
+  margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -.2px; color: var(--ld-ink, #18191e);
+}
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-leave p { margin: 8px 0 0; font-size: 14px; line-height: 22px; color: var(--ld-muted, #727377); }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-leave p strong { color: var(--ld-ink, #18191e); font-weight: 600; overflow-wrap: anywhere; }
+.uyr .uyr-leave-act { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.uyr .uyr-leave-act :is(button, a) {
+  all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 16px; border-radius: 10px; font-size: 14px; line-height: 20px; font-weight: 500;
+}
+.uyr .uyr-leave-stay { border: 1px solid var(--ld-line-2, #dedee6); color: var(--ld-ink, #18191e); background: transparent; }
+.uyr .uyr-leave-stay:hover { background: var(--ld-soft, #f4f6fa); }
+:root[data-theme="dark"] .uyr .uyr-leave-stay:hover { background: var(--ld-bg, #1b1b1d); }
+.uyr .uyr-leave-go { background: var(--ld-primary, #4469fc); color: #fff; border: 1px solid transparent; }
+.uyr .uyr-leave-go:hover { filter: brightness(1.08); }
+.uyr .uyr-leave-act :is(button, a):focus-visible { box-shadow: 0 0 0 2px var(--ld-primary, #4469fc); }
+@media (max-width: 480px) {
+  .uyr .uyr-leave-act { flex-direction: column-reverse; }
+  .uyr .uyr-leave-act :is(button, a) { justify-content: center; }
+}
+/* Button colours above the reset (which has higher specificity) and the article's link style. */
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-leave-act .uyr-leave-go {
+  background: var(--ld-primary, #4469fc); color: #fff; border: 1px solid transparent; text-decoration: none; font-weight: 600;
+}
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-leave-act .uyr-leave-stay {
+  border: 1px solid var(--ld-line-2, #dedee6); color: var(--ld-ink, #18191e); background: transparent;
+}
+
+/* ---- /research: list of editions ---- */
+.uni-hub-test.uh-page.ae.ld.uyr .uh-block .uyr-editions { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.uni-hub-test.uh-page.ae.ld.uyr .uh-block .uyr-editions li { margin: 0; padding: 0; }
+.uni-hub-test.uh-page.ae.ld.uyr .uh-block .uyr-editions li::before { content: none; display: none; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-edition {
+  display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border-radius: 14px;
+  border: 1px solid var(--ld-line-2, #dedee6); background: var(--ld-bg, #fff); text-decoration: none !important;
+}
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-edition:hover { border-color: var(--ld-primary, #4469fc); }
+.uyr .uyr-edition-ico { flex: none; margin-top: 2px; }
+.uyr .uyr-edition-txt { display: grid; gap: 3px; min-width: 0; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-edition-t { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--ld-ink, #18191e); }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-edition-s { font-size: 13.5px; line-height: 20px; color: var(--ld-muted, #727377); }

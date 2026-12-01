@@ -16,16 +16,34 @@
 import type { Metadata } from "next";
 import { SharePriceChart } from "@/components/share-price-chart";
 import { LeaveGuard } from "@/components/leave-guard";
-import { REPORT_PATH } from "@/lib/usdc-yield-report";
+import { REPORTS } from "@/lib/yield-report";
+
+const REPORT_PATH = REPORTS.usdc.path;
 import { articleSchema, breadcrumbSchema, reportDatasetSchema } from "@/lib/jsonld";
 import { VaultContracts } from "@/components/vault-contracts";
-import fs from "node:fs";
-import path from "node:path";
 import Link from "next/link";
 import { SITE_NAME, SITE_URL } from "@/lib/constants";
-import { AssetIcon, ChainIcon } from "@/components/token-icons";
-import { RankTable } from "@/components/rank-table";
-import type { EdRow } from "@/lib/editorial-hub";
+import { AssetIcon } from "@/components/token-icons";
+import {
+  type Apy,
+  type Vault,
+  Block,
+  Conclusion,
+  Prod,
+  RkCard,
+  VaultRanking,
+  by30,
+  dayLabel,
+  explorer,
+  list,
+  loadReport as loadFile,
+  median,
+  monthLabel,
+  pct,
+  product as productFor,
+  real,
+  usd,
+} from "@/components/yield-report-ui";
 import { HomeCrumb } from "@/components/home-crumb";
 import { DocsRails } from "@/components/editorial-hub";
 import "../../_styles/asset-hub.css";
@@ -37,70 +55,9 @@ import "../../_styles/usdc-yield-report.css";
 const URL = `${SITE_URL}${REPORT_PATH}`;
 const APP_URL = "https://app.harvest.finance/?search=usdc&asset=singlestakes";
 
-type Apy = { d7?: number; d30?: number; d90?: number };
-type Vault = {
-  name: string;
-  venue: string;
-  chain: string;
-  curator?: string;
-  address: string;
-  tvl_usd_now?: number;
-  realized_apy: Apy;
-  /** Same, with a one-off share-price jump removed (not recurring yield). */
-  realized_apy_ex_step?: Apy;
-  rolling7d?: { min?: number; median?: number; max?: number };
-  merkl?: { had_rewards_in_period?: boolean };
-  merkl_tokens: string[];
-  merkl_in_share_price: boolean;
-  /** Highest-APR reward campaign that overlapped the period. */
-  merkl_peak?: { apr: number; start: string; end: string; token?: string };
-  rewardEligibility?: string;
-  tier: "core" | "smaller" | "utilization" | "credit";
-  /** Credit vaults: what the vault is, and how withdrawals work. */
-  structure?: string;
-  exit?: string;
-  exitShort?: string;
-  utilRange?: string;
-  rateSource?: string;
-  withdrawal?: string;
-  note?: string;
-  series: [string, number][];
-};
-type Report = {
-  period: { start: string; end: string; days: number };
-  asOf: string;
-  asOfIso: string;
-  venues: string[];
-  chains: string[];
-  tvlFloorUsd: number;
-  vaults: Vault[];
-};
-
-function loadReport(): Report {
-  const p = path.join(process.cwd(), "data", "usdc-yield-report.json");
-  return JSON.parse(fs.readFileSync(p, "utf8"));
-}
-
-/** "2026-11-23" -> "November 2026". UTC so the month never shifts by timezone. */
-const monthLabel = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
-const dayLabel = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "UTC" });
-
-/** Realized APY the report uses: excludes one-off jumps where the research flagged them. */
-const real = (x: Vault, k: keyof Apy) => x.realized_apy_ex_step?.[k] ?? x.realized_apy[k];
-/** What the venue shows a depositor. Harvest shows a 30-day average beside the live rate; use that, it is the figure comparable to realized 30d. */
-
-const pct = (x?: number) => (x == null ? "–" : `${x.toFixed(2)}%`);
-const usd = (x?: number) =>
-  x == null ? "–" : x >= 1e9 ? `$${(x / 1e9).toFixed(2)}B` : x >= 1e6 ? `$${(x / 1e6).toFixed(1)}M` : `$${Math.round(x / 1e3)}K`;
-const median = (a: number[]) => {
-  const s = [...a].sort((x, y) => x - y);
-  const m = s.length >> 1;
-  return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : NaN;
-};
-// A monthly report ranks by the month: realized 30d first, 90d as context.
-const by30 = (a: Vault, b: Vault) => (real(b, "d30") ?? -1) - (real(a, "d30") ?? -1);
+const ASSET = "USDC";
+const loadReport = () => loadFile("usdc-yield-report.json");
+const product = (v: Vault) => productFor(v, ASSET);
 
 const TOC: [string, string][] = [
   ["summary", "Summary"],
@@ -138,206 +95,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function Block({
-  id,
-  eyebrow,
-  title,
-  lead,
-  asOf,
-  children,
-}: {
-  id: string;
-  eyebrow: string;
-  title: string;
-  /** One short paragraph, or several: no paragraph should run past three lines. */
-  lead?: string | string[];
-  asOf?: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <section className="uh-block" aria-labelledby={id}>
-      <p className="rp-eyebrow" data-dateline={asOf ? "" : undefined}>
-        {eyebrow}
-        {asOf && (
-          <>
-            <span className="uh-eyebrow-sep" aria-hidden="true"> · </span>
-            <span className="uh-eyebrow-date">{asOf}</span>
-          </>
-        )}
-      </p>
-      <h2 id={id}>{title}</h2>
-      {(Array.isArray(lead) ? lead : lead ? [lead] : []).map((t) => (
-        <p className="uh-lead" key={t}>
-          {t}
-        </p>
-      ))}
-      {children}
-    </section>
-  );
-}
-
-const EXPLORER: Record<string, string> = {
-  Ethereum: "https://etherscan.io/address/",
-  Base: "https://basescan.org/address/",
-  Arbitrum: "https://arbiscan.io/address/",
-  Monad: "https://monadscan.com/address/",
-};
-const explorer = (v: Vault) => (EXPLORER[v.chain] ?? EXPLORER.Ethereum) + v.address;
-
-/** The vault's own page on its platform's app: where a row click goes. */
-const AAVE_USDC: Record<string, string> = {
-  Ethereum: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-  Base: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
-  Arbitrum: "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-};
-const aaveMarket = (v: Vault) =>
-  /horizon/i.test(v.name) ? "proto_horizon_v3"
-  : /prime/i.test(v.name) ? "proto_lido_v3"
-  : v.chain === "Base" ? "proto_base_v3"
-  : v.chain === "Arbitrum" ? "proto_arbitrum_v3"
-  : "proto_mainnet_v3";
-const product = (v: Vault) => {
-  const net = v.chain.toLowerCase();
-  if (v.venue === "Morpho") return `https://app.morpho.org/${net}/vault/${v.address}`;
-  if (v.venue.startsWith("Aave"))
-    return `https://app.aave.com/reserve-overview/?underlyingAsset=${AAVE_USDC[v.chain] ?? AAVE_USDC.Ethereum}&marketName=${aaveMarket(v)}`;
-  if (v.venue.startsWith("Euler")) return `https://app.euler.finance/vault/${v.address}?network=${net}`;
-  if (v.venue === "IPOR Fusion") return `https://app.ipor.io/fusion/${net}/${v.address.toLowerCase()}`;
-  if (v.venue === "Accountable") return "https://yield.accountable.capital/";
-  if (v.venue === "Harvest") return `https://app.harvest.finance/${net}/${v.address}`;
-  return explorer(v);
-};
-
-/** The takeaway box under a ranking: a headline sentence, then statements that
- *  each name their subject and figure, so any one can be quoted alone. */
-function Conclusion({ big, points }: { big: React.ReactNode; points: React.ReactNode[] }) {
-  return (
-    <aside className="uyr-conclusion" aria-label="Conclusion">
-      <p className="uyr-conclusion-k">Conclusion</p>
-      <p className="uyr-conclusion-big">{big}</p>
-      <ul className="uyr-conclusion-list">
-        {points.map((p, i) => (
-          <li key={i}>{p}</li>
-        ))}
-      </ul>
-    </aside>
-  );
-}
-
-/** A vault as a hub ranking row: realized 30d in the main column, 90d beside it. */
-const toRow = (v: Vault): EdRow => ({
-  slug: v.address.toLowerCase(),
-  name: v.name,
-  chain: v.chain,
-  venue: `${v.venue} · ${usd(v.tvl_usd_now)} TVL`,
-  token: "USDC",
-  apy: real(v, "d30") ?? 0,
-  apy30: real(v, "d90") ?? null,
-  tvl: v.tvl_usd_now ?? 0,
-  thin: false,
-  appUrl: product(v),
-  href: product(v),
-});
-
-/** The hub ranking card, unchanged, with the report's column names. */
-function VaultRanking({ rows, title }: { rows: Vault[]; title: string }) {
-  return (
-    <RankTable
-      rows={rows.map(toRow)}
-      title={title}
-      icon={{ asset: "USDC" }}
-      floorLabel=""
-      appUrl=""
-      cta={null}
-      note={false}
-      tvl={false}
-      labels={{ name: "Vault", apy: "30d realized", apy30: "90d realized" }}
-    />
-  );
-}
-
-/** The product cell from the hub ranking (USDC tile with chain badge, name, "chain · venue"). */
-function Prod({ v, sub }: { v: Vault; sub?: string }) {
-  return (
-    <span className="rk-prod">
-      <span className="rk-tile" aria-hidden="true">
-        <AssetIcon asset="USDC" size={20} decorative />
-        <span className="rk-tile-chain">
-          <ChainIcon chain={v.chain} size={11} decorative />
-        </span>
-      </span>
-      <span className="rk-prod-txt">
-        <a href={product(v)} className="rk-name" title={v.name} target="_blank" rel="noopener noreferrer">
-          {v.name}
-        </a>
-        <span className="rk-sub">{sub ?? `${v.chain} · ${v.venue} · ${usd(v.tvl_usd_now)} TVL`}</span>
-      </span>
-    </span>
-  );
-}
-
-/** Static table in the hub ranking card's frame, for the report's other views. */
-function RkCard({
-  title,
-  cols,
-  rows,
-}: {
-  title: string;
-  /** First column is the product cell; the rest are numbers unless `text`. */
-  cols: { label: string; text?: boolean; main?: boolean }[];
-  rows: { key: string; cells: React.ReactNode[] }[];
-}) {
-  return (
-    <div className="rk">
-      <div className="rk-bar">
-        <p className="rk-title">
-          <span className="rk-title-ico" aria-hidden="true">
-            <AssetIcon asset="USDC" size={18} decorative />
-          </span>
-          <span>{title}</span>
-        </p>
-      </div>
-      <div className="rk-scroll">
-        <table className="rk-table">
-          <thead>
-            <tr>
-              {cols.map((c, i) => (
-                <th
-                  key={c.label}
-                  scope="col"
-                  className={i === 0 ? "rk-c-name" : c.text ? "uyr-c-text" : c.main ? "rk-num rk-c-apy" : "rk-num rk-c-tvl"}
-                >
-                  <span className="rk-sort uyr-static">{c.label}</span>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.key} className="rk-row" data-rowlink="">
-                {r.cells.map((cell, i) =>
-                  i === 0 ? (
-                    <th key={i} scope="row" className="rk-c-name">
-                      {cell}
-                    </th>
-                  ) : (
-                    <td
-                      key={i}
-                      className={cols[i].text ? "uyr-c-text" : cols[i].main ? "rk-num rk-c-apy" : "rk-num rk-c-tvl"}
-                    >
-                      {cols[i].main ? <strong>{cell}</strong> : cell}
-                    </td>
-                  ),
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-}
-
 export default function UsdcYieldReportPage() {
   const r = loadReport();
   const all = [...r.vaults].sort(by30);
@@ -356,7 +113,6 @@ export default function UsdcYieldReportPage() {
     : null;
   // Lending vaults only: credit vaults are reported in their own section.
   const lending = all.filter((v) => v.tier !== "credit");
-  const list = (xs: string[]) => xs.join(", ").replace(/, ([^,]*)$/, " and $1");
   const platforms = list(r.venues.map((x) => x.replace(/ v\d$/, "")));
   const floor = "$" + `${Math.round(r.tvlFloorUsd / 1e6)}M`;
   const period = `${dayLabel(r.period.start)} to ${dayLabel(r.period.end)}, 2026`;
@@ -426,7 +182,9 @@ export default function UsdcYieldReportPage() {
     findings.push({
       label: "Highest rate + Merkl",
       name: rewardTop.name,
-      rate: `${pct(real(rewardTop, "d30"))} avg APY + ${p.apr}% ${p.token} peak`,
+      // Realized APY and the campaign's peak APR are different measures, so they
+      // sit side by side and are never added together.
+      rate: `${pct(real(rewardTop, "d30"))} realized APY + up to ${+p.apr.toFixed(2)}% ${p.token} peak APR (${Math.round((Date.parse(p.end) - Date.parse(p.start)) / 864e5)}-day Merkl campaign)`,
       tail: tail(where(rewardTop), rewardTop.rewardEligibility),
     });
   }
@@ -545,6 +303,7 @@ export default function UsdcYieldReportPage() {
       url: URL,
       datePublished: r.asOfIso,
       dateModified: r.asOfIso,
+      image: `${URL}/opengraph-image`,
     }),
     reportDatasetSchema({
       name: `USDC vault realized yield, ${month}`,
@@ -632,7 +391,7 @@ export default function UsdcYieldReportPage() {
           {findings.map((f) => (
             <li key={f.label}>
               <span className="uyr-k">{f.label}:</span>{" "}
-              {f.rate.split(/(\d[\d.]*%)/).map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t))}, {f.name}{" "}
+              {f.rate.split(/(\d[\d.]*%)/).map((t, i) => (i === 1 ? <strong key={i}>{t}</strong> : t))}, {f.name}{" "}
               {f.tail ? <span className="uyr-tail">({f.tail})</span> : null}
             </li>
           ))}
@@ -658,7 +417,7 @@ export default function UsdcYieldReportPage() {
           ]
         }
       >
-        {has ? <VaultRanking rows={core} title={`USDC vaults above ${floor}`} /> : null}
+        {has ? <VaultRanking asset={ASSET} rows={core} title={`USDC vaults above ${floor}`} /> : null}
         {has ? (
           <Conclusion
             big={<>The average USDC lending rate across the largest vaults was <strong>{pct(avg30)}</strong> over the 30 days to {until}.</>}
@@ -694,7 +453,7 @@ export default function UsdcYieldReportPage() {
           ]
         }
       >
-        {has && <VaultRanking rows={smaller} title={`USDC vaults under ${floor}`} />}
+        {has && <VaultRanking asset={ASSET} rows={smaller} title={`USDC vaults under ${floor}`} />}
         {has && small30.length ? (
           <Conclusion
             big={<>Smaller USDC vaults paid a median of <strong>{pct(smallMed)}</strong> over the 30 days to {until}, {Math.abs(smallMed - avg30).toFixed(1)} points {smallMed >= avg30 ? "above" : "below"} the large-vault average.</>}
@@ -732,11 +491,12 @@ export default function UsdcYieldReportPage() {
         }
       >
         <RkCard
+          asset={ASSET}
           title="Utilization-risk vaults"
           cols={[{ label: "Vault" }, { label: "30d realized", main: true }, { label: "Utilization", text: true }]}
           rows={util.map((v) => ({
             key: v.address,
-            cells: [<Prod key="p" v={v} />, pct(real(v, "d30")), v.utilRange ?? "–"],
+            cells: [<Prod asset={ASSET} key="p" v={v} />, pct(real(v, "d30")), v.utilRange ?? "–"],
           }))}
         />
         <Conclusion
@@ -767,11 +527,12 @@ export default function UsdcYieldReportPage() {
           ]}
         >
           <RkCard
+          asset={ASSET}
             title="Credit vaults"
             cols={[{ label: "Vault" }, { label: "30d realized", main: true }, { label: "Withdrawal", text: true }]}
             rows={credit.map((v) => ({
               key: v.address,
-              cells: [<Prod key="p" v={v} />, pct(real(v, "d30")), v.exitShort ?? "Queue"],
+              cells: [<Prod asset={ASSET} key="p" v={v} />, pct(real(v, "d30")), v.exitShort ?? "Queue"],
             }))}
           />
           <Conclusion
@@ -804,12 +565,13 @@ export default function UsdcYieldReportPage() {
         }
       >
         <RkCard
+          asset={ASSET}
           title="Vaults with reward campaigns"
           cols={[{ label: "Vault" }, { label: "Peak APR", main: true }, { label: "Reward", text: true }]}
           rows={rewarded.map((v) => ({
             key: v.address,
             cells: [
-              <Prod key="p" v={v} />,
+              <Prod asset={ASSET} key="p" v={v} />,
               v.merkl_peak ? `${v.merkl_peak.apr}%` : "–",
               v.merkl_tokens.filter((x) => !/points/i.test(x)).join(", ") || "–",
             ],
@@ -849,6 +611,7 @@ export default function UsdcYieldReportPage() {
         }
       >
         <RkCard
+          asset={ASSET}
           title="By platform"
           cols={[{ label: "Platform" }, { label: "Median 30d", main: true }, { label: "Range 30d" }]}
           rows={venueRows.map((v) => ({
@@ -985,8 +748,9 @@ export default function UsdcYieldReportPage() {
           <Link href="/methodology">methodology</Link> and the <Link href="/risk-framework">risk framework</Link>.
         </p>
         <p>
-          Data read to {until}. The report is updated monthly, and each edition keeps its own address. To report an
-          error, use the <Link href="/contact">contact page</Link>.
+          Data read to {until}. The report is updated monthly, and each edition keeps its own address; all editions
+          are listed on <Link href="/research">Research</Link>. To report an error, use the{" "}
+          <Link href="/contact">contact page</Link>.
         </p>
         <p>
           Cite as: Harvest Finance, &ldquo;USDC Yield Report - {month} Ranking&rdquo;, {URL}. The data is free to

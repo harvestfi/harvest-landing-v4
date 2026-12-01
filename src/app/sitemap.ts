@@ -7,11 +7,25 @@ import { LIVE_PLATFORM_SLUGS } from "@/lib/platforms";
 import { getDocsPages } from "@/lib/docs";
 import { getSiteFacts } from "@/lib/site-facts";
 import { loadStockData } from "@/lib/tokenized-stocks";
-import { reportMeta } from "@/lib/usdc-yield-report";
+import { REPORTS, reportMeta } from "@/lib/yield-report";
+import fs from "node:fs";
+import path from "node:path";
 
 export const dynamic = "force-static";
 
 const ASSET_HUBS = ["usdc", "usdt", "btc", "eth"];
+
+// Monthly yield reports whose data file is present: a report is listed once its data lands.
+function yieldReports() {
+  return Object.values(REPORTS)
+    .filter((c) => fs.existsSync(path.join(process.cwd(), "data", c.dataFile)))
+    .map((c) => ({
+      url: `${SITE_URL}${c.path}`,
+      lastModified: new Date(reportMeta(c).asOfIso),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }));
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const vaults = await getVaults();
@@ -141,12 +155,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "daily" as const,
       priority: 0.9,
     },
-    // A dated edition: it changes only when its data is re-read.
+    // Dated editions: each changes only when its data is re-read.
+    ...yieldReports(),
+    // The list of editions changes when a new edition lands.
     {
-      url: `${SITE_URL}${reportMeta().path}`,
-      lastModified: new Date(reportMeta().asOfIso),
+      url: `${SITE_URL}/research`,
+      lastModified: new Date(Math.max(...yieldReports().map((r) => r.lastModified.getTime()), 0)),
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: 0.7,
     },
     ...assetHubPages,
     ...networkHubPages,

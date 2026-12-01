@@ -105,6 +105,8 @@ export const metadata: Metadata = {
 const ORGANIZATION_JSONLD = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  // Stable entity id: report and dataset schemas point their publisher here.
+  "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/icon.png`,

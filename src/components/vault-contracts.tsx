@@ -8,7 +8,7 @@ import { AssetIcon, ChainIcon } from "@/components/token-icons";
 
 export type ContractRow = { address: string; name: string; chain: string; venue: string; href: string; explorer: string };
 
-export function VaultContracts({ rows, title }: { rows: ContractRow[]; title: string }) {
+export function VaultContracts({ rows, title, asset = "USDC" }: { rows: ContractRow[]; title: string; asset?: string }) {
   const [copied, setCopied] = useState<string | null>(null);
   const copy = async (address: string) => {
     try {
@@ -25,7 +25,7 @@ export function VaultContracts({ rows, title }: { rows: ContractRow[]; title: st
       <div className="rk-bar">
         <p className="rk-title">
           <span className="rk-title-ico" aria-hidden="true">
-            <AssetIcon asset="USDC" size={18} decorative />
+            <AssetIcon asset={asset} size={18} decorative />
           </span>
           <span>{title}</span>
         </p>
@@ -34,7 +34,7 @@ export function VaultContracts({ rows, title }: { rows: ContractRow[]; title: st
         {rows.map((r) => (
           <li key={r.address}>
             <span className="rk-tile" aria-hidden="true">
-              <AssetIcon asset="USDC" size={20} decorative />
+              <AssetIcon asset={asset} size={20} decorative />
               <span className="rk-tile-chain">
                 <ChainIcon chain={r.chain} size={11} decorative />
               </span>
