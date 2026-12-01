@@ -37,6 +37,7 @@ export function webPageSchema(vault: YieldVault): object {
     isBasedOn: `${SITE_URL}/methodology`,
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
@@ -62,11 +63,13 @@ export function financialProductSchema(vault: YieldVault): object {
     inLanguage: "en",
     provider: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
     brand: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
@@ -183,6 +186,7 @@ export function reportWebPageSchema(o: {
     isBasedOn: `${SITE_URL}/methodology`,
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
@@ -217,11 +221,13 @@ export function reportDatasetSchema(o: {
     url: o.url,
     creator: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
@@ -251,6 +257,7 @@ export function articleSchema({
   dateModified,
   datePublished,
   author,
+  image,
 }: {
   title: string;
   description: string;
@@ -258,6 +265,8 @@ export function articleSchema({
   dateModified: string;
   datePublished: string;
   author?: { name: string; url: string };
+  /** Lead image (the page's OG card); Google recommends one for Article results. */
+  image?: string;
 }): object {
   return {
     "@context": "https://schema.org",
@@ -265,6 +274,7 @@ export function articleSchema({
     headline: title,
     description,
     url,
+    ...(image ? { image } : {}),
     datePublished,
     dateModified,
     author: author
@@ -274,17 +284,20 @@ export function articleSchema({
           url: author.url,
           parentOrganization: {
             "@type": "Organization",
+            "@id": `${SITE_URL}/#organization`,
             name: SITE_NAME,
             url: SITE_URL,
           },
         }
       : {
           "@type": "Organization",
+          "@id": `${SITE_URL}/#organization`,
           name: SITE_NAME,
           url: SITE_URL,
         },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
@@ -341,6 +354,7 @@ export function datasetSchema(
     url: `${SITE_URL}/${vault.slug}#history`,
     creator: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
@@ -353,6 +367,7 @@ export function datasetSchema(
     citation: `Harvest Finance on-chain yield index. "${vault.productName} historical APY, TVL and share-price data." ${SITE_URL}/${vault.slug}. Indexed from on-chain vault-contract events; methodology at ${SITE_URL}/methodology.`,
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },

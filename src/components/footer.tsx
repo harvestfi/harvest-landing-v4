@@ -42,6 +42,7 @@ const REPORTS = [
   { label: "XRP Staking", href: "/report/xrp-yield-ranking" },
   { label: "Tokenized Stocks Yield", href: "/yield-on-tokenized-stocks" },
   { label: "USDC Yield Report", href: "/research/usdc-yield-report-november-2026" },
+  { label: "ETH Yield Report", href: "/research/eth-yield-report-november-2026" },
 ];
 
 // Legitimacy-signal pages.
