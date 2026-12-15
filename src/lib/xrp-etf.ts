@@ -53,6 +53,22 @@ export const usdShort = (x: number) => {
   const s = a >= 1e9 ? `$${(a / 1e9).toFixed(2)}B` : a >= 1e6 ? `$${(a / 1e6).toFixed(1)}M` : a >= 1e3 ? `$${Math.round(a / 1e3)}K` : `$${Math.round(a)}`;
   return x < 0 ? `-${s}` : s;
 };
+/** Which funds the latest daily flow covers: a fund that has not published for that day is left out, never counted as $0. */
+export const flowScope = (d: XrpEtfData): string => {
+  const n = Object.keys(d.reported?.perEtf ?? {}).length;
+  const all = d.etfs.length;
+  return n >= all ? `the ${all} US spot XRP ETFs` : `the ${n} of ${all} US spot XRP ETFs that have published that day`;
+};
+
+/** One sentence on the latest daily net flow, worded for inflow, outflow or none. */
+export const flowSentence = (d: XrpEtfData, money: (x: number) => string, day: (iso: string) => string): string | null => {
+  const r = d.reported;
+  if (!r) return null;
+  const v = r.dailyNetFlowUsd;
+  if (v === 0) return `On ${day(r.date)} ${flowScope(d)} had no net flow: no shares were created or redeemed.`;
+  return `On ${day(r.date)} ${flowScope(d)} had net ${v < 0 ? "outflows" : "inflows"} of ${money(Math.abs(v))}.`;
+};
+
 export const flowStr = (x: number) => (x === 0 ? "$0" : `${x > 0 ? "+" : ""}${usdShort(x)}`);
 export const xrpShort = (x: number) =>
   x >= 1e9 ? `${(x / 1e9).toFixed(2)}B` : x >= 1e6 ? `${(x / 1e6).toFixed(1)}M` : `${Math.round(x / 1e3)}K`;
@@ -156,7 +172,7 @@ export function xrpEtfMarkdown(siteUrl: string) {
     "## Key takeaways",
     "",
     ...(rep
-      ? [`- **${money(Math.abs(rep.dailyNetFlowUsd))} (24h)** is the net ${rep.dailyNetFlowUsd < 0 ? "outflow from" : "inflow into"} the ${d.etfs.length} US spot XRP ETFs on ${dayLong(rep.date)}.`]
+      ? [`- **${rep.dailyNetFlowUsd === 0 ? "$0" : money(Math.abs(rep.dailyNetFlowUsd))} (24h)** is the net ${rep.dailyNetFlowUsd < 0 ? "outflow from" : rep.dailyNetFlowUsd > 0 ? "inflow into" : "flow across"} ${flowScope(d)} on ${dayLong(rep.date)}.`]
       : []),
     `- **${xrpAmt(s.totalXrp)} XRP** is held by the ${d.etfs.length} US spot XRP ETFs, worth ${money(s.totalAum)} on ${dayLong(d.asOf)}${s.supplyPct != null ? `: ${s.supplyPct.toFixed(2)}% of all XRP in existence` : ""}.`,
     `- **${((s.top.aumUsd ?? 0) / s.totalAum * 100).toFixed(0)}%** of all XRP ETF assets sit in ${s.top.name} (ticker ${s.top.ticker}), the largest XRP ETF.`,
@@ -174,7 +190,7 @@ export function xrpEtfMarkdown(siteUrl: string) {
     "",
     "## What are the latest XRP ETF flows?",
     "",
-    ...(rep ? [`On ${dayLong(rep.date)} the US spot XRP ETFs had net ${rep.dailyNetFlowUsd < 0 ? "outflows" : "inflows"} of ${money(Math.abs(rep.dailyNetFlowUsd))}. Daily net flow per fund (USD):`, ""] : []),
+    ...(rep ? [`${flowSentence(d, money, dayLong)} Daily net flow per fund (USD):`, ""] : []),
     `| Date | ${tickers.join(" | ")} | Total |`,
     `|---|${tickers.map(() => "---:").join("|")}|---:|`,
     ...dates.map((date) => {

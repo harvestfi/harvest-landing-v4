@@ -92,7 +92,14 @@ async function bitwise() {
     xrpHeld: after(/XRP in Trust/i),
     sharesOut: after(/Shares Outstanding/i),
     nav: after(/\bNAV\b/, /\$\s*([\d,]+\.\d+)/),
-    aumUsd: after(/\bAUM\b|Net Assets/i, /\$\s*([\d,]+(?:\.\d+)?)\s*([MB])?/),
+    aumUsd: (() => {
+      // Bitwise states AUM in short form ("$305.5M"): scale by the suffix.
+      const i = t.search(/\bAUM\b|Net Assets/i);
+      const m = i < 0 ? null : t.slice(i, i + 160).match(/\$\s*([\d,]+(?:\.\d+)?)\s*([KMB])?\b/i);
+      if (!m) return null;
+      const scale = { K: 1e3, M: 1e6, B: 1e9 }[(m[2] || "").toUpperCase()] ?? 1;
+      return num(m[1]) * scale;
+    })(),
     source: url,
   };
 }
@@ -134,10 +141,12 @@ async function canary() {
   if (hi < 0) throw new Error("history table not found");
   const head = rows[hi].map((c) => c.toLowerCase());
   const col = (re) => head.findIndex((c) => re.test(c));
-  const cDate = col(/date/), cAssets = col(/net assets/), cShares = col(/shares outstanding/), cNav = col(/^nav$/);
+  const cDate = col(/date/), cAssets = col(/net assets/), cShares = col(/shares outstanding/), cNav = col(/^nav$/), cTicker = col(/ticker/);
+  // The table lists every Canary fund (HBR, LTCC, SOLC, ...): keep XRPC's rows only.
+  if (cTicker < 0) throw new Error("history table has no ticker column");
   const hist = [];
   for (const r of rows.slice(hi + 1)) {
-    if (r.length < head.length) continue;
+    if (r.length < head.length || r[cTicker] !== "XRPC") continue;
     const date = isoFromAny(r[cDate]);
     const sharesOut = num(r[cShares]), nav = num(r[cNav]), aumUsd = num(r[cAssets]);
     if (!date || sharesOut == null || nav == null) continue;
@@ -145,7 +154,7 @@ async function canary() {
   }
   hist.sort((a, b) => a.date.localeCompare(b.date));
   // Holdings table: XRP quantity (dated the next morning).
-  const holding = rows.find((r) => r.some((c) => /^XRP$/i.test(c)) && r.some((c) => /^[\d,]+\.\d+$/.test(c)));
+  const holding = rows.find((r) => r.includes("XRPC") && r.some((c) => /^XRP$/i.test(c)) && r.some((c) => /^[\d,]+\.\d+$/.test(c)));
   const xrpHeld = holding ? num(holding.find((c) => /^[\d,]+\.\d+$/.test(c) && num(c) > 1e6)) : null;
   const last = hist[hist.length - 1];
   return { date: last?.date ?? null, xrpHeld, sharesOut: last?.sharesOut ?? null, nav: last?.nav ?? null, aumUsd: last?.aumUsd ?? null, history: hist, source: url };
@@ -252,7 +261,9 @@ await Promise.all(
 );
 
 // XRP price: 21Shares' constituent price, else implied by a fund that reports both.
-const implied = Object.values(results).find((r) => r?.aumUsd && r?.xrpHeld)?.aumUsd / Object.values(results).find((r) => r?.aumUsd && r?.xrpHeld)?.xrpHeld;
+// Median across funds, so one misread fund cannot set the price it is then checked against.
+const impliedAll = Object.values(results).filter((r) => r?.aumUsd && r?.xrpHeld).map((r) => r.aumUsd / r.xrpHeld).sort((a, b) => a - b);
+const implied = impliedAll.length ? impliedAll[Math.floor((impliedAll.length - 1) / 2)] : NaN;
 const xrpPrice = results.TOXR?.xrpPrice ?? (Number.isFinite(implied) ? implied : null) ?? data.xrpPrice;
 if (xrpPrice && xrpPrice !== data.xrpPrice) {
   data.xrpPrice = +xrpPrice.toFixed(4);
@@ -261,6 +272,7 @@ if (xrpPrice && xrpPrice !== data.xrpPrice) {
 
 let anyOk = false;
 const newDates = new Set();
+let cumDelta = 0; // change to the cumulative net inflow from rows added or corrected this run
 for (const e of data.etfs) {
   const r = results[e.ticker];
   const problem = r ? reconciles(r, data.xrpPrice) : "source unavailable";
@@ -296,14 +308,33 @@ for (const e of data.etfs) {
       ...row,
       flowUsd: i === 0 ? Math.round(row.sharesOut * row.nav) : Math.round((row.sharesOut - a[i - 1].sharesOut) * row.nav),
     }));
-    const lastFlow = data.flows?.[e.ticker]?.at(-1)?.date ?? "";
-    for (const row of data.history[e.ticker]) if (row.date > lastFlow && upsertFlow(data, e.ticker, row.date, row.flowUsd, r.source, "issuer_delta")) newDates.add(row.date);
+    // The issuer's own history is the record for every day it covers: it
+    // replaces earlier rows for those days (snapshot deltas, press reports).
+    // Only days inside the stored flow series: older days are already in the
+    // cumulative figure, which was seeded rather than summed.
+    data.flows ??= {};
+    const from = data.flows[e.ticker]?.[0]?.date ?? "";
+    const rows = data.history[e.ticker].filter((row) => row.date >= from);
+    const covered = new Set(rows.map((row) => row.date));
+    const known = new Map((data.flows[e.ticker] ?? []).map((row) => [row.date, row.flowUsd]));
+    data.flows[e.ticker] = (data.flows[e.ticker] ?? []).filter((row) => !covered.has(row.date));
+    for (const row of rows) {
+      upsertFlow(data, e.ticker, row.date, row.flowUsd, r.source, "issuer_delta");
+      const delta = Math.round(row.flowUsd) - (known.get(row.date) ?? 0);
+      if (delta !== 0 || !known.has(row.date)) {
+        newDates.add(row.date);
+        cumDelta += delta;
+      }
+    }
   } else if (prev && prev.date < r.date) {
     const flow =
       e.ticker === "XRPZ" && prev.xrpHeld && e.xrpHeld
         ? (e.xrpHeld - prev.xrpHeld) * data.xrpPrice // Franklin: shares lag, XRP held does not
         : (r.sharesOut - prev.sharesOut) * r.nav;
-    if (upsertFlow(data, e.ticker, r.date, flow, r.source, e.ticker === "XRPZ" ? "issuer_delta_xrp" : "issuer_delta")) newDates.add(r.date);
+    if (upsertFlow(data, e.ticker, r.date, flow, r.source, e.ticker === "XRPZ" ? "issuer_delta_xrp" : "issuer_delta")) {
+      newDates.add(r.date);
+      cumDelta += Math.round(flow);
+    }
   }
 }
 
@@ -316,10 +347,16 @@ if (!anyOk) {
 const latest = data.etfs.filter((e) => !e.stale).map((e) => e.asOf).sort().at(-1);
 if (latest) {
   data.asOf = latest;
-  const perEtf = Object.fromEntries(data.etfs.map((e) => [e.ticker, data.flows?.[e.ticker]?.find((r) => r.date === latest)?.flowUsd ?? 0]));
+  // Funds with no figure for the day are left out, not counted as $0.
+  const perEtf = Object.fromEntries(
+    data.etfs.flatMap((e) => {
+      const v = data.flows?.[e.ticker]?.find((r) => r.date === latest)?.flowUsd;
+      return v == null ? [] : [[e.ticker, v]];
+    }),
+  );
   const day = Object.values(perEtf).reduce((a, v) => a + v, 0);
   const prevCum = data.reported?.cumulativeNetInflowUsd ?? 0;
-  const added = [...newDates].reduce((sum, d) => sum + data.etfs.reduce((s, e) => s + (data.flows?.[e.ticker]?.find((r) => r.date === d)?.flowUsd ?? 0), 0), 0);
+  const added = cumDelta;
   data.reported = {
     source: "Harvest calculation from issuer data",
     date: latest,

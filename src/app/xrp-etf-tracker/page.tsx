@@ -10,7 +10,7 @@ import { AssetIcon } from "@/components/token-icons";
 import { EtfFlowChart } from "@/components/etf-flow-chart";
 import { SortableTables } from "@/components/sortable-tables";
 import { AssetsChartTools } from "@/components/assets-chart-tools";
-import { loadXrpEtf, usdShort, flowStr, xrpShort, type XrpEtf } from "@/lib/xrp-etf";
+import { loadXrpEtf, usdShort, flowStr, flowScope, flowSentence, xrpShort, type XrpEtf } from "@/lib/xrp-etf";
 import "../_styles/asset-ld.css";
 import "../_styles/xrp-etf.css";
 
@@ -191,8 +191,10 @@ export default function XrpEtfTrackerPage() {
     ...(rep
       ? ([
           [
-            usdShort(Math.abs(rep.dailyNetFlowUsd)),
-            `is the net ${rep.dailyNetFlowUsd < 0 ? "outflow from" : "inflow into"} the ${d.etfs.length} tracked US spot XRP ETFs over the past trading day, ${dayLong(rep.date)}${repTopEtf ? `, most of it ${rep.dailyNetFlowUsd < 0 ? "from" : "into"} ${repTopEtf.name} (${flowStr(repTop![1])})` : ""}.`,
+            rep.dailyNetFlowUsd === 0 ? "$0" : usdShort(Math.abs(rep.dailyNetFlowUsd)),
+            rep.dailyNetFlowUsd === 0
+              ? `is the net flow across ${flowScope(d)} over the past trading day, ${dayLong(rep.date)}: no shares were created or redeemed.`
+              : `is the net ${rep.dailyNetFlowUsd < 0 ? "outflow from" : "inflow into"} ${flowScope(d)} over the past trading day, ${dayLong(rep.date)}${repTopEtf && repTop![1] !== 0 ? `, most of it ${rep.dailyNetFlowUsd < 0 ? "from" : "into"} ${repTopEtf.name} (${flowStr(repTop![1])})` : ""}.`,
             rep.dailyNetFlowUsd,
           ],
         ] as [string, string, number?][])
@@ -599,10 +601,7 @@ export default function XrpEtfTrackerPage() {
             <p className="xe-lead">
               {rep ? (
                 <>
-                  <strong>
-                    On {dayLong(rep.date)} the US spot XRP ETFs had net {rep.dailyNetFlowUsd < 0 ? "outflows" : "inflows"} of{" "}
-                    {usdShort(Math.abs(rep.dailyNetFlowUsd))}.
-                  </strong>{" "}
+                  <strong>{flowSentence(d, usdShort, dayLong)}</strong>{" "}
                 </>
               ) : null}
               {rep ? `Since the first fund launched, net inflows total ${usdShort(rep.cumulativeNetInflowUsd)}.` : null}
