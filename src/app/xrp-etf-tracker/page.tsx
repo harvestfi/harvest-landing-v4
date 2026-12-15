@@ -158,8 +158,6 @@ export default function XrpEtfTrackerPage() {
   const late = behindFunds(d);
   const est = d.etfs.filter((e) => !e.verified);
   const flagged = (e: XrpEtf) => !e.verified || late.includes(e);
-  const covered = rep?.fundsCovered ?? Object.keys(rep?.perEtf ?? {});
-  const partialDay = covered.length < d.etfs.length;
   // Net flow over 1, 7 and 30 days: one empty or partial day never stands alone.
   const [w1, w7, w30] = flowWindows(d);
   const w30Coverage = windowCoverage(w30, dayLong);
@@ -186,16 +184,7 @@ export default function XrpEtfTrackerPage() {
   const xrpcInDays = xrpcTrading.filter((r) => r.flowUsd > 0).length;
   const xrpcOutDays = xrpcTrading.filter((r) => r.flowUsd < 0).length;
   const xrpcBestEarly = xrpcBest ? (Date.parse(xrpcBest.date) - Date.parse(xrpcLaunch)) / 864e5 < 7 : false;
-  const repTopRaw = rep ? Object.entries(rep.perEtf).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0] : null;
-  const repTop =
-    rep && repTopRaw && Math.sign(repTopRaw[1]) === Math.sign(rep.dailyNetFlowUsd) && Math.abs(repTopRaw[1]) > Math.abs(rep.dailyNetFlowUsd) / 2 ? repTopRaw : null;
-  const repTopEtf = repTop ? d.etfs.find((e) => e.ticker === repTop[0]) : null;
 
-  // Per-fund flows for the hero columns. 1 day: the tracker's per-fund figure for
-  // the latest day, else the issuer's own history for that day. 7 days: issuer
-  // history only (Canary and 21Shares publish it); null where nobody publishes.
-  const flow1d = (t: string): number | null =>
-    d.flows?.[t]?.find((r) => r.date === d.asOf)?.flowUsd ?? rep?.perEtf[t] ?? d.history[t]?.find((r) => r.date === d.asOf)?.flowUsd ?? null;
 
 
   // Each takeaway leads with its figure (bold), then says what it means.
@@ -445,11 +434,12 @@ export default function XrpEtfTrackerPage() {
                     <div className="xe-bar-head">
                       <span className="xe-bar-tick">{e.ticker}</span>
                       <span className="xe-bar-iss-m">{e.issuer}</span>
-                      {([["1d", flow1d(e.ticker)]] as [string, number | null][]).map(([k, v]) => (
+                      {/* 7 and 30 days per fund: one day is often empty or not yet published. */}
+                      {([["7d", w7.perFund[e.ticker] ?? null], ["30d", w30.perFund[e.ticker] ?? null]] as [string, number | null][]).map(([k, v]) => (
                         <span className="xe-col-flow" key={k}>
                           <span className="xe-col-fk">{k}</span>
                           {v == null ? (
-                            <span className="xe-col-fv xe-col-na" title="Not published by the issuer yet">–</span>
+                            <span className="xe-col-fv xe-col-na" title="No flow published in this window">–</span>
                           ) : (
                             <span className={`xe-col-fv ${v > 0 ? "up" : v < 0 ? "down" : "flat"}`}>
                               {v !== 0 ? (
