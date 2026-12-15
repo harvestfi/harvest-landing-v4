@@ -271,7 +271,7 @@ export function xrpEtfMarkdown(siteUrl: string) {
           const [w1, w7, w30] = flowWindows(d);
           const cov = windowCoverage(w30, dayLong);
           return [
-            `- **${signedMoney(w7.totalUsd)}** net ${w7.totalUsd < 0 ? "outflow" : "inflow"} over the 7 days to ${dayLong(w7.end)}; ${signedMoney(w30.totalUsd)} over 30 days and ${w1.totalUsd === 0 ? "$0" : signedMoney(w1.totalUsd)} on ${dayLong(w1.end)}${(rep.fundsCovered?.length ?? d.etfs.length) < d.etfs.length ? ` (${rep.fundsCovered?.length} of ${d.etfs.length} funds reported that day)` : ""}.${cov ? ` Sums of each fund's published daily flows (${cov}).` : ""}`,
+            `- **${signedMoney(w7.totalUsd)} (7d)** net ${w7.totalUsd < 0 ? "outflow from" : "inflow into"} US spot XRP ETFs in the week to ${dayLong(w7.end)}, and ${signedMoney(w30.totalUsd)} over 30 days${cov ? ` (${cov})` : ""}.`,
           ];
         })()
       : []),

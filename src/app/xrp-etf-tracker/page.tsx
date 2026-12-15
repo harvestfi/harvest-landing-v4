@@ -204,14 +204,14 @@ export default function XrpEtfTrackerPage() {
       ? ([
           [
             usdShort(Math.abs(w7.totalUsd)),
-            `is the net ${w7.totalUsd < 0 ? "outflow from" : "inflow into"} US spot XRP ETFs over the 7 days to ${dayLong(w7.end)}: ${flowStr(w30.totalUsd)} over 30 days and ${flowStr(w1.totalUsd)} on ${dayLong(w1.end)}${partialDay ? ` (${covered.length} of ${d.etfs.length} funds reported that day)` : repTopEtf && repTop![1] !== 0 ? `, most of it ${rep.dailyNetFlowUsd < 0 ? "from" : "into"} ${repTopEtf.name} (${flowStr(repTop![1])})` : ""}.${w30Coverage ? ` Sums of each fund's published daily flows (${w30Coverage}).` : ""}`,
+            `net ${w7.totalUsd < 0 ? "outflow from" : "inflow into"} US spot XRP ETFs in the week to ${dayShort(w7.end)}, and ${flowStr(w30.totalUsd)} over 30 days.`,
             w7.totalUsd,
           ],
         ] as [string, string, number?][])
       : [];
   const holdingsTakeaway: [string, string, number?] = [
     `${xrpShort(totalXrp)} XRP`,
-    `is held by the ${d.etfs.length} US spot XRP ETFs, worth ${usdShort(totalAum)} ${asOfPhrase(d, dayLong)}${supplyPct != null ? `: ${supplyPct.toFixed(2)}% of all XRP in existence sits in an ETF` : ""}.`,
+    `held by the ${d.etfs.length} US spot XRP ETFs, worth ${usdShort(totalAum)} ${asOfPhrase(d, dayShort)}${supplyPct != null ? `: ${supplyPct.toFixed(2)}% of all XRP` : ""}.`,
   ];
   const takeaways: [string, string, number?][] = [
     // Lead with the latest net flow when every fund has reported it; otherwise with holdings.
@@ -638,6 +638,7 @@ export default function XrpEtfTrackerPage() {
                   <strong>{flowSentence(d, usdShort, dayLong)}</strong>{" "}
                 </>
               ) : null}
+              {rep ? `Net flow: ${flowStr(w7.totalUsd)} over 7 days and ${flowStr(w30.totalUsd)} over 30 days${w30Coverage ? `, summing each fund's published days (${w30Coverage})` : ""}. ` : null}
               {rep ? `Since the first fund launched, net inflows total about ${usdShort(Math.round(rep.cumulativeNetInflowUsd / 1e7) * 1e7)}.` : null}
             </p>
             <p>
