@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 export type FlowSeries = {
   ticker: string;
   name: string;
-  rows: { date: string; flowUsd: number; sharesOut?: number; nav?: number; aumUsd?: number; parts?: Record<string, number> }[];
+  rows: { date: string; flowUsd: number; sharesOut?: number; nav?: number; aumUsd?: number; parts?: Record<string, number>; missing?: string[] }[];
   /** Brand colour, used for this fund's segment in the "All" stack. */
   color?: string;
   /** Issuer logo as a data URI, or null to fall back to the initials mark. */
@@ -67,16 +67,20 @@ function niceStep(max: number, count: number) {
 }
 
 export function EtfFlowChart({ series }: { series: FlowSeries[] }) {
-  // "All": every fund stacked per day, over the days on which all of them have data.
+  // "All": every fund stacked per day, from the first day all funds have data
+  // up to the latest day any fund has published. A fund that has not published
+  // a day is left out of that day (not counted as $0) and named in the caption.
   const allSeries = useMemo<FlowSeries>(() => {
     const maps = series.map((x) => new Map(x.rows.map((r) => [r.date, r.flowUsd])));
-    const dates = [...(maps[0]?.keys() ?? [])].filter((dt) => maps.every((m) => m.has(dt))).sort();
+    const from = maps.map((m) => [...m.keys()].sort()[0] ?? "").sort().at(-1) ?? "";
+    const dates = [...new Set(maps.flatMap((m) => [...m.keys()]))].filter((dt) => dt >= from).sort();
     return {
       ticker: "All",
       name: "All US spot XRP ETFs",
       rows: dates.map((dt) => {
-        const parts = Object.fromEntries(series.map((x, i) => [x.ticker, maps[i].get(dt) ?? 0]));
-        return { date: dt, flowUsd: Object.values(parts).reduce((a, v) => a + v, 0), parts };
+        const parts = Object.fromEntries(series.flatMap((x, i) => (maps[i].has(dt) ? [[x.ticker, maps[i].get(dt)!]] : [])));
+        const missing = series.filter((_, i) => !maps[i].has(dt)).map((x) => x.ticker);
+        return { date: dt, flowUsd: Object.values(parts).reduce((a, v) => a + v, 0), parts, missing };
       }),
     };
   }, [series]);
@@ -183,6 +187,18 @@ export function EtfFlowChart({ series }: { series: FlowSeries[] }) {
         <span className="efc-days">
           {inDays} inflow days · {outDays} outflow days
         </span>
+        {(() => {
+          // Funds whose data stops before the range ends, with their last day.
+          const end = rows.at(-1)?.date ?? "";
+          const lastOf = (t: string) => [...(byTicker[t]?.rows ?? [])].map((r) => r.date).filter((dt) => dt <= end).sort().at(-1);
+          const behind = isAll ? series.map((x) => x.ticker).filter((t) => (lastOf(t) ?? "") < end) : [];
+          if (!behind.length) return null;
+          return (
+            <span className="efc-days">
+              Published through: {behind.map((t) => `${t} ${lastOf(t) ? fmtDay(lastOf(t)!) : "–"}`).join(", ")}
+            </span>
+          );
+        })()}
       </div>
 
       <div className="efc-plot" ref={plotRef}>
@@ -319,7 +335,7 @@ export function EtfFlowChart({ series }: { series: FlowSeries[] }) {
             {isAll && h.parts ? (
               <dl className="efc-tip-dl">
                 {series.map((x) => {
-                  const v = h.parts![x.ticker] ?? 0;
+                  const v = h.parts![x.ticker];
                   const b = byTicker[x.ticker];
                   return (
                     <span key={x.ticker} style={{ display: "contents" }}>
@@ -327,7 +343,7 @@ export function EtfFlowChart({ series }: { series: FlowSeries[] }) {
                         {b?.logo ? <img src={b.logo} alt="" width={14} height={14} /> : <i style={{ background: b?.markBg }}>{b?.mark}</i>}
                         {x.ticker}
                       </dt>
-                      <dd className={v > 0 ? "efc-pos" : v < 0 ? "efc-neg" : ""}>{v === 0 ? "$0" : signed(v)}</dd>
+                      <dd className={v == null ? "" : v > 0 ? "efc-pos" : v < 0 ? "efc-neg" : ""}>{v == null ? "–" : v === 0 ? "$0" : signed(v)}</dd>
                     </span>
                   );
                 })}
