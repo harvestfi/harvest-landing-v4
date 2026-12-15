@@ -1178,7 +1178,7 @@ html:has(.xe), body:has(.xe) { overflow-x: clip; }
 /* ---------- Phones: Bar and Pie take the same height, so switching never resizes the card ---------- */
 @media (max-width: 640px) {
   .xe-bars-row, .xe-pie { height: 470px; box-sizing: border-box; }
-  /* Compact bar rows: ticker + 1d flow on the left, the bar on the right. */
+  /* Compact bar rows: ticker + 7d/30d flows on the left, the bar on the right. */
   .xe-bars-row { gap: 0; justify-content: space-around; }
   .xe-bar { display: grid; grid-template-columns: 84px 1fr; align-items: center; column-gap: 10px; }
   .xe-bar-head { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 0; }
@@ -1210,4 +1210,7 @@ html:has(.xe), body:has(.xe) { overflow-x: clip; }
 @media (max-width: 640px) {
   .xe-meta-windows .xe-win { display: block; }
   .xe-meta-windows .xe-win-sep { display: none; }
+  /* Bar rows carry two flows (7d, 30d): label each, and give the column room. */
+  .xe-bar { grid-template-columns: 112px 1fr; }
+  .xe-bar-head .xe-col-fk { display: inline-block; min-width: 24px; font-size: 10px; }
 }
