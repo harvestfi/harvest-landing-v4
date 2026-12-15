@@ -1228,6 +1228,11 @@ export default function XrpYieldRankingPage() {
               <Link href="/xrp-rich-list">XRP rich list</Link>, read from the
               same ledger.
             </p>
+            <p>
+              An XRP ETF earns nothing on its XRP and charges a yearly fee; the{" "}
+              <Link href="/xrp-etf-tracker">XRP ETF tracker</Link> shows how much
+              XRP the US spot ETFs hold and where money is flowing.
+            </p>
           </div>
           <nav className="rp-toc" aria-label="On this page">
             <span className="rp-toc-label">On this page</span>

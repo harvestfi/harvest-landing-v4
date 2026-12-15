@@ -10,28 +10,29 @@ import { AssetIcon } from "@/components/token-icons";
 import { EtfFlowChart } from "@/components/etf-flow-chart";
 import { SortableTables } from "@/components/sortable-tables";
 import { AssetsChartTools } from "@/components/assets-chart-tools";
-import { loadXrpEtf, usdShort, flowStr, xrpShort, type XrpEtf } from "@/lib/xrp-etf";
+import { loadXrpEtf, usdShort, flowStr, flowSentence, xrpShort, behindFunds, asOfPhrase, cumulativeSource, flowWindows, windowCoverage, type XrpEtf } from "@/lib/xrp-etf";
 import "../_styles/asset-ld.css";
 import "../_styles/xrp-etf.css";
 
 const URL = `${SITE_URL}/xrp-etf-tracker`;
-const TITLE = "XRP ETF Tracker: Flows, Holdings and AUM of Every XRP ETF";
+// No date in the title or description: "Today" carries freshness, the data's
+// own dates are on the page.
+const TITLE = "XRP ETF Tracker Today: Flows, Holdings & AUM";
 const DESCRIPTION =
-  "Every US spot XRP ETF in one table: XRP held, assets under management, fees and daily net flows for Bitwise XRP, XRPZ, XRPC, TOXR and GXRP, from each issuer's own data.";
+  "XRP ETF flows, holdings and AUM for every US spot XRP ETF (XRP, XRPZ, XRPC, TOXR, GXRP): daily net flows, XRP held, assets and fees, from issuer data.";
 
 export function generateMetadata(): Metadata {
   const asOf = loadXrpEtf().asOf;
-  const date = new Date(`${asOf}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return {
-  title: { absolute: `XRP ETF Tracker Today (${date}): Flows, Holdings and AUM | Harvest Finance` },
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: {
     canonical: URL,
     // The same tracker for machines: Markdown text and the full dataset.
     types: { "text/markdown": `${URL}.md`, "application/json": `${URL}.json` },
   },
-  openGraph: { title: `XRP ETF Tracker Today (${date})`, description: DESCRIPTION, url: URL, siteName: SITE_NAME, type: "website" },
-  twitter: { card: "summary_large_image", title: `XRP ETF Tracker Today (${date})`, description: DESCRIPTION },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: URL, siteName: SITE_NAME, type: "website" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
   other: { "article:modified_time": asOf },
   };
 }
@@ -154,13 +155,19 @@ export default function XrpEtfTrackerPage() {
   const priciest = [...d.etfs].sort((a, b) => b.feePct - a.feePct)[0];
   const first = [...d.etfs].sort((a, b) => a.launch.localeCompare(b.launch))[0];
   const rep = d.reported;
+  const late = behindFunds(d);
   const est = d.etfs.filter((e) => !e.verified);
+  const flagged = (e: XrpEtf) => !e.verified || late.includes(e);
+  // Net flow over 1, 7 and 30 days: one empty or partial day never stands alone.
+  const [w1, w7, w30] = flowWindows(d);
+  const w30Coverage = windowCoverage(w30, dayLong);
 
   // Per-fund daily flows where the issuer publishes a full history.
-  const flowSrc: Record<string, { date: string; flowUsd: number }[]> = d.flows && Object.keys(d.flows).length ? d.flows : d.history;
+  const flowSrc: Record<string, { date: string; flowUsd: number | null }[]> = d.flows && Object.keys(d.flows).length ? d.flows : d.history;
   const histTickers = byAum.map((e) => e.ticker).filter((t) => flowSrc[t]);
   const dates = [...new Set(histTickers.flatMap((t) => flowSrc[t].map((r) => r.date)))].sort().reverse().slice(0, 10);
-  const flowOn = (t: string, date: string) => flowSrc[t].find((r) => r.date === date)?.flowUsd;
+  const flowOn = (t: string, date: string) => flowSrc[t].find((r) => r.date === date)?.flowUsd ?? null;
+  const dayCount = (date: string) => histTickers.filter((t) => flowOn(t, date) != null).length;
   const dayTotal = (date: string) => histTickers.reduce((sum, t) => sum + (flowOn(t, date) ?? 0), 0);
   const sumShown = (t: string) => dates.reduce((sum, date) => sum + (flowOn(t, date) ?? 0), 0);
   const allShown = dates.reduce((sum, date) => sum + dayTotal(date), 0);
@@ -168,39 +175,37 @@ export default function XrpEtfTrackerPage() {
   // Concentration: the two largest funds' share of all XRP ETF assets.
   const top2Share = ((aum(byAum[0]) + aum(byAum[1])) / totalAum) * 100;
   // XRPC since launch: biggest single day and the seed.
-  const xrpcAll = d.history.XRPC ?? [];
-  const xrpcBest = xrpcAll.reduce((m, r) => (r.flowUsd > (m?.flowUsd ?? -Infinity) ? r : m), xrpcAll[0]);
-  const xrpcWorst = xrpcAll.reduce((m, r) => (r.flowUsd < (m?.flowUsd ?? Infinity) ? r : m), xrpcAll[0]);
+  const xrpcLaunch = d.etfs.find((e) => e.ticker === "XRPC")?.launch ?? first.launch;
+  const xrpcAll = (d.history.XRPC ?? []).map((r) => ({ ...r, flowUsd: r.flowUsd ?? 0 }));
+  const xrpcTrading = xrpcAll.filter((r) => r.date >= xrpcLaunch);
+  const xrpcBest = xrpcTrading.reduce((m, r) => (r.flowUsd > (m?.flowUsd ?? -Infinity) ? r : m), xrpcTrading[0]);
+  const xrpcWorst = xrpcTrading.reduce((m, r) => (r.flowUsd < (m?.flowUsd ?? Infinity) ? r : m), xrpcTrading[0]);
   const xrpcCum = xrpcAll.reduce((sum, r) => sum + r.flowUsd, 0);
-  const xrpcInDays = xrpcAll.filter((r) => r.flowUsd > 0).length;
-  const xrpcOutDays = xrpcAll.filter((r) => r.flowUsd < 0).length;
-  const repTop = rep ? Object.entries(rep.perEtf).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0] : null;
-  const repTopEtf = repTop ? d.etfs.find((e) => e.ticker === repTop[0]) : null;
+  const xrpcInDays = xrpcTrading.filter((r) => r.flowUsd > 0).length;
+  const xrpcOutDays = xrpcTrading.filter((r) => r.flowUsd < 0).length;
+  const xrpcBestEarly = xrpcBest ? (Date.parse(xrpcBest.date) - Date.parse(xrpcLaunch)) / 864e5 < 7 : false;
 
-  // Per-fund flows for the hero columns. 1 day: the tracker's per-fund figure for
-  // the latest day, else the issuer's own history for that day. 7 days: issuer
-  // history only (Canary and 21Shares publish it); null where nobody publishes.
-  const flow1d = (t: string): number | null =>
-    d.flows?.[t]?.find((r) => r.date === d.asOf)?.flowUsd ?? rep?.perEtf[t] ?? d.history[t]?.find((r) => r.date === d.asOf)?.flowUsd ?? null;
 
 
   // Each takeaway leads with its figure (bold), then says what it means.
   // Optional third item: a signed figure, coloured green (in) or red (out).
-  const takeaways: [string, string, number?][] = [
-    // Lead takeaway: the latest net flow across all tracked funds, signed by colour.
-    ...(rep
+  const flowTakeaway: [string, string, number?][] = rep
       ? ([
           [
-            usdShort(Math.abs(rep.dailyNetFlowUsd)),
-            `is the net ${rep.dailyNetFlowUsd < 0 ? "outflow from" : "inflow into"} the ${d.etfs.length} tracked US spot XRP ETFs over the past trading day, ${dayLong(rep.date)}${repTopEtf ? `, most of it ${rep.dailyNetFlowUsd < 0 ? "from" : "into"} ${repTopEtf.name} (${flowStr(repTop![1])})` : ""}.`,
-            rep.dailyNetFlowUsd,
+            usdShort(Math.abs(w7.totalUsd)),
+            `net ${w7.totalUsd < 0 ? "outflow from" : "inflow into"} US spot XRP ETFs in the week to ${dayShort(w7.end)}, and ${flowStr(w30.totalUsd)} over 30 days.`,
+            w7.totalUsd,
           ],
         ] as [string, string, number?][])
-      : []),
-    [
-      `${xrpShort(totalXrp)} XRP`,
-      `is held by the ${d.etfs.length} US spot XRP ETFs, worth ${usdShort(totalAum)} on ${dayLong(d.asOf)}${supplyPct != null ? `: ${supplyPct.toFixed(2)}% of all XRP in existence now sits in an ETF` : ""}.`,
-    ],
+      : [];
+  const holdingsTakeaway: [string, string, number?] = [
+    `${xrpShort(totalXrp)} XRP`,
+    `held by the ${d.etfs.length} US spot XRP ETFs, worth ${usdShort(totalAum)} ${asOfPhrase(d, dayShort)}${supplyPct != null ? `: ${supplyPct.toFixed(2)}% of all XRP` : ""}.`,
+  ];
+  const takeaways: [string, string, number?][] = [
+    // Lead with the latest net flow when every fund has reported it; otherwise with holdings.
+    ...flowTakeaway,
+    holdingsTakeaway,
     [
       `${((aum(top) / totalAum) * 100).toFixed(0)}%`,
       `of all XRP ETF assets sit in ${top.name} (ticker ${top.ticker}), the largest XRP ETF with ${usdShort(aum(top))} on ${dayLong(d.asOf)}.`,
@@ -213,12 +218,28 @@ export default function XrpEtfTrackerPage() {
 
   const faq = [
     {
+      q: "How much XRP do XRP ETFs hold?",
+      a: `The ${d.etfs.length} US spot XRP ETFs hold ${xrpShort(totalXrp)} XRP, worth ${usdShort(totalAum)}, ${asOfPhrase(d, dayLong)}${supplyPct != null ? `. That is ${supplyPct.toFixed(2)}% of all XRP in existence` : ""}. Source: each issuer's daily holdings file.`,
+    },
+    {
+      q: "Which is the largest XRP ETF?",
+      a: `${top.name} (${top.ticker}) with ${usdShort(aum(top))}, ${((aum(top) / totalAum) * 100).toFixed(0)}% of all XRP ETF assets. The two largest funds hold ${top2Share.toFixed(0)}% between them.`,
+    },
+    ...(rep
+      ? [
+          {
+            q: "How much money has gone into XRP ETFs?",
+            a: `About ${usdShort(Math.round(rep.cumulativeNetInflowUsd / 1e7) * 1e7)} in net inflows since the first fund launched on ${dayLong(first.launch)} (${cumulativeSource(d, dayLong)}). Assets are lower than that because they also move with the XRP price.`,
+          },
+        ]
+      : []),
+    {
       q: "Which XRP ETF has the lowest fee?",
       a: `${cheapest.name} (${cheapest.ticker}) has the lowest fee, ${cheapest.feePct.toFixed(2)}% a year. ${priciest.name} (${priciest.ticker}) is the most expensive at ${priciest.feePct.toFixed(2)}%.`,
     },
     {
       q: "What is XRPC?",
-      a: `XRPC is the ticker of the Canary XRP ETF on Nasdaq, the first US spot XRP ETF, launched on ${dayLong(d.etfs.find((e) => e.ticker === "XRPC")?.launch ?? first.launch)}. It charges 0.50% a year; its full profile and flow history are further up this page.`,
+      a: `XRPC is the ticker of the Canary XRP ETF on Nasdaq, the first US spot XRP ETF, launched on ${dayLong(d.etfs.find((e) => e.ticker === "XRPC")?.launch ?? first.launch)}. It charges ${(d.etfs.find((e) => e.ticker === "XRPC")?.feePct ?? 0.5).toFixed(2)}% a year and holds ${usdShort(aum(d.etfs.find((e) => e.ticker === "XRPC") ?? top))}.`,
     },
     {
       q: "Is the Bitwise XRP ETF ticker XRP?",
@@ -271,7 +292,7 @@ export default function XrpEtfTrackerPage() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: `XRP ETF Tracker Today: Flows, Holdings and AUM, ${dayLong(d.asOf)}`,
+      name: TITLE,
       url: URL,
       description: DESCRIPTION,
       dateModified: d.asOf,
@@ -301,12 +322,10 @@ export default function XrpEtfTrackerPage() {
               <span className="xe-h1-ico" aria-hidden="true">
                 <AssetIcon asset="XRP" size={44} priority decorative />
               </span>
-              XRP ETF Tracker Today: <span className="xe-u">flows, holdings</span> and AUM<span className="xe-h1-comma">,</span>{" "}
-              {/* The data date, not the build date: it is what "today" refers to. */}
-              <span className="xe-h1-date">{dayLong(d.asOf)}</span>
+              XRP ETF Tracker Today: <span className="xe-u">flows, holdings</span> and AUM
             </h1>
             <p className="xe-sub">
-              {`This page tracks all ${d.etfs.length} US spot XRP ETFs (${byAum.map((e) => e.ticker).join(", ")}) in one place: how much XRP each holds, its assets and fee, and the money moving in and out, from each issuer's own data.`}
+              {`US spot XRP ETFs hold ${xrpShort(totalXrp)} XRP worth ${usdShort(totalAum)}${supplyPct != null ? `, ${supplyPct.toFixed(2)}% of all XRP` : ""}. This page tracks all ${d.etfs.length} (${byAum.map((e) => e.ticker).join(", ")}): how much XRP each holds, its assets and fee, and the money moving in and out, from each issuer's own data.`}
             </p>
             <div className="xe-meta">
               <span>
@@ -314,19 +333,21 @@ export default function XrpEtfTrackerPage() {
                 <br />
                 <span className="xe-meta-s">Data from the {d.etfs.length} issuers</span>
               </span>
-              <span className="xe-meta-sep" aria-hidden="true" />
-              <span>
-                {dayLong(d.asOf)}
-                <br />
-                <span className="xe-meta-s">Updated</span>
-              </span>
               {rep ? (
                 <>
                   <span className="xe-meta-sep" aria-hidden="true" />
                   <span className="xe-meta-flow">
                     {usdShort(totalAum)} in XRP ETFs
                     <br />
-                    <span className={`xe-meta-s ${cls(rep.dailyNetFlowUsd)}`}>{flowStr(rep.dailyNetFlowUsd)} on {dayShort(rep.date)}</span>
+                    {/* Net flow over three windows, so one empty or partial day never stands alone. */}
+                    <span className="xe-meta-s xe-meta-windows" title={w30Coverage ? `Sums of each fund's published daily flows (${w30Coverage})` : undefined}>
+                      {[w1, w7, w30].map((w, i) => (
+                        <span key={w.days} className="xe-win">
+                          {i ? <span className="xe-win-sep"> · </span> : null}
+                          {w.days}d <span className={cls(w.totalUsd)}>{flowStr(w.totalUsd)}</span>
+                        </span>
+                      ))}
+                    </span>
                   </span>
                 </>
               ) : null}
@@ -360,7 +381,7 @@ export default function XrpEtfTrackerPage() {
                           ) : null}
                           {n}
                         </strong>{" "}
-                        <span className="xe-signed-tag">(24h)</span> {t}
+                        <span className="xe-signed-tag">(7d)</span> {t}
                       </>
                     ) : (
                       <>
@@ -413,11 +434,12 @@ export default function XrpEtfTrackerPage() {
                     <div className="xe-bar-head">
                       <span className="xe-bar-tick">{e.ticker}</span>
                       <span className="xe-bar-iss-m">{e.issuer}</span>
-                      {([["1d", flow1d(e.ticker)]] as [string, number | null][]).map(([k, v]) => (
+                      {/* 7 and 30 days per fund: one day is often empty or not yet published. */}
+                      {([["7d", w7.perFund[e.ticker] ?? null], ["30d", w30.perFund[e.ticker] ?? null]] as [string, number | null][]).map(([k, v]) => (
                         <span className="xe-col-flow" key={k}>
                           <span className="xe-col-fk">{k}</span>
                           {v == null ? (
-                            <span className="xe-col-fv xe-col-na" title="Not published by the issuer yet">–</span>
+                            <span className="xe-col-fv xe-col-na" title="No flow published in this window">–</span>
                           ) : (
                             <span className={`xe-col-fv ${v > 0 ? "up" : v < 0 ? "down" : "flat"}`}>
                               {v !== 0 ? (
@@ -451,7 +473,7 @@ export default function XrpEtfTrackerPage() {
                         <span className="xe-bar-nums">
                         <span className="xe-bar-v">
                           {usdShort(aum(e))}
-                          {e.verified ? "" : "*"}
+                          {flagged(e) ? "*" : ""}
                         </span>
                         <span className="xe-bar-s">{e.xrpHeld != null ? `${xrpShort(e.xrpHeld)} XRP` : ""}</span>
                         <span className="xe-bar-pct" data-pct={`${((aum(e) / totalAum) * 100).toFixed(0)}%`}>{((aum(e) / totalAum) * 100).toFixed(0)}% of all</span>
@@ -569,7 +591,7 @@ export default function XrpEtfTrackerPage() {
                       </th>
                       <td className="xe-strong" data-label="Assets" data-v={e.aumUsd ?? ""}>
                         {e.aumUsd != null ? usdShort(e.aumUsd) : "n/a"}
-                        {e.verified ? null : <sup>*</sup>}
+                        {flagged(e) ? <sup>*</sup> : null}
                       </td>
                       <td data-label="XRP held" data-v={e.xrpHeld ?? ""}>{e.xrpHeld != null ? xrpShort(e.xrpHeld) : "n/a"}</td>
                       <td data-label="Share" data-v={aum(e) / totalAum}>{((aum(e) / totalAum) * 100).toFixed(1)}%</td>
@@ -586,10 +608,14 @@ export default function XrpEtfTrackerPage() {
                 </tbody>
               </table>
             </div>
-            {est.length ? (
+            {late.length || est.length ? (
               <p className="xe-note">
-                * {est.map((e) => e.ticker).join(", ")}: the issuer&rsquo;s site does not allow automated reads, so assets
-                are the middle of the third-party figures ({est.map((e) => e.aumRange ? `${usdShort(e.aumRange[0])} to ${usdShort(e.aumRange[1])}` : "").join("")}) and XRP held is estimated from them.
+                *{" "}
+                {late.length
+                  ? `${late.map((e) => `${e.ticker} as of ${dayLong(e.asOf)}`).join(", ")}: the issuer's site refuses automated reads, so these are its latest published figures; they update when it can be read again. `
+                  : ""}
+                {est.length ? `${est.map((e) => e.ticker).join(", ")}: XRP held is estimated as assets divided by the XRP price. ` : ""}
+                Totals add each fund&rsquo;s latest figure.
               </p>
             ) : null}
           </section>
@@ -599,20 +625,18 @@ export default function XrpEtfTrackerPage() {
             <p className="xe-lead">
               {rep ? (
                 <>
-                  <strong>
-                    On {dayLong(rep.date)} the US spot XRP ETFs had net {rep.dailyNetFlowUsd < 0 ? "outflows" : "inflows"} of{" "}
-                    {usdShort(Math.abs(rep.dailyNetFlowUsd))}.
-                  </strong>{" "}
+                  <strong>{flowSentence(d, usdShort, dayLong)}</strong>{" "}
                 </>
               ) : null}
-              {rep ? `Since the first fund launched, net inflows total ${usdShort(rep.cumulativeNetInflowUsd)}.` : null}
+              {rep ? `Net flow: ${flowStr(w7.totalUsd)} over 7 days and ${flowStr(w30.totalUsd)} over 30 days${w30Coverage ? `, summing each fund's published days (${w30Coverage})` : ""}. ` : null}
+              {rep ? `Since the first fund launched, net inflows total about ${usdShort(Math.round(rep.cumulativeNetInflowUsd / 1e7) * 1e7)}.` : null}
             </p>
             <p>
-              The table shows each fund&rsquo;s daily net flow over the last {dates.length} trading days, and the total
-              for all {histTickers.length}{" "}funds. Canary (XRPC) and 21Shares (TOXR) figures come from the issuers&rsquo;
-              own share counts; for Bitwise, Franklin Templeton and Grayscale, which do not publish a daily history,
-              they are published per-fund figures (sources under Method), checked against each issuer&rsquo;s holdings
-              where possible.
+              The table shows each fund&rsquo;s daily net flow over the last {dates.length} trading days. Figures come
+              from each issuer&rsquo;s own share count (Franklin Templeton: its XRP holdings), read every trading day;
+              days before those reads began use per-fund figures from press reports (sources in the{" "}
+              <a href="/xrp-etf-tracker.json">dataset</a>). A dash means the fund has not published that day, and the
+              total then adds only the funds that have (marked *).
             </p>
             {/* Wide on phones: own scroller, no system scrollbar, edge fade and a hint. */}
             <div className="xe-scroller">
@@ -645,7 +669,10 @@ export default function XrpEtfTrackerPage() {
                           </td>
                         );
                       })}
-                      <td className={`xe-strong ${cls(dayTotal(date))}`} data-v={dayTotal(date)}>{flowStr(dayTotal(date))}</td>
+                      <td className={`xe-strong ${cls(dayTotal(date))}`} data-v={dayTotal(date)}>
+                        {flowStr(dayTotal(date))}
+                        {dayCount(date) < histTickers.length ? <sup title={`${dayCount(date)} of ${histTickers.length} funds`}>*</sup> : null}
+                      </td>
                     </tr>
                   ))}
                   <tr className="xe-sum" data-pin="">
@@ -660,10 +687,9 @@ export default function XrpEtfTrackerPage() {
             </div>
             </div>
             <p className="xe-note xe-below">
-              Single-day figures can differ between trackers because issuers book redemptions on different days. On{" "}
-              {dayLong(d.asOf)}, for example, Franklin&rsquo;s XRP holdings already showed a redemption that its share count
-              did not, and Canary&rsquo;s file showed a larger outflow for XRPC than the published daily figure.
-              Over a week the figures line up.
+              Single-day figures can differ between trackers by a day: issuers date their files differently (Canary
+              by settlement date, for example), and Franklin&rsquo;s XRP holdings can show a redemption before its share
+              count does. Over a week the figures line up.
             </p>
           </section>
 
@@ -672,15 +698,16 @@ export default function XrpEtfTrackerPage() {
             <p className="xe-lead">
               {rep ? (
                 <strong>
-                  {`US spot XRP ETFs have taken ${usdShort(rep.cumulativeNetInflowUsd)} in net inflows since the first fund launched on November 13, 2025.`}
+                  {`US spot XRP ETFs have taken about ${usdShort(Math.round(rep.cumulativeNetInflowUsd / 1e7) * 1e7)} in net inflows since the first fund launched on ${dayLong(first.launch)}.`}
                 </strong>
               ) : null}{" "}
+              {rep?.cumulativeBasis ? `That is the ${cumulativeSource(d, dayLong)}. ` : null}
               The chart shows each day&rsquo;s net flow: all funds stacked together, or one fund at a time. Bars above the
               line are days with new money in; bars below are redemptions.
             </p>
             <p>
-              {`The longest daily record is Canary's XRPC, the first fund: ${flowStr(xrpcCum)} in net inflows since launch, including its $5.25M seed, over ${xrpcAll.length} trading days with ${xrpcInDays} days of inflows and ${xrpcOutDays} of outflows. `}
-              {xrpcBest ? `Its biggest day was ${dayLong(xrpcBest.date)}, with ${flowStr(xrpcBest.flowUsd)} in its first week of trading` : null}
+              {`The longest daily record is Canary's XRPC, the first fund: ${flowStr(xrpcCum)} in net inflows since launch, including its ${usdShort(xrpcAll[0]?.flowUsd ?? 0)} seed, over ${xrpcTrading.length} trading days with ${xrpcInDays} days of inflows and ${xrpcOutDays} of outflows. `}
+              {xrpcBest ? `Its biggest day was ${dayLong(xrpcBest.date)}, with ${flowStr(xrpcBest.flowUsd)}${xrpcBestEarly ? " in its first week of trading" : ""}` : null}
               {xrpcWorst && xrpcWorst.flowUsd < 0 ? `, and its biggest outflow ${flowStr(xrpcWorst.flowUsd)}, on ${dayLong(xrpcWorst.date)}.` : "."}
             </p>
             <figure className="xe-chart" id="flow-chart">
@@ -689,8 +716,8 @@ export default function XrpEtfTrackerPage() {
                   const m = ISSUER[e.issuer];
                   // Full issuer history where published (XRPC, TOXR), otherwise the per-fund daily flows.
                   const hist = d.history[e.ticker];
-                  const rows = hist
-                    ? hist.map((r) => ({ date: r.date, flowUsd: r.flowUsd, sharesOut: r.sharesOut, nav: r.nav, aumUsd: r.aumUsd }))
+                  const rows: { date: string; flowUsd: number; sharesOut?: number; nav?: number; aumUsd?: number }[] = hist
+                    ? hist.map((r) => ({ date: r.date, flowUsd: r.flowUsd ?? 0, sharesOut: r.sharesOut, nav: r.nav, aumUsd: r.aumUsd }))
                     : (d.flows?.[e.ticker] ?? []).map((r) => ({ date: r.date, flowUsd: r.flowUsd }));
                   // Where the reconciled per-fund series has a day, it wins (it matches the daily table
                   // and the market totals); the issuer history fills everything before it.
@@ -735,7 +762,7 @@ export default function XrpEtfTrackerPage() {
                 .map((e, i) => {
                   const pr = PROFILE[e.ticker];
                   const hist = d.history[e.ticker];
-                  const cum = hist ? hist.reduce((s, r) => s + r.flowUsd, 0) : null;
+                  const cum = hist ? hist.reduce((s, r) => s + (r.flowUsd ?? 0), 0) : null;
                   return (
                     <article className="xe-profile" key={e.ticker} id={`etf-${e.ticker.toLowerCase()}`}>
                       <div className="xe-profile-head">
@@ -836,12 +863,16 @@ export default function XrpEtfTrackerPage() {
           <section className="xe-sec" aria-labelledby="method">
             <h2 id="method">Method and sources</h2>
             <p>
-              Each issuer publishes its fund&rsquo;s holdings every trading day. We read XRP held, shares outstanding and
-              NAV from Bitwise, Franklin Templeton, Canary and 21Shares directly; Grayscale&rsquo;s figures come from its own fund page, which does not allow automated reads, so they are copied from the page as published. Issuer files land between about 7:00 and
-              10:00 ET the next morning, and the page is rebuilt after they do.
+              Each issuer publishes its fund&rsquo;s holdings every trading day, and we read XRP held, shares outstanding
+              and NAV from the issuer&rsquo;s own page or file, then rebuild this page. A day&rsquo;s net flow is the
+              change in shares outstanding times NAV (Franklin Templeton: the change in XRP held times the XRP price).
+              {late.length ? ` ${late.map((e) => e.issuer).join(" and ")} refuse automated reads, so ${late.map((e) => e.ticker).join(" and ")} show their latest published figures, with the date.` : ""}
             </p>
             <p>
-              Total daily and cumulative flows are as reported by {rep?.source ?? "SoSoValue"}. Share of supply uses the
+              The daily total adds the funds that published that day.{" "}
+              {rep?.cumulativeBasis ? `The cumulative net inflow is the ${cumulativeSource(d, dayLong)}. ` : null}
+              Flows before daily issuer reads began are per-fund figures from press reports, each with its source in
+              the dataset. Share of supply uses the
               total XRP supply on the ledger, the same figure as the <Link href="/xrp-rich-list">XRP Rich List</Link>.
               Price reference: {d.priceSource}.
             </p>
@@ -849,10 +880,15 @@ export default function XrpEtfTrackerPage() {
               {d.etfs.map((e) => (
                 <li key={e.ticker}>
                   {e.ticker}: <a href={e.source} target="_blank" rel="noopener noreferrer">{e.source.replace(/^https?:\/\//, "").split("/")[0]}</a>
-                  {e.verified ? "" : " (blocked; estimate)"}
+                  {late.includes(e) ? ` (latest published ${dayLong(e.asOf)})` : ""}
+                  {e.verified ? "" : "; XRP held estimated"}
                 </li>
               ))}
             </ul>
+            <p>
+              Data: <a href="/xrp-etf-tracker.json">JSON</a> (every fund, daily flows with sources) ·{" "}
+              <a href="/xrp-etf-tracker.md">Markdown</a>. Free to reuse under CC BY 4.0 with a link to this page.
+            </p>
           </section>
           {/* Next stops: two cards in the same flat, offset-shadow style as the hero. */}
           <nav className="xe-next" aria-label="More on XRP">

@@ -11,10 +11,18 @@ name: Update XRP ETF Tracker
 # more than 4 days old (covers weekends and a market holiday), so a silently
 # broken source gets noticed.
 
+# GitHub drops or delays scheduled runs on this repo by many hours, so there
+# are several slots on off-peak minutes, every day (a run with no new data
+# commits nothing). The XRP ETF Watchdog re-dispatches this job when the
+# data falls behind.
 on:
   schedule:
-    - cron: "30 12 * * 2-6"
-    - cron: "30 15 * * 2-6"
+    - cron: "11 12 * * *"
+    - cron: "47 13 * * *"
+    - cron: "17 15 * * *"
+    - cron: "53 16 * * *"
+    - cron: "37 18 * * *"
+    - cron: "7 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -86,8 +94,19 @@ jobs:
             const stale = d.etfs.filter((e) => e.stale).map((e) => e.ticker);
             console.log(`Published: as of ${d.asOf} (${days.toFixed(1)} days ago); stale sources: ${stale.join(", ") || "none"}`);
             if (!(days <= 4)) { console.log(`::error::XRP ETF data is ${Math.round(days)} days old.`); process.exit(1); }
+            // Trading days between a fund's figures and the newest fund's.
+            const tradingDaysBehind = (from, to) => { let n = 0; for (let t = Date.parse(from + "T00:00:00Z") + 864e5; t <= Date.parse(to + "T00:00:00Z"); t += 864e5) if (![0, 6].includes(new Date(t).getUTCDay())) n++; return n; };
+            const rows = d.etfs.map((e) => [e.ticker, e.asOf, tradingDaysBehind(e.asOf, d.asOf)]);
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, ["| Fund | Data as of | Trading days behind |", "|---|---|---:|", ...rows.map((r) => `| ${r.join(" | ")} |`)].join("\n") + "\n");
+            // Sources known to refuse automated requests warn; any other fund 2+ trading days behind fails the job.
+            const known = (process.env.KNOWN_UNREACHABLE || "").split(",").filter(Boolean);
+            const broken = rows.filter(([t, , n]) => n >= 2 && !known.includes(t));
             if (stale.length) console.log(`::warning::Stale sources kept their last good values: ${stale.join(", ")}`);
+            if (broken.length) { console.log(`::error::Source behind by 2+ trading days: ${broken.map((r) => r[0] + " (" + r[1] + ")").join(", ")}`); process.exit(1); }
           '
+        env:
+          # 21Shares and Grayscale refuse automated requests: tracked, not failing.
+          KNOWN_UNREACHABLE: "TOXR,GXRP"
 
   # Tell Bing / IndexNow that the tracker changed, once the deploy is live.
   notify-indexnow:
@@ -106,4 +125,9 @@ jobs:
         with:
           node-version: "20"
       - name: Notify IndexNow
-        run: node scripts/indexnow-submit.mjs --url=/xrp-etf-tracker --url=/xrp-etf-tracker.md --url=/xrp-etf-tracker.json
+        # Wait until the deploy serves the new data (the ISO date is in the
+        # page's JSON-LD dateModified) before telling crawlers.
+        run: >-
+          node scripts/indexnow-submit.mjs
+          --url=/xrp-etf-tracker --url=/xrp-etf-tracker.md --url=/xrp-etf-tracker.json
+          --wait-for=${{ needs.update-xrp-etf.outputs.asof }}
