@@ -197,7 +197,7 @@ export default function XrpEtfTrackerPage() {
 
   // Each takeaway leads with its figure (bold), then says what it means.
   // Optional third item: a signed figure, coloured green (in) or red (out).
-  const flowTakeaway: [string, string, number?][] = rep
+  const flowTakeaway: [string, string, number?][] = rep && !(partialDay && rep.dailyNetFlowUsd === 0)
       ? ([
           [
             rep.dailyNetFlowUsd === 0 ? "$0" : usdShort(Math.abs(rep.dailyNetFlowUsd)),
@@ -348,10 +348,15 @@ export default function XrpEtfTrackerPage() {
                   <span className="xe-meta-flow">
                     {usdShort(totalAum)} in XRP ETFs
                     <br />
-                    <span className={`xe-meta-s ${cls(rep.dailyNetFlowUsd)}`}>
-                      {flowStr(rep.dailyNetFlowUsd)} on {dayShort(rep.date)}
-                      {partialDay ? ` (${covered.length} of ${d.etfs.length} funds)` : ""}
-                    </span>
+                    {/* A day only some funds have reported is not a headline: it would read as
+                        "$0" when the rest simply have not published. Show XRP held instead. */}
+                    {partialDay ? (
+                      <span className="xe-meta-s">{xrpShort(totalXrp)} XRP held</span>
+                    ) : (
+                      <span className={`xe-meta-s ${cls(rep.dailyNetFlowUsd)}`}>
+                        {flowStr(rep.dailyNetFlowUsd)} on {dayShort(rep.date)}
+                      </span>
+                    )}
                   </span>
                 </>
               ) : null}

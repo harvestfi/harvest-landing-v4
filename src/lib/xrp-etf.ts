@@ -203,7 +203,7 @@ export function xrpEtfMarkdown(siteUrl: string) {
     "",
     "## Key takeaways",
     "",
-    ...(rep
+    ...(rep && !((rep.fundsCovered?.length ?? d.etfs.length) < d.etfs.length && rep.dailyNetFlowUsd === 0)
       ? [`- **${rep.dailyNetFlowUsd === 0 ? "$0" : money(Math.abs(rep.dailyNetFlowUsd))}** is the net ${rep.dailyNetFlowUsd < 0 ? "outflow" : rep.dailyNetFlowUsd > 0 ? "inflow" : "flow"} on ${dayLong(rep.date)} across ${flowScope(d)}.`]
       : []),
     `- **${xrpAmt(s.totalXrp)} XRP** is held by the ${d.etfs.length} US spot XRP ETFs, worth ${money(s.totalAum)} ${asOfPhrase(d, dayLong)}${s.supplyPct != null ? `: ${s.supplyPct.toFixed(2)}% of all XRP in existence` : ""}.`,

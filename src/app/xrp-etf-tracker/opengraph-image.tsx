@@ -20,7 +20,8 @@ export default async function Og() {
       stats: [
         { label: "Total assets", value: usdShort(s.totalAum) },
         { label: "XRP held", value: xrpShort(s.totalXrp) },
-        ...(d.reported
+        // The day's flow only when every fund has reported it.
+        ...(d.reported && (d.reported.fundsCovered?.length ?? d.etfs.length) >= d.etfs.length
           ? [{
               // Say how many funds the day covers when some have not published.
               label: (d.reported.fundsCovered?.length ?? d.etfs.length) < d.etfs.length ? `Net flow (${d.reported.fundsCovered?.length} of ${d.etfs.length} funds)` : "Net flow (24h)",
