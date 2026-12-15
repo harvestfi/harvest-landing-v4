@@ -676,7 +676,7 @@ export default function XrpEtfTrackerPage() {
                     </tr>
                   ))}
                   <tr className="xe-sum" data-pin="">
-                    <th scope="row">{dates.length} days, published</th>
+                    <th scope="row">{dates.length} days</th>
                     {histTickers.map((t) => (
                       <td key={t} className={cls(sumShown(t))}>{flowStr(sumShown(t))}</td>
                     ))}
