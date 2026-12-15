@@ -21,17 +21,16 @@ const DESCRIPTION =
 
 export function generateMetadata(): Metadata {
   const asOf = loadXrpEtf().asOf;
-  const date = new Date(`${asOf}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   return {
-  title: { absolute: `XRP ETF Tracker Today (${date}): Flows, Holdings and AUM | Harvest Finance` },
+  title: { absolute: "XRP ETF Tracker Today: Flows, Holdings and AUM | Harvest Finance" },
   description: DESCRIPTION,
   alternates: {
     canonical: URL,
     // The same tracker for machines: Markdown text and the full dataset.
     types: { "text/markdown": `${URL}.md`, "application/json": `${URL}.json` },
   },
-  openGraph: { title: `XRP ETF Tracker Today (${date})`, description: DESCRIPTION, url: URL, siteName: SITE_NAME, type: "website" },
-  twitter: { card: "summary_large_image", title: `XRP ETF Tracker Today (${date})`, description: DESCRIPTION },
+  openGraph: { title: "XRP ETF Tracker Today: Flows, Holdings and AUM", description: DESCRIPTION, url: URL, siteName: SITE_NAME, type: "website" },
+  twitter: { card: "summary_large_image", title: "XRP ETF Tracker Today: Flows, Holdings and AUM", description: DESCRIPTION },
   other: { "article:modified_time": asOf },
   };
 }
@@ -273,7 +272,7 @@ export default function XrpEtfTrackerPage() {
     {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: `XRP ETF Tracker Today: Flows, Holdings and AUM, ${dayLong(d.asOf)}`,
+      name: "XRP ETF Tracker Today: Flows, Holdings and AUM",
       url: URL,
       description: DESCRIPTION,
       dateModified: d.asOf,
@@ -303,9 +302,7 @@ export default function XrpEtfTrackerPage() {
               <span className="xe-h1-ico" aria-hidden="true">
                 <AssetIcon asset="XRP" size={44} priority decorative />
               </span>
-              XRP ETF Tracker Today: <span className="xe-u">flows, holdings</span> and AUM<span className="xe-h1-comma">,</span>{" "}
-              {/* The data date, not the build date: it is what "today" refers to. */}
-              <span className="xe-h1-date">{dayLong(d.asOf)}</span>
+              XRP ETF Tracker Today: <span className="xe-u">flows, holdings</span> and AUM
             </h1>
             <p className="xe-sub">
               {`This page tracks all ${d.etfs.length} US spot XRP ETFs (${byAum.map((e) => e.ticker).join(", ")}) in one place: how much XRP each holds, its assets and fee, and the money moving in and out, from each issuer's own data.`}
@@ -315,12 +312,6 @@ export default function XrpEtfTrackerPage() {
                 By <Link href="/about">Harvest Finance</Link>
                 <br />
                 <span className="xe-meta-s">Data from the {d.etfs.length} issuers</span>
-              </span>
-              <span className="xe-meta-sep" aria-hidden="true" />
-              <span>
-                {dayLong(d.asOf)}
-                <br />
-                <span className="xe-meta-s">Updated</span>
               </span>
               {rep ? (
                 <>

@@ -158,14 +158,14 @@ export function xrpEtfMarkdown(siteUrl: string) {
   const flowOn = (t: string, date: string) => d.flows?.[t]?.find((r) => r.date === date)?.flowUsd ?? 0;
   const lines: string[] = [
     "---",
-    `title: "XRP ETF Tracker Today: Flows, Holdings and AUM, ${dayLong(d.asOf)}"`,
+    `title: "XRP ETF Tracker Today: Flows, Holdings and AUM"`,
     `url: ${url}`,
     `updated: ${d.asOf}`,
     "publisher: Harvest Finance",
     "license: CC BY 4.0",
     "---",
     "",
-    `# XRP ETF Tracker Today: flows, holdings and AUM, ${dayLong(d.asOf)}`,
+    `# XRP ETF Tracker Today: flows, holdings and AUM`,
     "",
     `This page tracks all ${d.etfs.length} US spot XRP ETFs (${tickers.join(", ")}): how much XRP each holds, its assets and fee, and the money moving in and out, from each issuer's own data. Updated every US trading day.`,
     "",
