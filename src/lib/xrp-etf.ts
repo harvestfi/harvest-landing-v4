@@ -75,6 +75,68 @@ export const cumulativeSource = (d: XrpEtfData, day: (iso: string) => string): s
   return b ? `${b.seedSource.replace(/\s*\(.*\)$/, "")} total through ${day(b.seedDate)}, plus issuer-reported flows since` : d.reported?.source ?? "";
 };
 
+export type FlowWindow = {
+  days: 1 | 7 | 30;
+  start: string;
+  end: string;
+  /** Sum of every fund's published daily flows inside the window. */
+  totalUsd: number;
+  perFund: Record<string, number>;
+  /** Funds whose flow data stops before the window's end. */
+  endsEarly: { ticker: string; through: string }[];
+  /** Funds whose flow data starts after the window's start. */
+  startsLate: { ticker: string; from: string }[];
+};
+
+/**
+ * Net flows over the last 1, 7 and 30 days to the latest flow date: one bad or
+ * empty day never stands alone. Each fund contributes the days it has published
+ * (issuer history, then the per-fund daily series, which wins where both exist);
+ * where a fund's data ends early or starts late inside a window, the window says so.
+ */
+export function flowWindows(d: XrpEtfData): FlowWindow[] {
+  const end = d.reported?.date ?? d.asOf;
+  const sub = (iso: string, n: number) => new Date(Date.parse(`${iso}T00:00:00Z`) - n * 864e5).toISOString().slice(0, 10);
+  const series = Object.fromEntries(
+    d.etfs.map((e) => {
+      const m = new Map<string, number>();
+      for (const r of d.history[e.ticker] ?? []) if (r.flowUsd != null) m.set(r.date, r.flowUsd);
+      for (const r of d.flows?.[e.ticker] ?? []) m.set(r.date, r.flowUsd);
+      return [e.ticker, [...m].filter(([date]) => date <= end).sort((a, b) => a[0].localeCompare(b[0]))];
+    }),
+  ) as Record<string, [string, number][]>;
+  return ([1, 7, 30] as const).map((days) => {
+    const start = sub(end, days - 1);
+    const perFund: Record<string, number> = {};
+    const endsEarly: FlowWindow["endsEarly"] = [];
+    const startsLate: FlowWindow["startsLate"] = [];
+    for (const e of d.etfs) {
+      const rows = series[e.ticker];
+      const inside = rows.filter(([date]) => date >= start);
+      if (inside.length) perFund[e.ticker] = inside.reduce((s, [, v]) => s + v, 0);
+      const last = rows.at(-1)?.[0];
+      const first = rows[0]?.[0];
+      if (last && last < end) endsEarly.push({ ticker: e.ticker, through: last });
+      // A gap of more than 3 days at the start (a weekend is fine) counts as starting late.
+      if (first && first > start && Date.parse(first) - Date.parse(start) > 3 * 864e5) startsLate.push({ ticker: e.ticker, from: first });
+    }
+    return { days, start, end, totalUsd: Object.values(perFund).reduce((a, v) => a + v, 0), perFund, endsEarly, startsLate };
+  });
+}
+
+/** One clause on what a window covers, or "" when every fund covers all of it. */
+export const windowCoverage = (w: FlowWindow, day: (iso: string) => string): string => {
+  const parts: string[] = [];
+  const group = <T,>(xs: T[], key: (x: T) => string, tick: (x: T) => string) => {
+    const by = new Map<string, string[]>();
+    for (const x of xs) by.set(key(x), [...(by.get(key(x)) ?? []), tick(x)]);
+    return [...by].map(([k, ts]) => [ts.join(", "), k] as const);
+  };
+  for (const [ts, k] of group(w.endsEarly, (x) => x.through, (x) => x.ticker)) parts.push(`${ts} through ${day(k)}`);
+  for (const [ts, k] of group(w.startsLate, (x) => x.from, (x) => x.ticker)) parts.push(`${ts} from ${day(k)}`);
+  return parts.length ? `flow data for ${parts.join("; ")}` : "";
+};
+
 /** Which funds the latest daily flow covers: a fund that has not published for that day is left out, never counted as $0. */
 export const flowScope = (d: XrpEtfData): string => {
   const n = Object.keys(d.reported?.perEtf ?? {}).length;
@@ -141,6 +203,7 @@ export function xrpEtfJson(siteUrl: string) {
       cumulativeNetInflowUsd: d.reported?.cumulativeNetInflowUsd ?? null,
       cumulativeBasis: d.reported?.cumulativeBasis ?? null,
       fundsBehind: behindFunds(d).map((e) => ({ ticker: e.ticker, asOf: e.asOf })),
+      netFlowWindows: flowWindows(d),
     },
     xrpPriceUsd: d.xrpPrice,
     totalXrpSupply: d.totalSupplyXrp,
@@ -203,8 +266,14 @@ export function xrpEtfMarkdown(siteUrl: string) {
     "",
     "## Key takeaways",
     "",
-    ...(rep && !((rep.fundsCovered?.length ?? d.etfs.length) < d.etfs.length && rep.dailyNetFlowUsd === 0)
-      ? [`- **${rep.dailyNetFlowUsd === 0 ? "$0" : money(Math.abs(rep.dailyNetFlowUsd))}** is the net ${rep.dailyNetFlowUsd < 0 ? "outflow" : rep.dailyNetFlowUsd > 0 ? "inflow" : "flow"} on ${dayLong(rep.date)} across ${flowScope(d)}.`]
+    ...(rep
+      ? (() => {
+          const [w1, w7, w30] = flowWindows(d);
+          const cov = windowCoverage(w30, dayLong);
+          return [
+            `- **${signedMoney(w7.totalUsd)}** net ${w7.totalUsd < 0 ? "outflow" : "inflow"} over the 7 days to ${dayLong(w7.end)}; ${signedMoney(w30.totalUsd)} over 30 days and ${w1.totalUsd === 0 ? "$0" : signedMoney(w1.totalUsd)} on ${dayLong(w1.end)}${(rep.fundsCovered?.length ?? d.etfs.length) < d.etfs.length ? ` (${rep.fundsCovered?.length} of ${d.etfs.length} funds reported that day)` : ""}.${cov ? ` Sums of each fund's published daily flows (${cov}).` : ""}`,
+          ];
+        })()
       : []),
     `- **${xrpAmt(s.totalXrp)} XRP** is held by the ${d.etfs.length} US spot XRP ETFs, worth ${money(s.totalAum)} ${asOfPhrase(d, dayLong)}${s.supplyPct != null ? `: ${s.supplyPct.toFixed(2)}% of all XRP in existence` : ""}.`,
     `- **${((s.top.aumUsd ?? 0) / s.totalAum * 100).toFixed(0)}%** of all XRP ETF assets sit in ${s.top.name} (ticker ${s.top.ticker}), the largest XRP ETF.`,

@@ -10,7 +10,7 @@ import { AssetIcon } from "@/components/token-icons";
 import { EtfFlowChart } from "@/components/etf-flow-chart";
 import { SortableTables } from "@/components/sortable-tables";
 import { AssetsChartTools } from "@/components/assets-chart-tools";
-import { loadXrpEtf, usdShort, flowStr, flowScope, flowSentence, xrpShort, behindFunds, asOfPhrase, cumulativeSource, type XrpEtf } from "@/lib/xrp-etf";
+import { loadXrpEtf, usdShort, flowStr, flowSentence, xrpShort, behindFunds, asOfPhrase, cumulativeSource, flowWindows, windowCoverage, type XrpEtf } from "@/lib/xrp-etf";
 import "../_styles/asset-ld.css";
 import "../_styles/xrp-etf.css";
 
@@ -160,6 +160,9 @@ export default function XrpEtfTrackerPage() {
   const flagged = (e: XrpEtf) => !e.verified || late.includes(e);
   const covered = rep?.fundsCovered ?? Object.keys(rep?.perEtf ?? {});
   const partialDay = covered.length < d.etfs.length;
+  // Net flow over 1, 7 and 30 days: one empty or partial day never stands alone.
+  const [w1, w7, w30] = flowWindows(d);
+  const w30Coverage = windowCoverage(w30, dayLong);
 
   // Per-fund daily flows where the issuer publishes a full history.
   const flowSrc: Record<string, { date: string; flowUsd: number | null }[]> = d.flows && Object.keys(d.flows).length ? d.flows : d.history;
@@ -197,14 +200,12 @@ export default function XrpEtfTrackerPage() {
 
   // Each takeaway leads with its figure (bold), then says what it means.
   // Optional third item: a signed figure, coloured green (in) or red (out).
-  const flowTakeaway: [string, string, number?][] = rep && !(partialDay && rep.dailyNetFlowUsd === 0)
+  const flowTakeaway: [string, string, number?][] = rep
       ? ([
           [
-            rep.dailyNetFlowUsd === 0 ? "$0" : usdShort(Math.abs(rep.dailyNetFlowUsd)),
-            rep.dailyNetFlowUsd === 0
-              ? `is the net flow on ${dayLong(rep.date)} across ${flowScope(d)}: no shares were created or redeemed.`
-              : `is the net ${rep.dailyNetFlowUsd < 0 ? "outflow" : "inflow"} on ${dayLong(rep.date)} across ${flowScope(d)}${repTopEtf && repTop![1] !== 0 ? `, most of it ${rep.dailyNetFlowUsd < 0 ? "from" : "into"} ${repTopEtf.name} (${flowStr(repTop![1])})` : ""}.`,
-            rep.dailyNetFlowUsd,
+            usdShort(Math.abs(w7.totalUsd)),
+            `is the net ${w7.totalUsd < 0 ? "outflow from" : "inflow into"} US spot XRP ETFs over the 7 days to ${dayLong(w7.end)}: ${flowStr(w30.totalUsd)} over 30 days and ${flowStr(w1.totalUsd)} on ${dayLong(w1.end)}${partialDay ? ` (${covered.length} of ${d.etfs.length} funds reported that day)` : repTopEtf && repTop![1] !== 0 ? `, most of it ${rep.dailyNetFlowUsd < 0 ? "from" : "into"} ${repTopEtf.name} (${flowStr(repTop![1])})` : ""}.${w30Coverage ? ` Sums of each fund's published daily flows (${w30Coverage}).` : ""}`,
+            w7.totalUsd,
           ],
         ] as [string, string, number?][])
       : [];
@@ -214,7 +215,8 @@ export default function XrpEtfTrackerPage() {
   ];
   const takeaways: [string, string, number?][] = [
     // Lead with the latest net flow when every fund has reported it; otherwise with holdings.
-    ...(partialDay ? [holdingsTakeaway, ...flowTakeaway] : [...flowTakeaway, holdingsTakeaway]),
+    ...flowTakeaway,
+    holdingsTakeaway,
     [
       `${((aum(top) / totalAum) * 100).toFixed(0)}%`,
       `of all XRP ETF assets sit in ${top.name} (ticker ${top.ticker}), the largest XRP ETF with ${usdShort(aum(top))} on ${dayLong(d.asOf)}.`,
@@ -348,15 +350,15 @@ export default function XrpEtfTrackerPage() {
                   <span className="xe-meta-flow">
                     {usdShort(totalAum)} in XRP ETFs
                     <br />
-                    {/* A day only some funds have reported is not a headline: it would read as
-                        "$0" when the rest simply have not published. Show XRP held instead. */}
-                    {partialDay ? (
-                      <span className="xe-meta-s">{xrpShort(totalXrp)} XRP held</span>
-                    ) : (
-                      <span className={`xe-meta-s ${cls(rep.dailyNetFlowUsd)}`}>
-                        {flowStr(rep.dailyNetFlowUsd)} on {dayShort(rep.date)}
-                      </span>
-                    )}
+                    {/* Net flow over three windows, so one empty or partial day never stands alone. */}
+                    <span className="xe-meta-s xe-meta-windows" title={w30Coverage ? `Sums of each fund's published daily flows (${w30Coverage})` : undefined}>
+                      {[w1, w7, w30].map((w, i) => (
+                        <span key={w.days}>
+                          {i ? " · " : ""}
+                          {w.days}d <span className={cls(w.totalUsd)}>{flowStr(w.totalUsd)}</span>
+                        </span>
+                      ))}
+                    </span>
                   </span>
                 </>
               ) : null}
@@ -390,7 +392,7 @@ export default function XrpEtfTrackerPage() {
                           ) : null}
                           {n}
                         </strong>{" "}
-                        <span className="xe-signed-tag">(24h)</span> {t}
+                        <span className="xe-signed-tag">(7d)</span> {t}
                       </>
                     ) : (
                       <>
