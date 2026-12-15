@@ -353,8 +353,8 @@ export default function XrpEtfTrackerPage() {
                     {/* Net flow over three windows, so one empty or partial day never stands alone. */}
                     <span className="xe-meta-s xe-meta-windows" title={w30Coverage ? `Sums of each fund's published daily flows (${w30Coverage})` : undefined}>
                       {[w1, w7, w30].map((w, i) => (
-                        <span key={w.days}>
-                          {i ? " · " : ""}
+                        <span key={w.days} className="xe-win">
+                          {i ? <span className="xe-win-sep"> · </span> : null}
                           {w.days}d <span className={cls(w.totalUsd)}>{flowStr(w.totalUsd)}</span>
                         </span>
                       ))}
