@@ -380,7 +380,7 @@
    "feeNote": "waived on first $5B through 2026-05-31 (expired)",
    "custodian": "Coinbase Custody Trust Co.",
    "xrpHeld": 303309072.55,
-   "aumUsd": 231426000,
+   "aumUsd": 231520000,
    "sharesOut": 27950000,
    "nav": 8.28,
    "asOf": "2026-12-14",
@@ -440,9 +440,10 @@
    "sharesOut": 2660100,
    "nav": 15.35,
    "asOf": "2026-12-07",
-   "verified": true,
+   "verified": false,
    "source": "https://etfs.grayscale.com/gxrp",
-   "stale": true
+   "stale": true,
+   "note": "XRP held is estimated as assets divided by the XRP price; Grayscale's site refuses automated reads."
   }
  ],
  "other": [
@@ -454,7 +455,8 @@
    "aumUsd": 25678500,
    "feePct": 0.75,
    "note": "1940 Act fund that holds XRP partly through other products; not counted in spot totals.",
-   "source": "https://www.rexshares.com/xrpr/"
+   "source": "https://www.rexshares.com/xrpr/",
+   "asOf": "2026-12-08"
   },
   {
    "ticker": "AXRP",
@@ -464,7 +466,8 @@
    "aumUsd": 193838296.24,
    "feePct": 2.5,
    "note": "European exchange-traded product; not a US ETF.",
-   "source": "https://api.primary.21shares.com/api/product_details/AXRP"
+   "source": "https://api.primary.21shares.com/api/product_details/AXRP",
+   "asOf": "2026-12-08"
   },
   {
    "ticker": "XRPW/WXRP",
@@ -474,15 +477,26 @@
    "aumUsd": null,
    "feePct": 0.5,
    "note": "European exchange-traded product; not a US ETF.",
-   "source": "https://www.wisdomtree.com/lu/products/digital-assets/wisdomtree-physical-xrp"
+   "source": "https://www.wisdomtree.com/lu/products/digital-assets/wisdomtree-physical-xrp",
+   "asOf": "2026-12-08"
   }
  ],
  "reported": {
   "source": "Harvest calculation from issuer data",
   "date": "2026-12-14",
   "dailyNetFlowUsd": 0,
-  "totalNetAssetsUsd": 830957190.7299999,
+  "totalNetAssetsUsd": 831051190.7299999,
   "cumulativeNetInflowUsd": 1755929300,
+  "cumulativeBasis": {
+   "seedUsd": 1756000000,
+   "seedDate": "2026-12-08",
+   "seedSource": "SoSoValue cumulative net inflow (rounded to $1M)",
+   "since": "issuer flows added after the seed date"
+  },
+  "fundsCovered": [
+   "XRPZ",
+   "XRPC"
+  ],
   "perEtf": {
    "XRPZ": 0,
    "XRPC": 0
@@ -2408,7 +2422,7 @@
     "aumUsd": 242069570.87,
     "sharesOut": 12280000,
     "nav": 19.71,
-    "flowUsd": null
+    "flowUsd": 242038800
    },
    {
     "date": "2025-12-12",
@@ -4163,5 +4177,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-15T19:17:49.346Z"
+ "updatedAt": "2026-12-15T19:26:39.678Z"
 }

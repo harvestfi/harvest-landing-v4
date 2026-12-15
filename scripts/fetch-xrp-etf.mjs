@@ -36,6 +36,14 @@ const num = (s) => {
   const n = Number(String(s).replace(/[$,%\s]/g, ""));
   return Number.isFinite(n) ? n : null;
 };
+// A dollar amount as issuers print it: "$231.52 Million", "$40.8M", "$38,662,018".
+const usd = (s) => {
+  const m = String(s ?? "").match(/\$?\s*([\d,]+(?:\.\d+)?)\s*(K|M|B|thousand|million|billion)?\b/i);
+  if (!m) return null;
+  const n = num(m[1]);
+  const unit = (m[2] || "").toLowerCase()[0];
+  return n == null ? null : n * ({ k: 1e3, t: 1e3, m: 1e6, b: 1e9 }[unit] ?? 1);
+};
 const isoFromUs = (s) => {
   const m = String(s || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   return m ? `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}` : null;
@@ -125,7 +133,7 @@ async function franklin() {
     xrpHeld: num(xrp?.elemvalue),
     sharesOut: num(fact(/Shares Outstanding/i)?.elemvalue),
     nav: num(nav?.navvalue),
-    aumUsd: num(aum?.totnetassets),
+    aumUsd: usd(aum?.totnetassets), // "$231.52 Million"
     source: url,
   };
 }
@@ -214,7 +222,11 @@ async function grayscale() {
     xrpHeld: after(/Total XRP in (?:the )?(?:Fund|Trust)/i),
     sharesOut: after(/Shares Outstanding/i),
     nav: after(/NAV(?: per share)?/i, /\$\s*([\d,]+\.\d+)/),
-    aumUsd: after(/Assets Under Management|AUM/i, /\$\s*([\d,]+(?:\.\d+)?)/),
+    // The fund's own figure, not the firm-wide "AUM as of ..." footnote; usd() applies any M/B suffix.
+    aumUsd: (() => {
+      const i = t.search(/ASSETS UNDER MANAGEMENT \(NON-GAAP\)|GAAP AUM/i);
+      return i < 0 ? null : usd(t.slice(i, i + 160).match(/\$\s*[\d,]+(?:\.\d+)?\s*[KMB]?\b/i)?.[0]);
+    })(),
     source: url,
   };
 }
@@ -288,7 +300,7 @@ for (const e of data.etfs) {
     sharesOut: r.sharesOut,
     nav: r.nav,
     aumUsd: r.aumUsd ?? Math.round(r.sharesOut * r.nav),
-    xrpHeld: r.xrpHeld ?? e.xrpHeld,
+    xrpHeld: r.xrpHeld ?? null, // never carry an old figure into a fresh reading
     asOf: r.date,
     verified: true,
     stale: false,
@@ -363,6 +375,9 @@ if (latest) {
     dailyNetFlowUsd: day,
     totalNetAssetsUsd: data.etfs.reduce((s, e) => s + (e.aumUsd ?? 0), 0),
     cumulativeNetInflowUsd: prevCum + added,
+    // The cumulative figure is a seed (a third-party total) moved by the flows added since.
+    cumulativeBasis: data.reported?.cumulativeBasis ?? null,
+    fundsCovered: Object.keys(perEtf),
     perEtf,
   };
 }

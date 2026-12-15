@@ -6,6 +6,7 @@ import { SITE_AUTHOR } from "@/lib/author";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { AssetIcon } from "@/components/token-icons";
+import { loadXrpEtf, xrpEtfSummary, xrpShort } from "@/lib/xrp-etf";
 import richListHeader from "@/assets/icons/XRP Rich List Header.png";
 import {
   breadcrumbSchema,
@@ -1481,6 +1482,21 @@ export default function XrpRichListPage() {
             is still only as complete as the {data.concentration.labelledAccounts}{" "}
             accounts named in this list as of {snapDate}.
           </p>
+          {(() => {
+            // ETF custody is the newest kind of pooled holder: point to the tracker.
+            const etf = loadXrpEtf();
+            const sum = xrpEtfSummary(etf);
+            return (
+              <p className="rl-section-intro">
+                Spot ETFs are the newest pooled holder: the {etf.etfs.length} US spot XRP
+                ETFs held {xrpShort(sum.totalXrp)} XRP
+                {sum.supplyPct != null ? `, ${sum.supplyPct.toFixed(2)}% of all XRP,` : ""} at their custodians
+                as of {new Date(`${etf.asOf}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}.
+                The <Link href="/xrp-etf-tracker">XRP ETF tracker</Link> follows their daily flows, holdings and
+                assets fund by fund.
+              </p>
+            );
+          })()}
 
           {data.concentration.ripplePctOfXrp != null ? (
             <p className="rl-section-intro">

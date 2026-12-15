@@ -20,9 +20,12 @@ export type XrpEtf = {
   nav: number | null;
   asOf: string;
   verified: boolean;
+  /** The issuer's figures could not be read on the latest run: these are its last published ones. */
+  stale?: boolean;
+  note?: string;
   source: string;
 };
-export type HistRow = { date: string; aumUsd: number; sharesOut: number; nav: number; flowUsd: number };
+export type HistRow = { date: string; aumUsd: number; sharesOut: number; nav: number; flowUsd: number | null };
 export type FlowRow = { date: string; flowUsd: number; source: string; method: string };
 export type XrpEtfData = {
   /** Per-fund daily net flows (USD) for every fund, each with its source. */
@@ -32,13 +35,17 @@ export type XrpEtfData = {
   priceSource: string;
   totalSupplyXrp: number | null;
   etfs: XrpEtf[];
-  other: { ticker: string; name: string; issuer: string; venue: string; aumUsd: number | null; feePct: number | null; note: string; source: string }[];
+  other: { ticker: string; name: string; issuer: string; venue: string; aumUsd: number | null; feePct: number | null; note: string; source: string; asOf?: string }[];
   reported: {
     source: string;
     date: string;
     dailyNetFlowUsd: number;
     totalNetAssetsUsd: number;
     cumulativeNetInflowUsd: number;
+    /** The cumulative figure is a third-party seed moved by the flows added since. */
+    cumulativeBasis?: { seedUsd: number; seedDate: string; seedSource: string; since: string } | null;
+    /** Funds with a figure for `date`; the others had not published. */
+    fundsCovered?: string[];
     perEtf: Record<string, number>;
   } | null;
   history: Record<string, HistRow[]>;
@@ -53,11 +60,26 @@ export const usdShort = (x: number) => {
   const s = a >= 1e9 ? `$${(a / 1e9).toFixed(2)}B` : a >= 1e6 ? `$${(a / 1e6).toFixed(1)}M` : a >= 1e3 ? `$${Math.round(a / 1e3)}K` : `$${Math.round(a)}`;
   return x < 0 ? `-${s}` : s;
 };
+/** Funds whose latest figures are older than the page's date (source down or not yet published). */
+export const behindFunds = (d: XrpEtfData): XrpEtf[] => d.etfs.filter((e) => e.stale || e.asOf < d.asOf);
+
+/** "as of December 14, 2026 (latest published: TOXR December 8, 2026, ...)": every fund's date, said once. */
+export const asOfPhrase = (d: XrpEtfData, day: (iso: string) => string): string => {
+  const late = behindFunds(d);
+  return `as of ${day(d.asOf)}${late.length ? ` (latest published: ${late.map((e) => `${e.ticker} ${day(e.asOf)}`).join(", ")})` : ""}`;
+};
+
+/** How the cumulative net inflow was built, in one clause. */
+export const cumulativeSource = (d: XrpEtfData, day: (iso: string) => string): string => {
+  const b = d.reported?.cumulativeBasis;
+  return b ? `${b.seedSource.replace(/\s*\(.*\)$/, "")} total through ${day(b.seedDate)}, plus issuer-reported flows since` : d.reported?.source ?? "";
+};
+
 /** Which funds the latest daily flow covers: a fund that has not published for that day is left out, never counted as $0. */
 export const flowScope = (d: XrpEtfData): string => {
   const n = Object.keys(d.reported?.perEtf ?? {}).length;
   const all = d.etfs.length;
-  return n >= all ? `the ${all} US spot XRP ETFs` : `the ${n} of ${all} US spot XRP ETFs that have published that day`;
+  return n >= all ? `the ${all} US spot XRP ETFs` : `the ${n} of ${all} US spot XRP ETFs that have published for that day`;
 };
 
 /** One sentence on the latest daily net flow, worded for inflow, outflow or none. */
@@ -65,8 +87,8 @@ export const flowSentence = (d: XrpEtfData, money: (x: number) => string, day: (
   const r = d.reported;
   if (!r) return null;
   const v = r.dailyNetFlowUsd;
-  if (v === 0) return `On ${day(r.date)} ${flowScope(d)} had no net flow: no shares were created or redeemed.`;
-  return `On ${day(r.date)} ${flowScope(d)} had net ${v < 0 ? "outflows" : "inflows"} of ${money(Math.abs(v))}.`;
+  if (v === 0) return `On ${day(r.date)}, ${flowScope(d)} had no net flow: no shares were created or redeemed.`;
+  return `On ${day(r.date)}, ${flowScope(d)} had net ${v < 0 ? "outflows" : "inflows"} of ${money(Math.abs(v))}.`;
 };
 
 export const flowStr = (x: number) => (x === 0 ? "$0" : `${x > 0 ? "+" : ""}${usdShort(x)}`);
@@ -101,9 +123,11 @@ export function xrpEtfJson(siteUrl: string) {
     license: "https://creativecommons.org/licenses/by/4.0/",
     asOf: d.asOf,
     notes: [
-      "Holdings, shares outstanding and NAV are each issuer's own published figures.",
+      "Holdings, shares outstanding and NAV are each issuer's own published figures, read every US trading day.",
       "A day's net flow is the change in shares outstanding times NAV; positive = shares created, negative = redeemed.",
-      "For funds that publish no daily history, daily flows are the per-fund figures as published by trackers, checked against issuer holdings.",
+      "Flow methods (per row): issuer_delta = issuer's share count; issuer_delta_xrp = change in XRP held times price (Franklin); sosovalue_report, third_party_report, sosovalue_weekly_residual = per-fund figures from press reports, used before issuer data was read daily.",
+      "A fund marked stale could not be read on the latest run; its figures are the last ones it published (see its asOf). Totals add each fund's latest figure.",
+      "The cumulative net inflow is SoSoValue's total on the seed date plus the issuer-reported flows added since (see cumulativeBasis).",
       "Share of supply uses the total XRP supply on the ledger.",
     ],
     totals: {
@@ -113,7 +137,10 @@ export function xrpEtfJson(siteUrl: string) {
       shareOfXrpSupplyPct: s.supplyPct,
       latestDailyNetFlowUsd: d.reported?.dailyNetFlowUsd ?? null,
       latestDailyNetFlowDate: d.reported?.date ?? null,
+      latestDailyNetFlowFunds: d.reported?.fundsCovered ?? null,
       cumulativeNetInflowUsd: d.reported?.cumulativeNetInflowUsd ?? null,
+      cumulativeBasis: d.reported?.cumulativeBasis ?? null,
+      fundsBehind: behindFunds(d).map((e) => ({ ticker: e.ticker, asOf: e.asOf })),
     },
     xrpPriceUsd: d.xrpPrice,
     totalXrpSupply: d.totalSupplyXrp,
@@ -131,6 +158,9 @@ export function xrpEtfJson(siteUrl: string) {
       navUsd: e.nav,
       shareOfEtfAssetsPct: s.totalAum ? ((e.aumUsd ?? 0) / s.totalAum) * 100 : null,
       asOf: e.asOf,
+      stale: !!e.stale,
+      estimated: !e.verified,
+      note: e.note ?? null,
       source: e.source,
     })),
     dailyFlowsUsd: d.flows ?? {},
@@ -155,38 +185,40 @@ export function xrpEtfMarkdown(siteUrl: string) {
   const rep = d.reported;
   const tickers = s.byAum.map((e) => e.ticker);
   const dates = [...new Set(Object.values(d.flows ?? {}).flatMap((rows) => rows.map((r) => r.date)))].sort().reverse().slice(0, 10);
-  const flowOn = (t: string, date: string) => d.flows?.[t]?.find((r) => r.date === date)?.flowUsd ?? 0;
+  // A fund with no figure for a day is "n/a", never $0.
+  const flowOn = (t: string, date: string) => d.flows?.[t]?.find((r) => r.date === date)?.flowUsd ?? null;
+  const first = [...d.etfs].sort((a, b) => a.launch.localeCompare(b.launch))[0];
   const lines: string[] = [
     "---",
-    `title: "XRP ETF Tracker Today: Flows, Holdings and AUM"`,
+    `title: "XRP ETF Tracker Today: Flows, Holdings & AUM"`,
     `url: ${url}`,
     `updated: ${d.asOf}`,
     "publisher: Harvest Finance",
     "license: CC BY 4.0",
     "---",
     "",
-    `# XRP ETF Tracker Today: flows, holdings and AUM`,
+    `# XRP ETF Tracker Today: flows, holdings & AUM`,
     "",
-    `This page tracks all ${d.etfs.length} US spot XRP ETFs (${tickers.join(", ")}): how much XRP each holds, its assets and fee, and the money moving in and out, from each issuer's own data. Updated every US trading day.`,
+    `US spot XRP ETFs hold ${xrpAmt(s.totalXrp)} XRP worth ${money(s.totalAum)}${s.supplyPct != null ? ` (${s.supplyPct.toFixed(2)}% of all XRP)` : ""}, ${asOfPhrase(d, dayLong)}. ${s.top.name} (${s.top.ticker}) is the largest. This page tracks all ${d.etfs.length} (${tickers.join(", ")}) from each issuer's own holdings data, updated every US trading day.`,
     "",
     "## Key takeaways",
     "",
     ...(rep
-      ? [`- **${rep.dailyNetFlowUsd === 0 ? "$0" : money(Math.abs(rep.dailyNetFlowUsd))} (24h)** is the net ${rep.dailyNetFlowUsd < 0 ? "outflow from" : rep.dailyNetFlowUsd > 0 ? "inflow into" : "flow across"} ${flowScope(d)} on ${dayLong(rep.date)}.`]
+      ? [`- **${rep.dailyNetFlowUsd === 0 ? "$0" : money(Math.abs(rep.dailyNetFlowUsd))}** is the net ${rep.dailyNetFlowUsd < 0 ? "outflow" : rep.dailyNetFlowUsd > 0 ? "inflow" : "flow"} on ${dayLong(rep.date)} across ${flowScope(d)}.`]
       : []),
-    `- **${xrpAmt(s.totalXrp)} XRP** is held by the ${d.etfs.length} US spot XRP ETFs, worth ${money(s.totalAum)} on ${dayLong(d.asOf)}${s.supplyPct != null ? `: ${s.supplyPct.toFixed(2)}% of all XRP in existence` : ""}.`,
+    `- **${xrpAmt(s.totalXrp)} XRP** is held by the ${d.etfs.length} US spot XRP ETFs, worth ${money(s.totalAum)} ${asOfPhrase(d, dayLong)}${s.supplyPct != null ? `: ${s.supplyPct.toFixed(2)}% of all XRP in existence` : ""}.`,
     `- **${((s.top.aumUsd ?? 0) / s.totalAum * 100).toFixed(0)}%** of all XRP ETF assets sit in ${s.top.name} (ticker ${s.top.ticker}), the largest XRP ETF.`,
-    ...(rep ? [`- **${signedMoney(rep.cumulativeNetInflowUsd)}** in net inflows since the first fund launched on November 13, 2025.`] : []),
+    ...(rep ? [`- **About ${money(Math.round(rep.cumulativeNetInflowUsd / 1e7) * 1e7)}** in net inflows since the first fund launched on ${dayLong(first.launch)} (${cumulativeSource(d, dayLong)}).`] : []),
     "",
     "## How much XRP do XRP ETFs hold?",
     "",
-    "| ETF | Issuer | Assets | XRP held | Share | NAV | Fee |",
-    "|---|---|---:|---:|---:|---:|---:|",
+    "| ETF | Issuer | Assets | XRP held | Share | NAV | Fee | As of |",
+    "|---|---|---:|---:|---:|---:|---:|---|",
     ...s.byAum.map(
       (e) =>
-        `| ${e.ticker} | ${e.issuer} | ${e.aumUsd != null ? money(e.aumUsd) : "n/a"} | ${e.xrpHeld != null ? xrpAmt(e.xrpHeld) : "n/a"} | ${(((e.aumUsd ?? 0) / s.totalAum) * 100).toFixed(1)}% | ${e.nav != null ? `$${e.nav.toFixed(2)}` : "n/a"} | ${e.feePct.toFixed(2)}% |`,
+        `| ${e.ticker} | ${e.issuer} | ${e.aumUsd != null ? money(e.aumUsd) : "n/a"} | ${e.xrpHeld != null ? `${xrpAmt(e.xrpHeld)}${e.verified ? "" : " (est.)"}` : "n/a"} | ${(((e.aumUsd ?? 0) / s.totalAum) * 100).toFixed(1)}% | ${e.nav != null ? `$${e.nav.toFixed(2)}` : "n/a"} | ${e.feePct.toFixed(2)}% | ${e.asOf}${e.stale ? " (latest published)" : ""} |`,
     ),
-    `| **Total** | | **${money(s.totalAum)}** | **${xrpAmt(s.totalXrp)}** | 100% | | |`,
+    `| **Total** | | **${money(s.totalAum)}** | **${xrpAmt(s.totalXrp)}** | 100% | | | |`,
     "",
     "## What are the latest XRP ETF flows?",
     "",
@@ -195,7 +227,9 @@ export function xrpEtfMarkdown(siteUrl: string) {
     `|---|${tickers.map(() => "---:").join("|")}|---:|`,
     ...dates.map((date) => {
       const vals = tickers.map((t) => flowOn(t, date));
-      return `| ${date} | ${vals.map((v) => (v === 0 ? "$0" : signedMoney(v))).join(" | ")} | ${signedMoney(vals.reduce((a, v) => a + v, 0))} |`;
+      const known = vals.filter((v): v is number => v != null);
+      const total = known.reduce((a, v) => a + v, 0);
+      return `| ${date} | ${vals.map((v) => (v == null ? "n/a" : v === 0 ? "$0" : signedMoney(v))).join(" | ")} | ${total === 0 ? "$0" : signedMoney(total)}${known.length < vals.length ? ` (${known.length} of ${vals.length} funds)` : ""} |`;
     }),
     "",
     "## What XRP ETFs are there?",
@@ -212,11 +246,11 @@ export function xrpEtfMarkdown(siteUrl: string) {
       ]),
     "## Which XRP funds are not spot ETFs?",
     "",
-    ...d.other.map((o) => `- **${o.ticker}** (${o.name}, ${o.venue})${o.aumUsd != null ? `: ${money(o.aumUsd)} in assets` : ""}.`),
+    ...d.other.map((o) => `- **${o.ticker}** (${o.name}, ${o.venue})${o.aumUsd != null ? `: ${money(o.aumUsd)} in assets${o.asOf ? ` as of ${dayLong(o.asOf)}` : ""}` : ""}. ${o.note}`),
     "",
     "## Method and sources",
     "",
-    "Each issuer publishes its fund's holdings every trading day; XRP held, shares outstanding and NAV are read from each issuer. A day's net flow is the change in shares outstanding times NAV. Total daily and cumulative flows as reported by SoSoValue. Share of supply uses the total XRP supply on the ledger.",
+    `Each issuer publishes its fund's holdings every trading day; XRP held, shares outstanding and NAV are read from each issuer. A day's net flow is the change in shares outstanding times NAV (Franklin: change in XRP held times price). Flows before daily issuer reads began come from per-fund figures in press reports (sources per row in the JSON). The daily total adds the funds that published that day. The cumulative net inflow is the ${cumulativeSource(d, dayLong)}.${behindFunds(d).length ? ` ${behindFunds(d).map((e) => e.ticker).join(" and ")}: the issuer's site refuses automated reads, so these are its latest published figures.` : ""} Share of supply uses the total XRP supply on the ledger.`,
     "",
     ...s.byAum.map((e) => `- ${e.ticker}: ${e.source}`),
     "",

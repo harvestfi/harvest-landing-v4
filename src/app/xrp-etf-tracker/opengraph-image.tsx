@@ -4,7 +4,7 @@ import { loadXrpEtf, xrpEtfSummary, usdShort, flowStr, xrpShort } from "@/lib/xr
 export const dynamic = "force-static";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = "XRP ETF Tracker by Harvest Finance";
+export const alt = "XRP ETF Tracker: total assets, XRP held and the latest net flow of the US spot XRP ETFs";
 
 export default async function Og() {
   const fonts = await loadOgFonts();
@@ -20,7 +20,14 @@ export default async function Og() {
       stats: [
         { label: "Total assets", value: usdShort(s.totalAum) },
         { label: "XRP held", value: xrpShort(s.totalXrp) },
-        ...(d.reported ? [{ label: "Net flow (24h)", value: flowStr(d.reported.dailyNetFlowUsd), accent: true }] : []),
+        ...(d.reported
+          ? [{
+              // Say how many funds the day covers when some have not published.
+              label: (d.reported.fundsCovered?.length ?? d.etfs.length) < d.etfs.length ? `Net flow (${d.reported.fundsCovered?.length} of ${d.etfs.length} funds)` : "Net flow (24h)",
+              value: flowStr(d.reported.dailyNetFlowUsd),
+              accent: true,
+            }]
+          : []),
       ],
       footer: "harvest.finance/xrp-etf-tracker",
     },
