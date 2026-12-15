@@ -1,0 +1,79 @@
+name: XRP ETF Watchdog
+
+# Keeps /xrp-etf-tracker current when GitHub drops or delays the updater's
+# scheduled runs, which it does on this repo by many hours.
+#
+# 1. If main's data is behind the latest trading day that issuers should have
+#    published by now, dispatch "Update XRP ETF Tracker".
+# 2. Fail (red run, notification) when the data is two or more trading days
+#    behind, or when production serves different data from main for over an
+#    hour (a failing Vercel build).
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+    - cron: "41 9 * * *"
+    - cron: "13 14 * * *"
+    - cron: "29 17 * * *"
+    - cron: "51 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Compare data with the expected trading day
+        id: eval
+        run: |
+          node -e '
+            const d = require("./data/xrp-etf.json");
+            const weekday = (t) => ![0, 6].includes(t.getUTCDay());
+            const prevWeekday = (t) => { const x = new Date(t); do x.setUTCDate(x.getUTCDate() - 1); while (!weekday(x)); return x; };
+            // Issuers post a trading day the next morning, US time: by 16:00 UTC
+            // the previous weekday is due, before that the one before it.
+            const now = new Date();
+            const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+            let due = prevWeekday(today);
+            if (now.getUTCHours() < 16) due = prevWeekday(due);
+            const iso = (t) => t.toISOString().slice(0, 10);
+            const expected = iso(due);
+            const grace = iso(prevWeekday(due));
+            const out = { asOf: d.asOf, expected, updatedAt: d.updatedAt };
+            console.log(JSON.stringify(out));
+            require("fs").appendFileSync(process.env.GITHUB_OUTPUT,
+              `behind=${d.asOf < expected}\nlate=${d.asOf < grace}\nasof=${d.asOf}\nupdated=${d.updatedAt}\n`);
+          '
+
+      - name: Re-run the updater
+        if: steps.eval.outputs.behind == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-xrp-etf.yml --ref main --repo "$GITHUB_REPOSITORY"
+
+      - name: Production serves main's data
+        run: |
+          live=$(curl -fsS https://harvest.finance/xrp-etf-tracker.json | node -e 'let s="";process.stdin.on("data",c=>s+=c).on("end",()=>{const j=JSON.parse(s);console.log(j.asOf ?? j.data?.asOf ?? "")})')
+          repo='${{ steps.eval.outputs.asof }}'
+          echo "production asOf=$live, main asOf=$repo"
+          age=$(( $(date +%s) - $(date -d '${{ steps.eval.outputs.updated }}' +%s) ))
+          if [ "$live" != "$repo" ] && [ "$age" -gt 3600 ]; then
+            echo "::error::Production serves XRP ETF data as of $live, main has $repo (committed $((age / 60)) min ago): the deploy is failing."
+            exit 1
+          fi
+
+      - name: Fail when the data is two trading days behind
+        if: steps.eval.outputs.late == 'true'
+        run: |
+          echo "::error::XRP ETF data is as of ${{ steps.eval.outputs.asof }}, two or more trading days behind. The updater was re-dispatched; check its last runs."
+          exit 1

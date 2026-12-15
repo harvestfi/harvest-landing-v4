@@ -370,9 +370,15 @@ if (existsSync(RICH)) {
   const m = readFileSync(RICH, "utf8").match(/"totalSupplyXrp":\s*([0-9.e+]+)/);
   if (m) data.totalSupplyXrp = Number(m[1]);
 }
-data.updatedAt = new Date().toISOString();
+// Touch updatedAt only when the figures changed, so a run with nothing new
+// leaves the file as it was: no commit, no rebuild.
+const strip_ = (o) => JSON.stringify({ ...o, updatedAt: undefined });
+const before = existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : {};
+const changed = strip_(before) !== strip_(data);
+data.updatedAt = changed ? new Date().toISOString() : before.updatedAt;
 
 const stale = data.etfs.filter((e) => e.stale).map((e) => e.ticker);
 log(`as of ${data.asOf}; new flow days: ${[...newDates].sort().join(", ") || "none"}; stale: ${stale.join(", ") || "none"}`);
 if (DRY) log("dry run: not writing", FILE);
-else writeFileSync(FILE, JSON.stringify(data, null, 1) + "\n");
+else if (changed) writeFileSync(FILE, JSON.stringify(data, null, 1) + "\n");
+else log("no change; file left as is");
