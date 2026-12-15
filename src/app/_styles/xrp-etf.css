@@ -388,7 +388,6 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Date in the headline: same weight, gold, on its own line. */
-.xe-h1-date { display: block; margin-top: 10px; font-size: 0.5em; font-weight: 700; letter-spacing: -0.01em; color: var(--xe-gold); }
 
 /* ---------- Hero v4: fit every screen ----------
    100vw includes the vertical scrollbar, so the full-bleed wrapper made the page
@@ -444,7 +443,6 @@ html:has(.xe), body:has(.xe) { overflow-x: clip; }
 /* Light brand bars (Bitwise white, 21Shares grey) need an outline on a light card. */
 .xe-bar-fill { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--xe-ink) 22%, transparent); }
 /* Date inline in the headline, same size, in gold. */
-.xe-h1 .xe-h1-date { display: inline; margin: 0; font-size: 1em; font-weight: inherit; letter-spacing: inherit; color: var(--xe-gold); white-space: nowrap; }
 /* Byline, update and total on one line, with separators between them. */
 .xe-meta { flex-wrap: nowrap; }
 .xe-meta-flow { flex-basis: auto; }
@@ -492,10 +490,9 @@ html:has(.xe), body:has(.xe) { overflow-x: clip; }
   .xe-h1 { font-size: 26px; line-height: 1.15; margin-bottom: 16px; }
   .xe-h1-ico { width: 0.95em; height: 0.95em; }
   .xe-u { text-decoration-thickness: 3px; text-underline-offset: 4px; }
-  /* Byline and update side by side; total and flow left out. */
+  /* Byline and total + flow side by side. */
   .xe-meta { flex-direction: row; flex-wrap: nowrap; align-items: stretch; gap: 14px; font-size: 13px; }
   .xe-meta .xe-meta-sep { display: block !important; }
-  .xe-meta .xe-meta-sep:has(+ .xe-meta-flow), .xe-meta .xe-meta-flow { display: none !important; }
   .xe-meta > span:not(.xe-meta-sep) { white-space: nowrap; }
 }
 
@@ -540,11 +537,9 @@ html:has(.xe), body:has(.xe) { overflow-x: clip; }
   .xe-h1 { line-height: 1.28; margin-bottom: 30px; }
   .xe-u { text-underline-offset: 5px; }
   /* The date goes under the headline, smaller. */
-  .xe-h1 .xe-h1-date { display: block; margin-top: 10px; font-size: 0.62em; letter-spacing: -0.01em; }
 }
 
 /* The comma before the date only reads right when the date is on the same line. */
-@media (max-width: 640px) { .xe-h1-comma { display: none; } }
 
 /* XRP icon: the image carries inline min-width/min-height (44px), which pushed it
    off-centre inside the smaller ring. Fill the ring exactly instead. */
