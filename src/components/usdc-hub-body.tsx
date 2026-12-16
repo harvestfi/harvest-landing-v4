@@ -11,6 +11,7 @@
 // /polygon set the precedent (polygon-hub-body.tsx) for a hub that outgrew the
 // shared body.
 import Link from "next/link";
+import { latestReport } from "@/lib/yield-report";
 import { getLiveVaults, loadHistoryFile } from "@/lib/data";
 import { AssetIcon } from "@/components/token-icons";
 import { SITE_URL } from "@/lib/constants";
@@ -283,6 +284,8 @@ function buildFaqs(c: UsdcCohort): { q: string; a: string }[] {
 }
 
 export async function UsdcHubBody() {
+  // The newest monthly USDC Yield Report, linked from the dateline.
+  const report = latestReport("USDC");
   const [allVaults, explore] = await Promise.all([getLiveVaults(), exploreHubs("USDC")]);
   const history = loadHistoryFile();
   const c = buildUsdcCohort(
@@ -444,6 +447,12 @@ export async function UsdcHubBody() {
             disagree. */}
         <p className="uh-updated" data-dateline="">
           Rates last recorded {c.asOf}, and refreshed hourly.
+          {report ? (
+            <>
+              {" "}What vaults actually paid over the last 30 days is in the{" "}
+              <Link href={report.path}>{report.title}</Link>.
+            </>
+          ) : null}
         </p>
         <div className="ae-hero-ctas">
           <a className="ae-btn" href={USDC_APP_URL} target="_blank" rel="noopener noreferrer">

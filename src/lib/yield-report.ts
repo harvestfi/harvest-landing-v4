@@ -18,7 +18,21 @@ export type ReportConfig = {
 export const REPORTS = {
   usdc: { asset: "USDC", path: "/research/usdc-yield-report-november-2026", dataFile: "usdc-yield-report.json" },
   eth: { asset: "ETH", path: "/research/eth-yield-report-november-2026", dataFile: "eth-yield-report.json" },
+  usdcDec: {
+    asset: "USDC",
+    path: "/research/usdc-yield-report-december-2026",
+    dataFile: "usdc-yield-report-december-2026.json",
+  },
 } satisfies Record<string, ReportConfig>;
+
+/** The newest published edition for an asset (its data file exists), or null. */
+export function latestReport(asset: string): { path: string; title: string } | null {
+  const eds = Object.values(REPORTS as Record<string, ReportConfig>)
+    .filter((c) => c.asset === asset && fs.existsSync(path.join(process.cwd(), "data", c.dataFile)))
+    .map((c) => ({ c, iso: load(c).asOfIso }))
+    .sort((a, b) => b.iso.localeCompare(a.iso));
+  return eds[0] ? { path: eds[0].c.path, title: `${asset} Yield Report - ${month(eds[0].iso)}` } : null;
+}
 
 type Apy = { d7?: number; d30?: number; d90?: number };
 type Vault = {
@@ -172,6 +186,8 @@ export function reportMarkdown(c: ReportConfig): string {
   const lend = all.filter((v) => v.tier !== "credit" && v.tier !== "loop");
   const loops = all.filter((v) => v.tier === "loop");
   const credit = all.filter((v) => v.tier === "credit");
+  // Editions from December 2026 name the smaller-vault leader, as the page does.
+  const small = A === "USDC" && r.asOfIso >= "2026-12" ? all.find((v) => v.tier === "smaller") : undefined;
   const rewarded = all.filter((v) => v.tier !== "credit" && v.merkl?.had_rewards_in_period && v.merkl_peak && v.merkl_peak.apr > 0);
 
   return [
@@ -198,6 +214,9 @@ export function reportMarkdown(c: ReportConfig): string {
     `- The best-paying large ${A} vault was ${hi.name} (${hi.chain}, ${hi.venue}) at ${pct(real(hi, "d30"))}.`,
     `- The largest ${A} market, ${big.name} with ${usd(big.tvl_usd_now)} in deposits, paid ${pct(real(big, "d30"))}.`,
     `- The lowest rate among large ${A} vaults was ${pct(real(lo, "d30"))}, on ${lo.name} (${lo.chain}, ${lo.venue}).`,
+    ...(small
+      ? [`- The leading smaller ${A} vault was ${small.name} (${small.chain}, ${small.venue}) at ${pct(real(small, "d30"))}, with ${usd(small.tvl_usd_now)} in deposits. Vaults with utilization risk are listed separately.`]
+      : []),
     `- The highest rate among lending vaults was ${pct(real(lend[0], "d30"))} on ${lend[0].name} (${lend[0].chain}, ${lend[0].venue})` +
       (lend[0].tier === "utilization" ? ", a vault running at high utilization, where withdrawals can be delayed." : "."),
     "",

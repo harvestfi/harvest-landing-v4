@@ -48,6 +48,16 @@ export type Report = {
   vaults: Vault[];
 };
 
+// Accountable names its pages by strategy contract, not by the share token the
+// report reads. Each pair was read from the vault's on-chain strategy().
+const ACCOUNTABLE_PAGES: Record<string, string> = {
+  "0x99351baed3d8ab544ccb08af96a105910fda71e7": "vaults/1/0xCBbbd21C793218bB5F18d4159C5709619EcaFca6", // Morini
+  "0x2b5895b716311a1eac8f93fb88c56af9ec8c1a69": "vaults/1/0x4c376DF2f5182F5373502ccAB12700c479d8A128", // Drakewell
+  "0x7cd231120a60f500887444a9baf5e1bd753a5e59": "vaults/143/0xD0943c76ee287793559c1dF82E5B2B858Dd01Ef3", // Hyperithm
+  "0x58ba69b289de313e66a13b7d1f822fc98b970554": "vaults/143/0xd43F8443Bd91829b36153e33d3e631Bdd3b93844", // sUSN
+  "0x23b148d8f389c5821739381f1ff87bb7e1162566": "vaults/143/0xE19b272b2fe4a54103A41F9B1c65dB3D2F6d886D", // aHYPER
+};
+
 /** Reads a report's data file from data/ (e.g. "usdc-yield-report.json"). */
 export function loadReport(file: string): Report {
   return JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", file), "utf8"));
@@ -114,7 +124,7 @@ export const product = (v: Vault, asset: string) => {
   }
   if (v.venue.startsWith("Euler")) return `https://app.euler.finance/vault/${v.address}?network=${net}`;
   if (v.venue === "IPOR Fusion") return `https://app.ipor.io/fusion/${net}/${v.address.toLowerCase()}`;
-  if (v.venue === "Accountable") return "https://yield.accountable.capital/";
+  if (v.venue === "Accountable") return `https://yield.accountable.capital/${ACCOUNTABLE_PAGES[v.address?.toLowerCase() ?? ""] ?? ""}`;
   if (v.venue === "Harvest") return `https://app.harvest.finance/${net}/${v.address}`;
   return explorer(v);
 };
