@@ -484,3 +484,77 @@
 .uyr .uyr-edition-txt { display: grid; gap: 3px; min-width: 0; }
 .uni-hub-test.uh-page.ae.ld.uyr .uyr-edition-t { font-size: 16px; line-height: 22px; font-weight: 600; color: var(--ld-ink, #18191e); }
 .uni-hub-test.uh-page.ae.ld.uyr .uyr-edition-s { font-size: 13.5px; line-height: 20px; color: var(--ld-muted, #727377); }
+
+/* ---- Lean opening (editions with a top 10): H1, one paragraph, two buttons, ranking ---- */
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-h1-ico { display: inline-flex; vertical-align: -0.16em; margin-right: 0.28em; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-h1-ico > * { width: 0.95em !important; height: 0.95em !important; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-h1-ico :is(img, svg) { width: 100% !important; height: 100% !important; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-h1-ico > :is(img, svg) { width: 0.95em !important; height: 0.95em !important; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.uni-hub-test.uh-page.ae.ld.uyr[data-lean] .ae-hero-ctas { margin-bottom: 28px; }
+/* Label and icon are one centered group, the same in both buttons. */
+.uni-hub-test.uh-page.ae.ld.uyr[data-lean] .ae-hero-ctas a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; line-height: 20px; box-sizing: border-box; }
+.uni-hub-test.uh-page.ae.ld.uyr[data-lean] .ae-hero-ctas a svg { flex: none; display: block; margin: 0 !important; position: static; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 12px 0 0; font-variant-numeric: tabular-nums; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top thead th { padding: 0 0 8px; font-size: 12px; line-height: 16px; font-weight: 500; text-align: right; color: var(--ld-muted, #8a887f); border-bottom: 1px solid var(--ld-line-2, #dedee6); }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top thead th:first-child { text-align: left; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top :is(th, td):nth-child(2) { width: 88px; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top :is(th, td):nth-child(3) { width: 32px; }
+/* Outrank the generic table rules: equal gutters, and names wrap instead of running under the rates. */
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top.uyr-top :is(th, td) { padding-left: 0 !important; padding-right: 0 !important; white-space: nowrap; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top.uyr-top tbody th, .uni-hub-test.uh-page.ae.ld.uyr .uyr-top.uyr-top tbody th a { white-space: normal; overflow-wrap: break-word; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top.uyr-top tbody th { padding-right: 8px !important; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody tr { position: relative; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody :is(th, td) { height: 56px; padding: 8px 0; vertical-align: middle; border-bottom: 1px solid var(--ld-line-2, #dedee6); }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody th { text-align: left; font-weight: 600; font-size: 15px; line-height: 20px; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody th a { display: inline-block; width: calc(100% - 36px); vertical-align: middle; color: var(--ld-text, #16161a); text-decoration: none; }
+/* The whole row opens the vault. */
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody th a::after { content: ""; position: absolute; inset: 0; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody th a:focus-visible::after { outline: 2px solid var(--ld-primary, #2f6fdf); outline-offset: -2px; border-radius: 6px; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody td { text-align: right; font-size: 15px; color: var(--ld-muted, #8a887f); }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody td.uyr-top-apy { font-weight: 700; color: var(--ld-text, #16161a); }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody td svg { display: inline-block; vertical-align: middle; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top tbody tr:hover :is(th, td) { background: color-mix(in srgb, #2f6fdf 6%, transparent); }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top-ico { position: relative; display: inline-flex; vertical-align: middle; margin-right: 12px; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-top-ico > span { position: absolute; right: -4px; bottom: -3px; display: inline-flex; border-radius: 50%; box-shadow: 0 0 0 2px var(--ld-bg, #fff); }
+@media (max-width: 720px) {
+  .uni-hub-test.uh-page.ae.ld.uyr .uyr-h1 { font-size: clamp(25px, 7.4vw, 30px); line-height: 1.18; letter-spacing: -0.6px; white-space: nowrap; }
+  .uni-hub-test.uh-page.ae.ld.uyr .uyr-h1-dash { display: none; }
+  .uni-hub-test.uh-page.ae.ld.uyr .uyr-h1-2 { display: block; }
+  .uni-hub-test.uh-page.ae.ld.uyr[data-lean] .ae-hero-ctas { flex-wrap: nowrap; gap: 8px; margin-bottom: 24px; }
+  .uni-hub-test.uh-page.ae.ld.uyr[data-lean] .ae-hero-ctas a { flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 8px !important; gap: 6px; font-size: clamp(13px, 3.75vw, 15px) !important; white-space: nowrap; }
+  .uni-hub-test.uh-page.ae.ld.uyr .uyr-top :is(th, td):nth-child(2) { width: 66px; }
+  .uni-hub-test.uh-page.ae.ld.uyr .uyr-top :is(th, td):nth-child(3) { width: 28px; }
+}
+
+/* ---- Phones, static tables: one-line headings, each right-aligned over its own figures ---- */
+@media (max-width: 720px) {
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) thead .rk-sort.uyr-static { display: inline; white-space: nowrap; }
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) :is(th, td):not(:first-child) { text-align: right !important; padding-left: 8px !important; padding-right: 0 !important; }
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) :is(th, td):last-child { padding-right: 12px !important; }
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) :is(th, td):is(.rk-c-apy, .rk-c-apy.rk-num) { width: 76px !important; }
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) :is(th, td).uyr-c-text { width: 88px !important; white-space: normal; }
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) :is(th, td).rk-c-tvl { width: 88px !important; white-space: nowrap; }
+  /* Names wrap between words, never inside one. */
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) :is(th, td):first-child { padding-right: 0 !important; }
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) :is(.rk-name, .rk-sub) { overflow-wrap: break-word; }
+}
+/* The generic heading hangs 6px outside its column (button hover area); static ones line up with the figures. */
+.uni-hub-test.uh-page.ae.ld.uyr .rk-table .rk-sort.uyr-static { margin: 0 !important; padding: 0 !important; }
+
+/* Sentences of a long answer or point, each on its own line with air between. */
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-line { display: block; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-line + .uyr-line { margin-top: 8px; }
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-conclusion-list li > .uyr-line { margin-top: 4px; }
+/* Narrowest phones: the repeated asset tile gives its room to the name. */
+@media (max-width: 350px) {
+  .uni-hub-test.uh-page.ae.ld.uyr .rk-table:has(.uyr-static) .rk-tile { display: none; }
+}
+/* Both dialog buttons share one size; the article's link style would strip the padding from Continue. */
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-leave-act :is(.uyr-leave-go, .uyr-leave-stay) {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;
+  height: 44px; padding: 0 18px !important; border-radius: 10px !important; font-size: 14px !important; line-height: 20px !important; white-space: nowrap;
+}
+.uni-hub-test.uh-page.ae.ld.uyr .uyr-leave-act .uyr-leave-go svg { flex: none; display: block; margin: 0; }
+/* White on the pale dark-mode blue is hard to read: keep the light-mode blue. */
+:root[data-theme="dark"] .uni-hub-test.uh-page.ae.ld.uyr .uyr-leave-act .uyr-leave-go { background: #4469fc; }
