@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-20T19:02:24.675Z",
+  "generatedAt": "2026-12-21T07:16:49.543Z",
   "source": "xrpl-ledger-walk",
-  "ledgerIndex": 109116858,
-  "ledgerCloseIso": "2026-12-20T12:16:11.000Z",
+  "ledgerIndex": 109125528,
+  "ledgerCloseIso": "2026-12-20T21:35:00.000Z",
   "method": {
     "description": "One pass over every AccountRoot object in a single validated XRP Ledger, read from public XRPL nodes over JSON-RPC. Balances are aggregated into a log-spaced histogram as they stream, so no third-party rich list or explorer dataset is involved.",
     "bucketsPerDecade": 2000,
@@ -10,215 +10,215 @@
     "fundedAccountDefinition": "Every AccountRoot in the ledger. An XRP Ledger account cannot exist without meeting the base reserve, which validators lowered to 1 XRP in December 2024, so the count of AccountRoot objects is the count of funded accounts.",
     "labelPolicy": "Top accounts are labelled only from the AccountRoot Domain field, which the account holder sets on itself onchain. Accounts with no Domain are shown unlabelled. No identity is inferred from transaction behaviour."
   },
-  "accounts": 8450671,
-  "xrpHeld": 99985424477,
-  "escrowedXrp": 30936806284,
-  "spendableXrp": 69048618193,
-  "escrowAccounts": 1720,
-  "escrowObjects": 14875,
-  "totalSupplyXrp": 99985512104,
+  "accounts": 8452233,
+  "xrpHeld": 99985424093,
+  "escrowedXrp": 30936806337,
+  "spendableXrp": 69048617756,
+  "escrowAccounts": 1719,
+  "escrowObjects": 14873,
+  "totalSupplyXrp": 99985511720,
   "supplyReconciliation": {
-    "ledgerTotalCoinsXrp": 99985512104,
-    "walkedXrp": 99985424477,
+    "ledgerTotalCoinsXrp": 99985511720,
+    "walkedXrp": 99985424093,
     "differenceXrp": 87627,
     "differencePct": 0.000088
   },
   "tiers": [
     {
       "pct": 0.01,
-      "minXrp": 3544051,
+      "minXrp": 3552221,
       "accounts": 846,
-      "xrpHeld": 79866787764,
-      "pctOfXrp": 79.8784
+      "xrpHeld": 79867772353,
+      "pctOfXrp": 79.8794
     },
     {
       "pct": 0.1,
       "minXrp": 265766,
-      "accounts": 8460,
-      "xrpHeld": 84954476760,
-      "pctOfXrp": 84.9669
+      "accounts": 8458,
+      "xrpHeld": 84954008842,
+      "pctOfXrp": 84.9664
     },
     {
       "pct": 1,
       "minXrp": 42954,
-      "accounts": 84568,
-      "xrpHeld": 91704625356,
-      "pctOfXrp": 91.718
+      "accounts": 84565,
+      "xrpHeld": 91703711618,
+      "pctOfXrp": 91.7171
     },
     {
       "pct": 5,
       "minXrp": 7203,
-      "accounts": 422642,
-      "xrpHeld": 97364678706,
-      "pctOfXrp": 97.3789
+      "accounts": 422693,
+      "xrpHeld": 97364632858,
+      "pctOfXrp": 97.3788
     },
     {
       "pct": 10,
       "minXrp": 2054,
-      "accounts": 845195,
-      "xrpHeld": 99055833799,
+      "accounts": 845258,
+      "xrpHeld": 99055818753,
       "pctOfXrp": 99.0703
     },
     {
       "pct": 25,
       "minXrp": 100,
-      "accounts": 2145244,
-      "xrpHeld": 99900246516,
-      "pctOfXrp": 99.9148
+      "accounts": 2145518,
+      "xrpHeld": 99900348390,
+      "pctOfXrp": 99.9149
     },
     {
       "pct": 50,
       "minXrp": 20,
-      "accounts": 4261373,
-      "xrpHeld": 99967274840,
-      "pctOfXrp": 99.9818
+      "accounts": 4261583,
+      "xrpHeld": 99967377866,
+      "pctOfXrp": 99.982
     }
   ],
   "exactCounts": {
-    "1": 8213440,
-    "10": 5504380,
-    "20": 4021774,
-    "50": 2466520,
-    "100": 2135577,
-    "500": 1462531,
-    "1000": 1191560,
-    "5000": 544416,
-    "10000": 347960,
-    "20000": 187877,
-    "50000": 73824,
+    "1": 8214941,
+    "10": 5504647,
+    "20": 4021987,
+    "50": 2466845,
+    "100": 2135852,
+    "500": 1462704,
+    "1000": 1191651,
+    "5000": 544464,
+    "10000": 347990,
+    "20000": 187896,
+    "50000": 73823,
     "100000": 32690,
-    "500000": 4086,
+    "500000": 4083,
     "1000000": 2144,
-    "10000000": 521
+    "10000000": 522
   },
   "bands": [
     {
       "min": 0,
       "max": 1,
-      "accounts": 16883,
-      "pctOfAccounts": 0.1998,
-      "xrpHeld": 14029,
+      "accounts": 16924,
+      "pctOfAccounts": 0.2002,
+      "xrpHeld": 14058,
       "pctOfXrp": 0
     },
     {
       "min": 1,
       "max": 10,
-      "accounts": 2789985,
-      "pctOfAccounts": 33.015,
-      "xrpHeld": 4341693,
+      "accounts": 2791294,
+      "pctOfAccounts": 33.0243,
+      "xrpHeld": 4343461,
       "pctOfXrp": 0.0043
     },
     {
       "min": 10,
       "max": 100,
-      "accounts": 3485723,
-      "pctOfAccounts": 41.2479,
-      "xrpHeld": 82311142,
+      "accounts": 3485659,
+      "pctOfAccounts": 41.2395,
+      "xrpHeld": 82312548,
       "pctOfXrp": 0.0823
     },
     {
       "min": 100,
       "max": 500,
-      "accounts": 679924,
-      "pctOfAccounts": 8.0458,
-      "xrpHeld": 159716284,
-      "pctOfXrp": 0.1597
+      "accounts": 680026,
+      "pctOfAccounts": 8.0455,
+      "xrpHeld": 159740694,
+      "pctOfXrp": 0.1598
     },
     {
       "min": 500,
       "max": 1000,
-      "accounts": 269202,
-      "pctOfAccounts": 3.1856,
-      "xrpHeld": 189352764,
+      "accounts": 269282,
+      "pctOfAccounts": 3.1859,
+      "xrpHeld": 189408667,
       "pctOfXrp": 0.1894
     },
     {
       "min": 1000,
       "max": 5000,
-      "accounts": 650090,
-      "pctOfAccounts": 7.6928,
-      "xrpHeld": 1464814241,
-      "pctOfXrp": 1.465
+      "accounts": 650136,
+      "pctOfAccounts": 7.6919,
+      "xrpHeld": 1464896149,
+      "pctOfXrp": 1.4651
     },
     {
       "min": 5000,
       "max": 10000,
-      "accounts": 196503,
-      "pctOfAccounts": 2.3253,
-      "xrpHeld": 1340069580,
-      "pctOfXrp": 1.3403
+      "accounts": 196519,
+      "pctOfAccounts": 2.3251,
+      "xrpHeld": 1340231565,
+      "pctOfXrp": 1.3404
     },
     {
       "min": 10000,
       "max": 25000,
-      "accounts": 201505,
-      "pctOfAccounts": 2.3845,
-      "xrpHeld": 3002574824,
-      "pctOfXrp": 3.003
+      "accounts": 201538,
+      "pctOfAccounts": 2.3844,
+      "xrpHeld": 3003209127,
+      "pctOfXrp": 3.0036
     },
     {
       "min": 25000,
       "max": 50000,
-      "accounts": 73796,
-      "pctOfAccounts": 0.8733,
-      "xrpHeld": 2516904891,
-      "pctOfXrp": 2.5173
+      "accounts": 73794,
+      "pctOfAccounts": 0.8731,
+      "xrpHeld": 2516860730,
+      "pctOfXrp": 2.5172
     },
     {
       "min": 50000,
       "max": 100000,
       "accounts": 41349,
-      "pctOfAccounts": 0.4893,
-      "xrpHeld": 2721793031,
-      "pctOfXrp": 2.7222
+      "pctOfAccounts": 0.4892,
+      "xrpHeld": 2721744444,
+      "pctOfXrp": 2.7221
     },
     {
       "min": 100000,
       "max": 500000,
-      "accounts": 28772,
-      "pctOfAccounts": 0.3405,
-      "xrpHeld": 5076714973,
-      "pctOfXrp": 5.0775
+      "accounts": 28774,
+      "pctOfAccounts": 0.3404,
+      "xrpHeld": 5076398370,
+      "pctOfXrp": 5.0771
     },
     {
       "min": 500000,
       "max": 1000000,
-      "accounts": 1946,
+      "accounts": 1943,
       "pctOfAccounts": 0.023,
-      "xrpHeld": 1296917598,
-      "pctOfXrp": 1.2971
+      "xrpHeld": 1294626946,
+      "pctOfXrp": 1.2948
     },
     {
       "min": 1000000,
       "max": 5000000,
       "accounts": 1466,
       "pctOfAccounts": 0.0173,
-      "xrpHeld": 2907973395,
-      "pctOfXrp": 2.9084
+      "xrpHeld": 2909615423,
+      "pctOfXrp": 2.91
     },
     {
       "min": 5000000,
       "max": 10000000,
-      "accounts": 168,
+      "accounts": 167,
       "pctOfAccounts": 0.002,
-      "xrpHeld": 1117762538,
-      "pctOfXrp": 1.1179
+      "xrpHeld": 1111301262,
+      "pctOfXrp": 1.1115
     },
     {
       "min": 10000000,
       "max": 100000000,
-      "accounts": 417,
+      "accounts": 418,
       "pctOfAccounts": 0.0049,
-      "xrpHeld": 15092340214,
-      "pctOfXrp": 15.0945
+      "xrpHeld": 15093939223,
+      "pctOfXrp": 15.0961
     },
     {
       "min": 100000000,
       "max": 1000000000,
       "accounts": 93,
       "pctOfAccounts": 0.0011,
-      "xrpHeld": 23856611032,
-      "pctOfXrp": 23.8601
+      "xrpHeld": 23861674640,
+      "pctOfXrp": 23.8652
     },
     {
       "min": 1000000000,
@@ -232,1675 +232,1675 @@
   "ladder": [
     {
       "xrp": 0.000001,
-      "atOrAbove": 8437835
+      "atOrAbove": 8439395
     },
     {
       "xrp": 0.00000105925,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000112202,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.0000011885,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000125893,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000133352,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000141254,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000149624,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000158489,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.0000016788,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000177828,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000188365,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000199526,
-      "atOrAbove": 8437538
+      "atOrAbove": 8439097
     },
     {
       "xrp": 0.00000211349,
-      "atOrAbove": 8437351
+      "atOrAbove": 8438910
     },
     {
       "xrp": 0.00000223872,
-      "atOrAbove": 8437351
+      "atOrAbove": 8438910
     },
     {
       "xrp": 0.00000237137,
-      "atOrAbove": 8437351
+      "atOrAbove": 8438910
     },
     {
       "xrp": 0.00000251189,
-      "atOrAbove": 8437351
+      "atOrAbove": 8438910
     },
     {
       "xrp": 0.00000266073,
-      "atOrAbove": 8437351
+      "atOrAbove": 8438910
     },
     {
       "xrp": 0.00000281838,
-      "atOrAbove": 8437351
+      "atOrAbove": 8438910
     },
     {
       "xrp": 0.00000298538,
-      "atOrAbove": 8437351
+      "atOrAbove": 8438910
     },
     {
       "xrp": 0.00000316228,
-      "atOrAbove": 8437299
+      "atOrAbove": 8438858
     },
     {
       "xrp": 0.00000334965,
-      "atOrAbove": 8437299
+      "atOrAbove": 8438858
     },
     {
       "xrp": 0.00000354813,
-      "atOrAbove": 8437299
+      "atOrAbove": 8438858
     },
     {
       "xrp": 0.00000375837,
-      "atOrAbove": 8437299
+      "atOrAbove": 8438858
     },
     {
       "xrp": 0.00000398107,
-      "atOrAbove": 8437299
+      "atOrAbove": 8438858
     },
     {
       "xrp": 0.00000421697,
-      "atOrAbove": 8437217
+      "atOrAbove": 8438776
     },
     {
       "xrp": 0.00000446684,
-      "atOrAbove": 8437217
+      "atOrAbove": 8438776
     },
     {
       "xrp": 0.00000473151,
-      "atOrAbove": 8437217
+      "atOrAbove": 8438776
     },
     {
       "xrp": 0.00000501187,
-      "atOrAbove": 8437159
+      "atOrAbove": 8438718
     },
     {
       "xrp": 0.00000530884,
-      "atOrAbove": 8437159
+      "atOrAbove": 8438718
     },
     {
       "xrp": 0.00000562341,
-      "atOrAbove": 8437159
+      "atOrAbove": 8438718
     },
     {
       "xrp": 0.00000595662,
-      "atOrAbove": 8437159
+      "atOrAbove": 8438718
     },
     {
       "xrp": 0.00000630957,
-      "atOrAbove": 8437121
+      "atOrAbove": 8438680
     },
     {
       "xrp": 0.00000668344,
-      "atOrAbove": 8437121
+      "atOrAbove": 8438680
     },
     {
       "xrp": 0.00000707946,
-      "atOrAbove": 8437085
+      "atOrAbove": 8438644
     },
     {
       "xrp": 0.00000749894,
-      "atOrAbove": 8437085
+      "atOrAbove": 8438644
     },
     {
       "xrp": 0.00000794328,
-      "atOrAbove": 8437085
+      "atOrAbove": 8438644
     },
     {
       "xrp": 0.00000841395,
-      "atOrAbove": 8437038
+      "atOrAbove": 8438597
     },
     {
       "xrp": 0.00000891251,
-      "atOrAbove": 8437038
+      "atOrAbove": 8438597
     },
     {
       "xrp": 0.00000944061,
-      "atOrAbove": 8436984
+      "atOrAbove": 8438543
     },
     {
       "xrp": 0.00001,
-      "atOrAbove": 8436984
+      "atOrAbove": 8438543
     },
     {
       "xrp": 0.0000105925,
-      "atOrAbove": 8436949
+      "atOrAbove": 8438508
     },
     {
       "xrp": 0.0000112202,
-      "atOrAbove": 8436923
+      "atOrAbove": 8438482
     },
     {
       "xrp": 0.000011885,
-      "atOrAbove": 8436923
+      "atOrAbove": 8438482
     },
     {
       "xrp": 0.0000125893,
-      "atOrAbove": 8436906
+      "atOrAbove": 8438465
     },
     {
       "xrp": 0.0000133352,
-      "atOrAbove": 8436880
+      "atOrAbove": 8438439
     },
     {
       "xrp": 0.0000141254,
-      "atOrAbove": 8436865
+      "atOrAbove": 8438424
     },
     {
       "xrp": 0.0000149624,
-      "atOrAbove": 8436865
+      "atOrAbove": 8438424
     },
     {
       "xrp": 0.0000158489,
-      "atOrAbove": 8436856
+      "atOrAbove": 8438415
     },
     {
       "xrp": 0.000016788,
-      "atOrAbove": 8436848
+      "atOrAbove": 8438407
     },
     {
       "xrp": 0.0000177828,
-      "atOrAbove": 8436842
+      "atOrAbove": 8438401
     },
     {
       "xrp": 0.0000188365,
-      "atOrAbove": 8436839
+      "atOrAbove": 8438398
     },
     {
       "xrp": 0.0000199526,
-      "atOrAbove": 8436836
+      "atOrAbove": 8438395
     },
     {
       "xrp": 0.0000211349,
-      "atOrAbove": 8436796
+      "atOrAbove": 8438355
     },
     {
       "xrp": 0.0000223872,
-      "atOrAbove": 8436789
+      "atOrAbove": 8438348
     },
     {
       "xrp": 0.0000237137,
-      "atOrAbove": 8436780
+      "atOrAbove": 8438339
     },
     {
       "xrp": 0.0000251189,
-      "atOrAbove": 8436771
+      "atOrAbove": 8438330
     },
     {
       "xrp": 0.0000266073,
-      "atOrAbove": 8436761
+      "atOrAbove": 8438320
     },
     {
       "xrp": 0.0000281838,
-      "atOrAbove": 8436750
+      "atOrAbove": 8438309
     },
     {
       "xrp": 0.0000298538,
-      "atOrAbove": 8436740
+      "atOrAbove": 8438299
     },
     {
       "xrp": 0.0000316228,
-      "atOrAbove": 8436728
+      "atOrAbove": 8438287
     },
     {
       "xrp": 0.0000334965,
-      "atOrAbove": 8436714
+      "atOrAbove": 8438273
     },
     {
       "xrp": 0.0000354813,
-      "atOrAbove": 8436704
+      "atOrAbove": 8438263
     },
     {
       "xrp": 0.0000375837,
-      "atOrAbove": 8436690
+      "atOrAbove": 8438249
     },
     {
       "xrp": 0.0000398107,
-      "atOrAbove": 8436685
+      "atOrAbove": 8438244
     },
     {
       "xrp": 0.0000421697,
-      "atOrAbove": 8436670
+      "atOrAbove": 8438229
     },
     {
       "xrp": 0.0000446684,
-      "atOrAbove": 8436661
+      "atOrAbove": 8438219
     },
     {
       "xrp": 0.0000473151,
-      "atOrAbove": 8436642
+      "atOrAbove": 8438199
     },
     {
       "xrp": 0.0000501187,
-      "atOrAbove": 8436629
+      "atOrAbove": 8438186
     },
     {
       "xrp": 0.0000530884,
-      "atOrAbove": 8436626
+      "atOrAbove": 8438183
     },
     {
       "xrp": 0.0000562341,
-      "atOrAbove": 8436625
+      "atOrAbove": 8438182
     },
     {
       "xrp": 0.0000595662,
-      "atOrAbove": 8436623
+      "atOrAbove": 8438180
     },
     {
       "xrp": 0.0000630957,
-      "atOrAbove": 8436620
+      "atOrAbove": 8438177
     },
     {
       "xrp": 0.0000668344,
-      "atOrAbove": 8436620
+      "atOrAbove": 8438177
     },
     {
       "xrp": 0.0000707946,
-      "atOrAbove": 8436618
+      "atOrAbove": 8438175
     },
     {
       "xrp": 0.0000749894,
-      "atOrAbove": 8436615
+      "atOrAbove": 8438172
     },
     {
       "xrp": 0.0000794328,
-      "atOrAbove": 8436614
+      "atOrAbove": 8438171
     },
     {
       "xrp": 0.0000841395,
-      "atOrAbove": 8436612
+      "atOrAbove": 8438169
     },
     {
       "xrp": 0.0000891251,
-      "atOrAbove": 8436607
+      "atOrAbove": 8438164
     },
     {
       "xrp": 0.0000944061,
-      "atOrAbove": 8436605
+      "atOrAbove": 8438162
     },
     {
       "xrp": 0.0001,
-      "atOrAbove": 8436604
+      "atOrAbove": 8438161
     },
     {
       "xrp": 0.000105925,
-      "atOrAbove": 8436599
+      "atOrAbove": 8438156
     },
     {
       "xrp": 0.000112202,
-      "atOrAbove": 8436597
+      "atOrAbove": 8438154
     },
     {
       "xrp": 0.00011885,
-      "atOrAbove": 8436593
+      "atOrAbove": 8438150
     },
     {
       "xrp": 0.000125893,
-      "atOrAbove": 8436590
+      "atOrAbove": 8438147
     },
     {
       "xrp": 0.000133352,
-      "atOrAbove": 8436588
+      "atOrAbove": 8438145
     },
     {
       "xrp": 0.000141254,
-      "atOrAbove": 8436588
+      "atOrAbove": 8438145
     },
     {
       "xrp": 0.000149624,
-      "atOrAbove": 8436585
+      "atOrAbove": 8438142
     },
     {
       "xrp": 0.000158489,
-      "atOrAbove": 8436584
+      "atOrAbove": 8438141
     },
     {
       "xrp": 0.00016788,
-      "atOrAbove": 8436583
+      "atOrAbove": 8438140
     },
     {
       "xrp": 0.000177828,
-      "atOrAbove": 8436580
+      "atOrAbove": 8438137
     },
     {
       "xrp": 0.000188365,
-      "atOrAbove": 8436579
+      "atOrAbove": 8438136
     },
     {
       "xrp": 0.000199526,
-      "atOrAbove": 8436577
+      "atOrAbove": 8438134
     },
     {
       "xrp": 0.000211349,
-      "atOrAbove": 8436573
+      "atOrAbove": 8438130
     },
     {
       "xrp": 0.000223872,
-      "atOrAbove": 8436572
+      "atOrAbove": 8438129
     },
     {
       "xrp": 0.000237137,
-      "atOrAbove": 8436563
+      "atOrAbove": 8438120
     },
     {
       "xrp": 0.000251189,
-      "atOrAbove": 8436562
+      "atOrAbove": 8438119
     },
     {
       "xrp": 0.000266073,
-      "atOrAbove": 8436559
+      "atOrAbove": 8438116
     },
     {
       "xrp": 0.000281838,
-      "atOrAbove": 8436557
+      "atOrAbove": 8438113
     },
     {
       "xrp": 0.000298538,
-      "atOrAbove": 8436557
+      "atOrAbove": 8438113
     },
     {
       "xrp": 0.000316228,
-      "atOrAbove": 8436557
+      "atOrAbove": 8438113
     },
     {
       "xrp": 0.000334965,
-      "atOrAbove": 8436555
+      "atOrAbove": 8438111
     },
     {
       "xrp": 0.000354813,
-      "atOrAbove": 8436551
+      "atOrAbove": 8438107
     },
     {
       "xrp": 0.000375837,
-      "atOrAbove": 8436547
+      "atOrAbove": 8438103
     },
     {
       "xrp": 0.000398107,
-      "atOrAbove": 8436543
+      "atOrAbove": 8438099
     },
     {
       "xrp": 0.000421697,
-      "atOrAbove": 8436540
+      "atOrAbove": 8438096
     },
     {
       "xrp": 0.000446684,
-      "atOrAbove": 8436540
+      "atOrAbove": 8438096
     },
     {
       "xrp": 0.000473151,
-      "atOrAbove": 8436539
+      "atOrAbove": 8438095
     },
     {
       "xrp": 0.000501187,
-      "atOrAbove": 8436538
+      "atOrAbove": 8438094
     },
     {
       "xrp": 0.000530884,
-      "atOrAbove": 8436532
+      "atOrAbove": 8438088
     },
     {
       "xrp": 0.000562341,
-      "atOrAbove": 8436532
+      "atOrAbove": 8438087
     },
     {
       "xrp": 0.000595662,
-      "atOrAbove": 8436531
+      "atOrAbove": 8438086
     },
     {
       "xrp": 0.000630957,
-      "atOrAbove": 8436531
+      "atOrAbove": 8438086
     },
     {
       "xrp": 0.000668344,
-      "atOrAbove": 8436531
+      "atOrAbove": 8438086
     },
     {
       "xrp": 0.000707946,
-      "atOrAbove": 8436531
+      "atOrAbove": 8438086
     },
     {
       "xrp": 0.000749894,
-      "atOrAbove": 8436530
+      "atOrAbove": 8438085
     },
     {
       "xrp": 0.000794328,
-      "atOrAbove": 8436529
+      "atOrAbove": 8438084
     },
     {
       "xrp": 0.000841395,
-      "atOrAbove": 8436527
+      "atOrAbove": 8438081
     },
     {
       "xrp": 0.000891251,
-      "atOrAbove": 8436523
+      "atOrAbove": 8438077
     },
     {
       "xrp": 0.000944061,
-      "atOrAbove": 8436520
+      "atOrAbove": 8438074
     },
     {
       "xrp": 0.001,
-      "atOrAbove": 8436517
+      "atOrAbove": 8438071
     },
     {
       "xrp": 0.00105925,
-      "atOrAbove": 8436479
+      "atOrAbove": 8438033
     },
     {
       "xrp": 0.00112202,
-      "atOrAbove": 8436472
+      "atOrAbove": 8438026
     },
     {
       "xrp": 0.0011885,
-      "atOrAbove": 8436471
+      "atOrAbove": 8438025
     },
     {
       "xrp": 0.00125893,
-      "atOrAbove": 8436470
+      "atOrAbove": 8438024
     },
     {
       "xrp": 0.00133352,
-      "atOrAbove": 8436467
+      "atOrAbove": 8438021
     },
     {
       "xrp": 0.00141254,
-      "atOrAbove": 8436466
+      "atOrAbove": 8438021
     },
     {
       "xrp": 0.00149624,
-      "atOrAbove": 8436466
+      "atOrAbove": 8438021
     },
     {
       "xrp": 0.00158489,
-      "atOrAbove": 8436462
+      "atOrAbove": 8438017
     },
     {
       "xrp": 0.0016788,
-      "atOrAbove": 8436457
+      "atOrAbove": 8438012
     },
     {
       "xrp": 0.00177828,
-      "atOrAbove": 8436456
+      "atOrAbove": 8438011
     },
     {
       "xrp": 0.00188365,
-      "atOrAbove": 8436454
+      "atOrAbove": 8438009
     },
     {
       "xrp": 0.00199526,
-      "atOrAbove": 8436451
+      "atOrAbove": 8438006
     },
     {
       "xrp": 0.00211349,
-      "atOrAbove": 8436445
+      "atOrAbove": 8438001
     },
     {
       "xrp": 0.00223872,
-      "atOrAbove": 8436443
+      "atOrAbove": 8437999
     },
     {
       "xrp": 0.00237137,
-      "atOrAbove": 8436435
+      "atOrAbove": 8437990
     },
     {
       "xrp": 0.00251189,
-      "atOrAbove": 8436434
+      "atOrAbove": 8437989
     },
     {
       "xrp": 0.00266073,
-      "atOrAbove": 8436429
+      "atOrAbove": 8437986
     },
     {
       "xrp": 0.00281838,
-      "atOrAbove": 8436425
+      "atOrAbove": 8437982
     },
     {
       "xrp": 0.00298538,
-      "atOrAbove": 8436425
+      "atOrAbove": 8437982
     },
     {
       "xrp": 0.00316228,
-      "atOrAbove": 8436419
+      "atOrAbove": 8437975
     },
     {
       "xrp": 0.00334965,
-      "atOrAbove": 8436417
+      "atOrAbove": 8437973
     },
     {
       "xrp": 0.00354813,
-      "atOrAbove": 8436417
+      "atOrAbove": 8437973
     },
     {
       "xrp": 0.00375837,
-      "atOrAbove": 8436413
+      "atOrAbove": 8437969
     },
     {
       "xrp": 0.00398107,
-      "atOrAbove": 8436409
+      "atOrAbove": 8437964
     },
     {
       "xrp": 0.00421697,
-      "atOrAbove": 8436407
+      "atOrAbove": 8437962
     },
     {
       "xrp": 0.00446684,
-      "atOrAbove": 8436406
+      "atOrAbove": 8437961
     },
     {
       "xrp": 0.00473151,
-      "atOrAbove": 8436405
+      "atOrAbove": 8437960
     },
     {
       "xrp": 0.00501187,
-      "atOrAbove": 8436401
+      "atOrAbove": 8437956
     },
     {
       "xrp": 0.00530884,
-      "atOrAbove": 8436395
+      "atOrAbove": 8437950
     },
     {
       "xrp": 0.00562341,
-      "atOrAbove": 8436393
+      "atOrAbove": 8437948
     },
     {
       "xrp": 0.00595662,
-      "atOrAbove": 8436388
+      "atOrAbove": 8437943
     },
     {
       "xrp": 0.00630957,
-      "atOrAbove": 8436205
+      "atOrAbove": 8437760
     },
     {
       "xrp": 0.00668344,
-      "atOrAbove": 8436197
+      "atOrAbove": 8437752
     },
     {
       "xrp": 0.00707946,
-      "atOrAbove": 8436191
+      "atOrAbove": 8437746
     },
     {
       "xrp": 0.00749894,
-      "atOrAbove": 8436187
+      "atOrAbove": 8437742
     },
     {
       "xrp": 0.00794328,
-      "atOrAbove": 8436186
+      "atOrAbove": 8437741
     },
     {
       "xrp": 0.00841395,
-      "atOrAbove": 8436179
+      "atOrAbove": 8437734
     },
     {
       "xrp": 0.00891251,
-      "atOrAbove": 8436175
+      "atOrAbove": 8437730
     },
     {
       "xrp": 0.00944061,
-      "atOrAbove": 8436171
+      "atOrAbove": 8437727
     },
     {
       "xrp": 0.01,
-      "atOrAbove": 8436165
+      "atOrAbove": 8437721
     },
     {
       "xrp": 0.0105925,
-      "atOrAbove": 8436155
+      "atOrAbove": 8437712
     },
     {
       "xrp": 0.0112202,
-      "atOrAbove": 8436152
+      "atOrAbove": 8437710
     },
     {
       "xrp": 0.011885,
-      "atOrAbove": 8436148
+      "atOrAbove": 8437706
     },
     {
       "xrp": 0.0125893,
-      "atOrAbove": 8436144
+      "atOrAbove": 8437701
     },
     {
       "xrp": 0.0133352,
-      "atOrAbove": 8436142
+      "atOrAbove": 8437699
     },
     {
       "xrp": 0.0141254,
-      "atOrAbove": 8436138
+      "atOrAbove": 8437694
     },
     {
       "xrp": 0.0149624,
-      "atOrAbove": 8436133
+      "atOrAbove": 8437690
     },
     {
       "xrp": 0.0158489,
-      "atOrAbove": 8436131
+      "atOrAbove": 8437688
     },
     {
       "xrp": 0.016788,
-      "atOrAbove": 8436130
+      "atOrAbove": 8437687
     },
     {
       "xrp": 0.0177828,
-      "atOrAbove": 8436128
+      "atOrAbove": 8437685
     },
     {
       "xrp": 0.0188365,
-      "atOrAbove": 8436124
+      "atOrAbove": 8437680
     },
     {
       "xrp": 0.0199526,
-      "atOrAbove": 8436122
+      "atOrAbove": 8437678
     },
     {
       "xrp": 0.0211349,
-      "atOrAbove": 8436100
+      "atOrAbove": 8437656
     },
     {
       "xrp": 0.0223872,
-      "atOrAbove": 8436094
+      "atOrAbove": 8437650
     },
     {
       "xrp": 0.0237137,
-      "atOrAbove": 8436091
+      "atOrAbove": 8437646
     },
     {
       "xrp": 0.0251189,
-      "atOrAbove": 8436084
+      "atOrAbove": 8437638
     },
     {
       "xrp": 0.0266073,
-      "atOrAbove": 8436082
+      "atOrAbove": 8437636
     },
     {
       "xrp": 0.0281838,
-      "atOrAbove": 8436080
+      "atOrAbove": 8437634
     },
     {
       "xrp": 0.0298538,
-      "atOrAbove": 8436076
+      "atOrAbove": 8437631
     },
     {
       "xrp": 0.0316228,
-      "atOrAbove": 8436063
+      "atOrAbove": 8437618
     },
     {
       "xrp": 0.0334965,
-      "atOrAbove": 8436060
+      "atOrAbove": 8437615
     },
     {
       "xrp": 0.0354813,
-      "atOrAbove": 8436058
+      "atOrAbove": 8437613
     },
     {
       "xrp": 0.0375837,
-      "atOrAbove": 8436053
+      "atOrAbove": 8437608
     },
     {
       "xrp": 0.0398107,
-      "atOrAbove": 8436046
+      "atOrAbove": 8437602
     },
     {
       "xrp": 0.0421697,
-      "atOrAbove": 8436032
+      "atOrAbove": 8437588
     },
     {
       "xrp": 0.0446684,
-      "atOrAbove": 8436027
+      "atOrAbove": 8437583
     },
     {
       "xrp": 0.0473151,
-      "atOrAbove": 8436020
+      "atOrAbove": 8437576
     },
     {
       "xrp": 0.0501187,
-      "atOrAbove": 8436002
+      "atOrAbove": 8437558
     },
     {
       "xrp": 0.0530884,
-      "atOrAbove": 8435988
+      "atOrAbove": 8437543
     },
     {
       "xrp": 0.0562341,
-      "atOrAbove": 8435980
+      "atOrAbove": 8437535
     },
     {
       "xrp": 0.0595662,
-      "atOrAbove": 8435974
+      "atOrAbove": 8437529
     },
     {
       "xrp": 0.0630957,
-      "atOrAbove": 8435969
+      "atOrAbove": 8437524
     },
     {
       "xrp": 0.0668344,
-      "atOrAbove": 8435960
+      "atOrAbove": 8437515
     },
     {
       "xrp": 0.0707946,
-      "atOrAbove": 8435954
+      "atOrAbove": 8437509
     },
     {
       "xrp": 0.0749894,
-      "atOrAbove": 8435941
+      "atOrAbove": 8437497
     },
     {
       "xrp": 0.0794328,
-      "atOrAbove": 8435936
+      "atOrAbove": 8437492
     },
     {
       "xrp": 0.0841395,
-      "atOrAbove": 8435930
+      "atOrAbove": 8437486
     },
     {
       "xrp": 0.0891251,
-      "atOrAbove": 8435927
+      "atOrAbove": 8437483
     },
     {
       "xrp": 0.0944061,
-      "atOrAbove": 8435916
+      "atOrAbove": 8437472
     },
     {
       "xrp": 0.1,
-      "atOrAbove": 8435898
+      "atOrAbove": 8437453
     },
     {
       "xrp": 0.105925,
-      "atOrAbove": 8435862
+      "atOrAbove": 8437417
     },
     {
       "xrp": 0.112202,
-      "atOrAbove": 8435824
+      "atOrAbove": 8437379
     },
     {
       "xrp": 0.11885,
-      "atOrAbove": 8435811
+      "atOrAbove": 8437365
     },
     {
       "xrp": 0.125893,
-      "atOrAbove": 8435803
+      "atOrAbove": 8437356
     },
     {
       "xrp": 0.133352,
-      "atOrAbove": 8435797
+      "atOrAbove": 8437350
     },
     {
       "xrp": 0.141254,
-      "atOrAbove": 8435776
+      "atOrAbove": 8437330
     },
     {
       "xrp": 0.149624,
-      "atOrAbove": 8435753
+      "atOrAbove": 8437307
     },
     {
       "xrp": 0.158489,
-      "atOrAbove": 8435738
+      "atOrAbove": 8437293
     },
     {
       "xrp": 0.16788,
-      "atOrAbove": 8435723
+      "atOrAbove": 8437277
     },
     {
       "xrp": 0.177828,
-      "atOrAbove": 8435690
+      "atOrAbove": 8437244
     },
     {
       "xrp": 0.188365,
-      "atOrAbove": 8435660
+      "atOrAbove": 8437214
     },
     {
       "xrp": 0.199526,
-      "atOrAbove": 8435646
+      "atOrAbove": 8437202
     },
     {
       "xrp": 0.211349,
-      "atOrAbove": 8435563
+      "atOrAbove": 8437118
     },
     {
       "xrp": 0.223872,
-      "atOrAbove": 8435548
+      "atOrAbove": 8437101
     },
     {
       "xrp": 0.237137,
-      "atOrAbove": 8435537
+      "atOrAbove": 8437089
     },
     {
       "xrp": 0.251189,
-      "atOrAbove": 8435505
+      "atOrAbove": 8437056
     },
     {
       "xrp": 0.266073,
-      "atOrAbove": 8435490
+      "atOrAbove": 8437040
     },
     {
       "xrp": 0.281838,
-      "atOrAbove": 8435484
+      "atOrAbove": 8437035
     },
     {
       "xrp": 0.298538,
-      "atOrAbove": 8435469
+      "atOrAbove": 8437020
     },
     {
       "xrp": 0.316228,
-      "atOrAbove": 8435455
+      "atOrAbove": 8437005
     },
     {
       "xrp": 0.334965,
-      "atOrAbove": 8435441
+      "atOrAbove": 8436994
     },
     {
       "xrp": 0.354813,
-      "atOrAbove": 8435428
+      "atOrAbove": 8436981
     },
     {
       "xrp": 0.375837,
-      "atOrAbove": 8435418
+      "atOrAbove": 8436972
     },
     {
       "xrp": 0.398107,
-      "atOrAbove": 8435402
+      "atOrAbove": 8436956
     },
     {
       "xrp": 0.421697,
-      "atOrAbove": 8435331
+      "atOrAbove": 8436884
     },
     {
       "xrp": 0.446684,
-      "atOrAbove": 8435303
+      "atOrAbove": 8436855
     },
     {
       "xrp": 0.473151,
-      "atOrAbove": 8435286
+      "atOrAbove": 8436838
     },
     {
       "xrp": 0.501187,
-      "atOrAbove": 8435253
+      "atOrAbove": 8436804
     },
     {
       "xrp": 0.530884,
-      "atOrAbove": 8435160
+      "atOrAbove": 8436713
     },
     {
       "xrp": 0.562341,
-      "atOrAbove": 8435130
+      "atOrAbove": 8436684
     },
     {
       "xrp": 0.595662,
-      "atOrAbove": 8435100
+      "atOrAbove": 8436651
     },
     {
       "xrp": 0.630957,
-      "atOrAbove": 8434957
+      "atOrAbove": 8436507
     },
     {
       "xrp": 0.668344,
-      "atOrAbove": 8434914
+      "atOrAbove": 8436465
     },
     {
       "xrp": 0.707946,
-      "atOrAbove": 8434806
+      "atOrAbove": 8436354
     },
     {
       "xrp": 0.749894,
-      "atOrAbove": 8434754
+      "atOrAbove": 8436301
     },
     {
       "xrp": 0.794328,
-      "atOrAbove": 8434665
+      "atOrAbove": 8436214
     },
     {
       "xrp": 0.841395,
-      "atOrAbove": 8434258
+      "atOrAbove": 8435802
     },
     {
       "xrp": 0.891251,
-      "atOrAbove": 8434094
+      "atOrAbove": 8435626
     },
     {
       "xrp": 0.944061,
-      "atOrAbove": 8433580
+      "atOrAbove": 8435104
     },
     {
       "xrp": 1,
-      "atOrAbove": 8420952
+      "atOrAbove": 8422471
     },
     {
       "xrp": 1.05925,
-      "atOrAbove": 6606618
+      "atOrAbove": 6607401
     },
     {
       "xrp": 1.12202,
-      "atOrAbove": 6559582
+      "atOrAbove": 6560324
     },
     {
       "xrp": 1.1885,
-      "atOrAbove": 6537210
+      "atOrAbove": 6537761
     },
     {
       "xrp": 1.25893,
-      "atOrAbove": 6324983
+      "atOrAbove": 6325505
     },
     {
       "xrp": 1.33352,
-      "atOrAbove": 6299653
+      "atOrAbove": 6300143
     },
     {
       "xrp": 1.41254,
-      "atOrAbove": 6247978
+      "atOrAbove": 6248443
     },
     {
       "xrp": 1.49624,
-      "atOrAbove": 6222789
+      "atOrAbove": 6223250
     },
     {
       "xrp": 1.58489,
-      "atOrAbove": 6192150
+      "atOrAbove": 6192562
     },
     {
       "xrp": 1.6788,
-      "atOrAbove": 6148789
+      "atOrAbove": 6149156
     },
     {
       "xrp": 1.77828,
-      "atOrAbove": 6129824
+      "atOrAbove": 6130196
     },
     {
       "xrp": 1.88365,
-      "atOrAbove": 6038436
+      "atOrAbove": 6038780
     },
     {
       "xrp": 1.99526,
-      "atOrAbove": 6016492
+      "atOrAbove": 6016824
     },
     {
       "xrp": 2.11349,
-      "atOrAbove": 5936033
+      "atOrAbove": 5936353
     },
     {
       "xrp": 2.23872,
-      "atOrAbove": 5919817
+      "atOrAbove": 5920124
     },
     {
       "xrp": 2.37137,
-      "atOrAbove": 5910507
+      "atOrAbove": 5910818
     },
     {
       "xrp": 2.51189,
-      "atOrAbove": 5896151
+      "atOrAbove": 5896462
     },
     {
       "xrp": 2.66073,
-      "atOrAbove": 5883358
+      "atOrAbove": 5883653
     },
     {
       "xrp": 2.81838,
-      "atOrAbove": 5870901
+      "atOrAbove": 5871186
     },
     {
       "xrp": 2.98538,
-      "atOrAbove": 5861856
+      "atOrAbove": 5862139
     },
     {
       "xrp": 3.16228,
-      "atOrAbove": 5838858
+      "atOrAbove": 5839138
     },
     {
       "xrp": 3.34965,
-      "atOrAbove": 5828519
+      "atOrAbove": 5828796
     },
     {
       "xrp": 3.54813,
-      "atOrAbove": 5819383
+      "atOrAbove": 5819649
     },
     {
       "xrp": 3.75837,
-      "atOrAbove": 5810434
+      "atOrAbove": 5810690
     },
     {
       "xrp": 3.98107,
-      "atOrAbove": 5800807
+      "atOrAbove": 5801052
     },
     {
       "xrp": 4.21697,
-      "atOrAbove": 5784601
+      "atOrAbove": 5784842
     },
     {
       "xrp": 4.46684,
-      "atOrAbove": 5777024
+      "atOrAbove": 5777267
     },
     {
       "xrp": 4.73151,
-      "atOrAbove": 5769364
+      "atOrAbove": 5769593
     },
     {
       "xrp": 5.01187,
-      "atOrAbove": 5749321
+      "atOrAbove": 5749542
     },
     {
       "xrp": 5.30884,
-      "atOrAbove": 5741597
+      "atOrAbove": 5741823
     },
     {
       "xrp": 5.62341,
-      "atOrAbove": 5733650
+      "atOrAbove": 5733898
     },
     {
       "xrp": 5.95662,
-      "atOrAbove": 5725865
+      "atOrAbove": 5726104
     },
     {
       "xrp": 6.30957,
-      "atOrAbove": 5715754
+      "atOrAbove": 5715978
     },
     {
       "xrp": 6.68344,
-      "atOrAbove": 5708765
+      "atOrAbove": 5708990
     },
     {
       "xrp": 7.07946,
-      "atOrAbove": 5700242
+      "atOrAbove": 5700447
     },
     {
       "xrp": 7.49894,
-      "atOrAbove": 5693836
+      "atOrAbove": 5694034
     },
     {
       "xrp": 7.94328,
-      "atOrAbove": 5686153
+      "atOrAbove": 5686353
     },
     {
       "xrp": 8.41395,
-      "atOrAbove": 5677031
+      "atOrAbove": 5677218
     },
     {
       "xrp": 8.91251,
-      "atOrAbove": 5669796
+      "atOrAbove": 5669996
     },
     {
       "xrp": 9.44061,
-      "atOrAbove": 5657239
+      "atOrAbove": 5657450
     },
     {
       "xrp": 10,
-      "atOrAbove": 5630967
+      "atOrAbove": 5631177
     },
     {
       "xrp": 10.5925,
-      "atOrAbove": 4659407
+      "atOrAbove": 4659655
     },
     {
       "xrp": 11.2202,
-      "atOrAbove": 4584166
+      "atOrAbove": 4584422
     },
     {
       "xrp": 11.885,
-      "atOrAbove": 4566025
+      "atOrAbove": 4566278
     },
     {
       "xrp": 12.5893,
-      "atOrAbove": 4473970
+      "atOrAbove": 4474220
     },
     {
       "xrp": 13.3352,
-      "atOrAbove": 4449427
+      "atOrAbove": 4449668
     },
     {
       "xrp": 14.1254,
-      "atOrAbove": 4407632
+      "atOrAbove": 4407868
     },
     {
       "xrp": 14.9624,
-      "atOrAbove": 4389411
+      "atOrAbove": 4389648
     },
     {
       "xrp": 15.8489,
-      "atOrAbove": 4361623
+      "atOrAbove": 4361859
     },
     {
       "xrp": 16.788,
-      "atOrAbove": 4336369
+      "atOrAbove": 4336600
     },
     {
       "xrp": 17.7828,
-      "atOrAbove": 4322387
+      "atOrAbove": 4322615
     },
     {
       "xrp": 18.8365,
-      "atOrAbove": 4301946
+      "atOrAbove": 4302160
     },
     {
       "xrp": 19.9526,
-      "atOrAbove": 4277078
+      "atOrAbove": 4277289
     },
     {
       "xrp": 21.1349,
-      "atOrAbove": 3148276
+      "atOrAbove": 3148532
     },
     {
       "xrp": 22.3872,
-      "atOrAbove": 3091768
+      "atOrAbove": 3092033
     },
     {
       "xrp": 23.7137,
-      "atOrAbove": 3060266
+      "atOrAbove": 3060520
     },
     {
       "xrp": 25.1189,
-      "atOrAbove": 2953956
+      "atOrAbove": 2954216
     },
     {
       "xrp": 26.6073,
-      "atOrAbove": 2900940
+      "atOrAbove": 2901171
     },
     {
       "xrp": 28.1838,
-      "atOrAbove": 2871387
+      "atOrAbove": 2871621
     },
     {
       "xrp": 29.8538,
-      "atOrAbove": 2838776
+      "atOrAbove": 2839000
     },
     {
       "xrp": 31.6228,
-      "atOrAbove": 2751523
+      "atOrAbove": 2751849
     },
     {
       "xrp": 33.4965,
-      "atOrAbove": 2722247
+      "atOrAbove": 2722585
     },
     {
       "xrp": 35.4813,
-      "atOrAbove": 2686012
+      "atOrAbove": 2686341
     },
     {
       "xrp": 37.5837,
-      "atOrAbove": 2660697
+      "atOrAbove": 2661026
     },
     {
       "xrp": 39.8107,
-      "atOrAbove": 2634950
+      "atOrAbove": 2635272
     },
     {
       "xrp": 42.1697,
-      "atOrAbove": 2584503
+      "atOrAbove": 2584853
     },
     {
       "xrp": 44.6684,
-      "atOrAbove": 2562027
+      "atOrAbove": 2562374
     },
     {
       "xrp": 47.3151,
-      "atOrAbove": 2525478
+      "atOrAbove": 2525809
     },
     {
       "xrp": 50.1187,
-      "atOrAbove": 2447149
+      "atOrAbove": 2447474
     },
     {
       "xrp": 53.0884,
-      "atOrAbove": 2409947
+      "atOrAbove": 2410275
     },
     {
       "xrp": 56.2341,
-      "atOrAbove": 2384920
+      "atOrAbove": 2385258
     },
     {
       "xrp": 59.5662,
-      "atOrAbove": 2364580
+      "atOrAbove": 2364911
     },
     {
       "xrp": 63.0957,
-      "atOrAbove": 2335339
+      "atOrAbove": 2335668
     },
     {
       "xrp": 66.8344,
-      "atOrAbove": 2313142
+      "atOrAbove": 2313467
     },
     {
       "xrp": 70.7946,
-      "atOrAbove": 2288092
+      "atOrAbove": 2288412
     },
     {
       "xrp": 74.9894,
-      "atOrAbove": 2265142
+      "atOrAbove": 2265454
     },
     {
       "xrp": 79.4328,
-      "atOrAbove": 2242287
+      "atOrAbove": 2242592
     },
     {
       "xrp": 84.1395,
-      "atOrAbove": 2218403
+      "atOrAbove": 2218689
     },
     {
       "xrp": 89.1251,
-      "atOrAbove": 2197390
+      "atOrAbove": 2197668
     },
     {
       "xrp": 94.4061,
-      "atOrAbove": 2174850
+      "atOrAbove": 2175111
     },
     {
       "xrp": 100,
-      "atOrAbove": 2145244
+      "atOrAbove": 2145518
     },
     {
       "xrp": 105.925,
-      "atOrAbove": 2070448
+      "atOrAbove": 2070721
     },
     {
       "xrp": 112.202,
-      "atOrAbove": 2043563
+      "atOrAbove": 2043839
     },
     {
       "xrp": 118.85,
-      "atOrAbove": 2022342
+      "atOrAbove": 2022604
     },
     {
       "xrp": 125.893,
-      "atOrAbove": 1996849
+      "atOrAbove": 1997098
     },
     {
       "xrp": 133.352,
-      "atOrAbove": 1975499
+      "atOrAbove": 1975749
     },
     {
       "xrp": 141.254,
-      "atOrAbove": 1955146
+      "atOrAbove": 1955381
     },
     {
       "xrp": 149.624,
-      "atOrAbove": 1935503
+      "atOrAbove": 1935740
     },
     {
       "xrp": 158.489,
-      "atOrAbove": 1910436
+      "atOrAbove": 1910696
     },
     {
       "xrp": 167.88,
-      "atOrAbove": 1890248
+      "atOrAbove": 1890491
     },
     {
       "xrp": 177.828,
-      "atOrAbove": 1870400
+      "atOrAbove": 1870632
     },
     {
       "xrp": 188.365,
-      "atOrAbove": 1850813
+      "atOrAbove": 1851049
     },
     {
       "xrp": 199.526,
-      "atOrAbove": 1829695
+      "atOrAbove": 1829914
     },
     {
       "xrp": 211.349,
-      "atOrAbove": 1792150
+      "atOrAbove": 1792351
     },
     {
       "xrp": 223.872,
-      "atOrAbove": 1770301
+      "atOrAbove": 1770503
     },
     {
       "xrp": 237.137,
-      "atOrAbove": 1749559
+      "atOrAbove": 1749761
     },
     {
       "xrp": 251.189,
-      "atOrAbove": 1725482
+      "atOrAbove": 1725683
     },
     {
       "xrp": 266.073,
-      "atOrAbove": 1704288
+      "atOrAbove": 1704497
     },
     {
       "xrp": 281.838,
-      "atOrAbove": 1684706
+      "atOrAbove": 1684921
     },
     {
       "xrp": 298.538,
-      "atOrAbove": 1665710
+      "atOrAbove": 1665905
     },
     {
       "xrp": 316.228,
-      "atOrAbove": 1636055
+      "atOrAbove": 1636242
     },
     {
       "xrp": 334.965,
-      "atOrAbove": 1614735
+      "atOrAbove": 1614926
     },
     {
       "xrp": 354.813,
-      "atOrAbove": 1593290
+      "atOrAbove": 1593470
     },
     {
       "xrp": 375.837,
-      "atOrAbove": 1573529
+      "atOrAbove": 1573728
     },
     {
       "xrp": 398.107,
-      "atOrAbove": 1554307
+      "atOrAbove": 1554503
     },
     {
       "xrp": 421.697,
-      "atOrAbove": 1527222
+      "atOrAbove": 1527413
     },
     {
       "xrp": 446.684,
-      "atOrAbove": 1507000
+      "atOrAbove": 1507190
     },
     {
       "xrp": 473.151,
-      "atOrAbove": 1486335
+      "atOrAbove": 1486523
     },
     {
       "xrp": 501.187,
-      "atOrAbove": 1454858
+      "atOrAbove": 1455026
     },
     {
       "xrp": 530.884,
-      "atOrAbove": 1422500
+      "atOrAbove": 1422670
     },
     {
       "xrp": 562.341,
-      "atOrAbove": 1400993
+      "atOrAbove": 1401148
     },
     {
       "xrp": 595.662,
-      "atOrAbove": 1382227
+      "atOrAbove": 1382378
     },
     {
       "xrp": 630.957,
-      "atOrAbove": 1358761
+      "atOrAbove": 1358908
     },
     {
       "xrp": 668.344,
-      "atOrAbove": 1338991
+      "atOrAbove": 1339129
     },
     {
       "xrp": 707.946,
-      "atOrAbove": 1317919
+      "atOrAbove": 1318053
     },
     {
       "xrp": 749.894,
-      "atOrAbove": 1298420
+      "atOrAbove": 1298542
     },
     {
       "xrp": 794.328,
-      "atOrAbove": 1278558
+      "atOrAbove": 1278669
     },
     {
       "xrp": 841.395,
-      "atOrAbove": 1257102
+      "atOrAbove": 1257200
     },
     {
       "xrp": 891.251,
-      "atOrAbove": 1238486
+      "atOrAbove": 1238584
     },
     {
       "xrp": 944.061,
-      "atOrAbove": 1218532
+      "atOrAbove": 1218628
     },
     {
       "xrp": 1000,
-      "atOrAbove": 1196118
+      "atOrAbove": 1196210
     },
     {
       "xrp": 1059.25,
-      "atOrAbove": 1121902
+      "atOrAbove": 1121987
     },
     {
       "xrp": 1122.02,
-      "atOrAbove": 1094602
+      "atOrAbove": 1094687
     },
     {
       "xrp": 1188.5,
-      "atOrAbove": 1072664
+      "atOrAbove": 1072747
     },
     {
       "xrp": 1258.93,
-      "atOrAbove": 1047719
+      "atOrAbove": 1047803
     },
     {
       "xrp": 1333.52,
-      "atOrAbove": 1025330
+      "atOrAbove": 1025402
     },
     {
       "xrp": 1412.54,
-      "atOrAbove": 1003990
+      "atOrAbove": 1004050
     },
     {
       "xrp": 1496.24,
-      "atOrAbove": 984487
+      "atOrAbove": 984551
     },
     {
       "xrp": 1584.89,
-      "atOrAbove": 956546
+      "atOrAbove": 956621
     },
     {
       "xrp": 1678.8,
-      "atOrAbove": 935027
+      "atOrAbove": 935088
     },
     {
       "xrp": 1778.28,
-      "atOrAbove": 914538
+      "atOrAbove": 914609
     },
     {
       "xrp": 1883.65,
-      "atOrAbove": 895815
+      "atOrAbove": 895872
     },
     {
       "xrp": 1995.26,
-      "atOrAbove": 877325
+      "atOrAbove": 877386
     },
     {
       "xrp": 2113.49,
-      "atOrAbove": 832815
+      "atOrAbove": 832883
     },
     {
       "xrp": 2238.72,
-      "atOrAbove": 812437
+      "atOrAbove": 812497
     },
     {
       "xrp": 2371.37,
-      "atOrAbove": 793560
+      "atOrAbove": 793614
     },
     {
       "xrp": 2511.89,
-      "atOrAbove": 770898
+      "atOrAbove": 770960
     },
     {
       "xrp": 2660.73,
-      "atOrAbove": 751269
+      "atOrAbove": 751335
     },
     {
       "xrp": 2818.38,
-      "atOrAbove": 734510
+      "atOrAbove": 734565
     },
     {
       "xrp": 2985.38,
-      "atOrAbove": 719072
+      "atOrAbove": 719127
     },
     {
       "xrp": 3162.28,
-      "atOrAbove": 686776
+      "atOrAbove": 686813
     },
     {
       "xrp": 3349.65,
-      "atOrAbove": 668481
+      "atOrAbove": 668520
     },
     {
       "xrp": 3548.13,
-      "atOrAbove": 649711
+      "atOrAbove": 649749
     },
     {
       "xrp": 3758.37,
-      "atOrAbove": 633505
+      "atOrAbove": 633543
     },
     {
       "xrp": 3981.07,
-      "atOrAbove": 618911
+      "atOrAbove": 618957
     },
     {
       "xrp": 4216.97,
-      "atOrAbove": 592765
+      "atOrAbove": 592809
     },
     {
       "xrp": 4466.84,
-      "atOrAbove": 577115
+      "atOrAbove": 577169
     },
     {
       "xrp": 4731.51,
-      "atOrAbove": 560375
+      "atOrAbove": 560430
     },
     {
       "xrp": 5011.87,
-      "atOrAbove": 533102
+      "atOrAbove": 533147
     },
     {
       "xrp": 5308.84,
-      "atOrAbove": 507289
+      "atOrAbove": 507346
     },
     {
       "xrp": 5623.41,
-      "atOrAbove": 490803
+      "atOrAbove": 490855
     },
     {
       "xrp": 5956.62,
-      "atOrAbove": 477524
+      "atOrAbove": 477582
     },
     {
       "xrp": 6309.57,
-      "atOrAbove": 457436
+      "atOrAbove": 457495
     },
     {
       "xrp": 6683.44,
-      "atOrAbove": 443480
+      "atOrAbove": 443535
     },
     {
       "xrp": 7079.46,
-      "atOrAbove": 427028
+      "atOrAbove": 427076
     },
     {
       "xrp": 7498.94,
-      "atOrAbove": 413770
+      "atOrAbove": 413823
     },
     {
       "xrp": 7943.28,
-      "atOrAbove": 400733
+      "atOrAbove": 400773
     },
     {
       "xrp": 8413.95,
-      "atOrAbove": 384865
+      "atOrAbove": 384899
     },
     {
       "xrp": 8912.51,
-      "atOrAbove": 373671
+      "atOrAbove": 373711
     },
     {
       "xrp": 9440.61,
-      "atOrAbove": 360663
+      "atOrAbove": 360701
     },
     {
       "xrp": 10000,
-      "atOrAbove": 349525
+      "atOrAbove": 349555
     },
     {
       "xrp": 10592.5,
-      "atOrAbove": 307186
+      "atOrAbove": 307205
     },
     {
       "xrp": 11220.2,
-      "atOrAbove": 291883
+      "atOrAbove": 291904
     },
     {
       "xrp": 11885,
-      "atOrAbove": 280761
+      "atOrAbove": 280779
     },
     {
       "xrp": 12589.3,
-      "atOrAbove": 267298
+      "atOrAbove": 267319
     },
     {
       "xrp": 13335.2,
-      "atOrAbove": 256160
+      "atOrAbove": 256192
     },
     {
       "xrp": 14125.4,
-      "atOrAbove": 245979
+      "atOrAbove": 246002
     },
     {
       "xrp": 14962.4,
-      "atOrAbove": 237271
+      "atOrAbove": 237301
     },
     {
       "xrp": 15848.9,
-      "atOrAbove": 222410
+      "atOrAbove": 222431
     },
     {
       "xrp": 16788,
-      "atOrAbove": 212943
+      "atOrAbove": 212972
     },
     {
       "xrp": 17782.8,
-      "atOrAbove": 204385
+      "atOrAbove": 204405
     },
     {
       "xrp": 18836.5,
-      "atOrAbove": 196209
+      "atOrAbove": 196222
     },
     {
       "xrp": 19952.6,
-      "atOrAbove": 188902
+      "atOrAbove": 188921
     },
     {
       "xrp": 21134.9,
-      "atOrAbove": 169077
+      "atOrAbove": 169087
     },
     {
       "xrp": 22387.2,
-      "atOrAbove": 161045
+      "atOrAbove": 161054
     },
     {
       "xrp": 23713.7,
-      "atOrAbove": 153893
+      "atOrAbove": 153900
     },
     {
       "xrp": 25118.9,
-      "atOrAbove": 143967
+      "atOrAbove": 143971
     },
     {
       "xrp": 26607.3,
-      "atOrAbove": 136414
+      "atOrAbove": 136416
     },
     {
       "xrp": 28183.8,
@@ -1908,79 +1908,79 @@
     },
     {
       "xrp": 29853.8,
-      "atOrAbove": 125148
+      "atOrAbove": 125153
     },
     {
       "xrp": 31622.8,
-      "atOrAbove": 113704
+      "atOrAbove": 113713
     },
     {
       "xrp": 33496.5,
-      "atOrAbove": 108220
+      "atOrAbove": 108221
     },
     {
       "xrp": 35481.3,
-      "atOrAbove": 102263
+      "atOrAbove": 102265
     },
     {
       "xrp": 37583.7,
-      "atOrAbove": 97581
+      "atOrAbove": 97574
     },
     {
       "xrp": 39810.7,
-      "atOrAbove": 93589
+      "atOrAbove": 93584
     },
     {
       "xrp": 42169.7,
-      "atOrAbove": 85889
+      "atOrAbove": 85885
     },
     {
       "xrp": 44668.4,
-      "atOrAbove": 81888
+      "atOrAbove": 81882
     },
     {
       "xrp": 47315.1,
-      "atOrAbove": 77539
+      "atOrAbove": 77535
     },
     {
       "xrp": 50118.7,
-      "atOrAbove": 69673
+      "atOrAbove": 69669
     },
     {
       "xrp": 53088.4,
-      "atOrAbove": 63696
+      "atOrAbove": 63695
     },
     {
       "xrp": 56234.1,
-      "atOrAbove": 59827
+      "atOrAbove": 59821
     },
     {
       "xrp": 59566.2,
-      "atOrAbove": 56900
+      "atOrAbove": 56894
     },
     {
       "xrp": 63095.7,
-      "atOrAbove": 52668
+      "atOrAbove": 52665
     },
     {
       "xrp": 66834.4,
-      "atOrAbove": 49799
+      "atOrAbove": 49798
     },
     {
       "xrp": 70794.6,
-      "atOrAbove": 46516
+      "atOrAbove": 46515
     },
     {
       "xrp": 74989.4,
-      "atOrAbove": 44119
+      "atOrAbove": 44118
     },
     {
       "xrp": 79432.8,
-      "atOrAbove": 41561
+      "atOrAbove": 41559
     },
     {
       "xrp": 84139.5,
-      "atOrAbove": 38741
+      "atOrAbove": 38739
     },
     {
       "xrp": 89125.1,
@@ -1988,123 +1988,123 @@
     },
     {
       "xrp": 94406.1,
-      "atOrAbove": 34574
+      "atOrAbove": 34573
     },
     {
       "xrp": 100000,
-      "atOrAbove": 32875
+      "atOrAbove": 32874
     },
     {
       "xrp": 105925,
-      "atOrAbove": 26827
+      "atOrAbove": 26824
     },
     {
       "xrp": 112202,
-      "atOrAbove": 24881
+      "atOrAbove": 24875
     },
     {
       "xrp": 118850,
-      "atOrAbove": 23313
+      "atOrAbove": 23309
     },
     {
       "xrp": 125893,
-      "atOrAbove": 21554
+      "atOrAbove": 21550
     },
     {
       "xrp": 133352,
-      "atOrAbove": 20191
+      "atOrAbove": 20186
     },
     {
       "xrp": 141254,
-      "atOrAbove": 18966
+      "atOrAbove": 18962
     },
     {
       "xrp": 149624,
-      "atOrAbove": 17933
+      "atOrAbove": 17930
     },
     {
       "xrp": 158489,
-      "atOrAbove": 16258
+      "atOrAbove": 16255
     },
     {
       "xrp": 167880,
-      "atOrAbove": 15224
+      "atOrAbove": 15221
     },
     {
       "xrp": 177828,
-      "atOrAbove": 14332
+      "atOrAbove": 14330
     },
     {
       "xrp": 188365,
-      "atOrAbove": 13456
+      "atOrAbove": 13452
     },
     {
       "xrp": 199526,
-      "atOrAbove": 12779
+      "atOrAbove": 12767
     },
     {
       "xrp": 211349,
-      "atOrAbove": 11104
+      "atOrAbove": 11101
     },
     {
       "xrp": 223872,
-      "atOrAbove": 10404
+      "atOrAbove": 10400
     },
     {
       "xrp": 237137,
-      "atOrAbove": 9818
+      "atOrAbove": 9815
     },
     {
       "xrp": 251189,
-      "atOrAbove": 8998
+      "atOrAbove": 8995
     },
     {
       "xrp": 266073,
-      "atOrAbove": 8450
+      "atOrAbove": 8447
     },
     {
       "xrp": 281838,
-      "atOrAbove": 7904
+      "atOrAbove": 7899
     },
     {
       "xrp": 298538,
-      "atOrAbove": 7538
+      "atOrAbove": 7536
     },
     {
       "xrp": 316228,
-      "atOrAbove": 6743
+      "atOrAbove": 6740
     },
     {
       "xrp": 334965,
-      "atOrAbove": 6303
+      "atOrAbove": 6302
     },
     {
       "xrp": 354813,
-      "atOrAbove": 5868
+      "atOrAbove": 5862
     },
     {
       "xrp": 375837,
-      "atOrAbove": 5541
+      "atOrAbove": 5535
     },
     {
       "xrp": 398107,
-      "atOrAbove": 5264
+      "atOrAbove": 5259
     },
     {
       "xrp": 421697,
-      "atOrAbove": 4788
+      "atOrAbove": 4782
     },
     {
       "xrp": 446684,
-      "atOrAbove": 4539
+      "atOrAbove": 4534
     },
     {
       "xrp": 473151,
-      "atOrAbove": 4292
+      "atOrAbove": 4287
     },
     {
       "xrp": 501187,
-      "atOrAbove": 3900
+      "atOrAbove": 3898
     },
     {
       "xrp": 530884,
@@ -2112,23 +2112,23 @@
     },
     {
       "xrp": 562341,
-      "atOrAbove": 3474
+      "atOrAbove": 3469
     },
     {
       "xrp": 595662,
-      "atOrAbove": 3336
+      "atOrAbove": 3332
     },
     {
       "xrp": 630957,
-      "atOrAbove": 3117
+      "atOrAbove": 3114
     },
     {
       "xrp": 668344,
-      "atOrAbove": 2988
+      "atOrAbove": 2985
     },
     {
       "xrp": 707946,
-      "atOrAbove": 2851
+      "atOrAbove": 2849
     },
     {
       "xrp": 749894,
@@ -2148,7 +2148,7 @@
     },
     {
       "xrp": 944061,
-      "atOrAbove": 2256
+      "atOrAbove": 2254
     },
     {
       "xrp": 1000000,
@@ -2156,51 +2156,51 @@
     },
     {
       "xrp": 1059250,
-      "atOrAbove": 1915
+      "atOrAbove": 1914
     },
     {
       "xrp": 1122020,
-      "atOrAbove": 1827
+      "atOrAbove": 1823
     },
     {
       "xrp": 1188500,
-      "atOrAbove": 1762
+      "atOrAbove": 1759
     },
     {
       "xrp": 1258930,
-      "atOrAbove": 1696
+      "atOrAbove": 1694
     },
     {
       "xrp": 1333520,
-      "atOrAbove": 1638
+      "atOrAbove": 1639
     },
     {
       "xrp": 1412540,
-      "atOrAbove": 1586
+      "atOrAbove": 1590
     },
     {
       "xrp": 1496240,
-      "atOrAbove": 1541
+      "atOrAbove": 1543
     },
     {
       "xrp": 1584890,
-      "atOrAbove": 1489
+      "atOrAbove": 1491
     },
     {
       "xrp": 1678800,
-      "atOrAbove": 1438
+      "atOrAbove": 1441
     },
     {
       "xrp": 1778280,
-      "atOrAbove": 1380
+      "atOrAbove": 1382
     },
     {
       "xrp": 1883650,
-      "atOrAbove": 1348
+      "atOrAbove": 1349
     },
     {
       "xrp": 1995260,
-      "atOrAbove": 1311
+      "atOrAbove": 1312
     },
     {
       "xrp": 2113490,
@@ -2208,11 +2208,11 @@
     },
     {
       "xrp": 2238720,
-      "atOrAbove": 1111
+      "atOrAbove": 1109
     },
     {
       "xrp": 2371370,
-      "atOrAbove": 1082
+      "atOrAbove": 1080
     },
     {
       "xrp": 2511890,
@@ -2220,27 +2220,27 @@
     },
     {
       "xrp": 2660730,
-      "atOrAbove": 1007
+      "atOrAbove": 1006
     },
     {
       "xrp": 2818380,
-      "atOrAbove": 977
+      "atOrAbove": 978
     },
     {
       "xrp": 2985380,
-      "atOrAbove": 960
+      "atOrAbove": 961
     },
     {
       "xrp": 3162280,
-      "atOrAbove": 919
+      "atOrAbove": 920
     },
     {
       "xrp": 3349650,
-      "atOrAbove": 884
+      "atOrAbove": 885
     },
     {
       "xrp": 3548130,
-      "atOrAbove": 845
+      "atOrAbove": 846
     },
     {
       "xrp": 3758370,
@@ -2252,7 +2252,7 @@
     },
     {
       "xrp": 4216970,
-      "atOrAbove": 754
+      "atOrAbove": 753
     },
     {
       "xrp": 4466840,
@@ -2260,7 +2260,7 @@
     },
     {
       "xrp": 4731510,
-      "atOrAbove": 707
+      "atOrAbove": 708
     },
     {
       "xrp": 5011870,
@@ -2268,27 +2268,27 @@
     },
     {
       "xrp": 5308840,
-      "atOrAbove": 651
+      "atOrAbove": 652
     },
     {
       "xrp": 5623410,
-      "atOrAbove": 630
+      "atOrAbove": 632
     },
     {
       "xrp": 5956620,
-      "atOrAbove": 616
+      "atOrAbove": 617
     },
     {
       "xrp": 6309570,
-      "atOrAbove": 601
+      "atOrAbove": 602
     },
     {
       "xrp": 6683440,
-      "atOrAbove": 593
+      "atOrAbove": 594
     },
     {
       "xrp": 7079460,
-      "atOrAbove": 581
+      "atOrAbove": 582
     },
     {
       "xrp": 7498940,
@@ -2308,11 +2308,11 @@
     },
     {
       "xrp": 9440610,
-      "atOrAbove": 535
+      "atOrAbove": 536
     },
     {
       "xrp": 10000000,
-      "atOrAbove": 523
+      "atOrAbove": 524
     },
     {
       "xrp": 10592500,
@@ -2384,7 +2384,7 @@
     },
     {
       "xrp": 28183800,
-      "atOrAbove": 287
+      "atOrAbove": 286
     },
     {
       "xrp": 29853800,
@@ -2400,7 +2400,7 @@
     },
     {
       "xrp": 35481300,
-      "atOrAbove": 261
+      "atOrAbove": 260
     },
     {
       "xrp": 37583700,
@@ -2432,7 +2432,7 @@
     },
     {
       "xrp": 56234100,
-      "atOrAbove": 185
+      "atOrAbove": 184
     },
     {
       "xrp": 59566200,
@@ -2448,11 +2448,11 @@
     },
     {
       "xrp": 70794600,
-      "atOrAbove": 164
+      "atOrAbove": 163
     },
     {
       "xrp": 74989400,
-      "atOrAbove": 164
+      "atOrAbove": 163
     },
     {
       "xrp": 79432800,
@@ -2480,7 +2480,7 @@
     },
     {
       "xrp": 112202000,
-      "atOrAbove": 83
+      "atOrAbove": 84
     },
     {
       "xrp": 118850000,
@@ -3035,11 +3035,11 @@
     {
       "rank": 17,
       "address": "rw7m3CtVHwGSdhFjV4MyJozmZJv3DYQnsA",
-      "xrp": 578218559,
-      "spendableXrp": 578218559,
+      "xrp": 578288287,
+      "spendableXrp": 578288287,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.5783,
+      "pctOfSupply": 0.5784,
       "domain": null,
       "label": {
         "name": "bitbank",
@@ -3447,8 +3447,8 @@
     {
       "rank": 40,
       "address": "rKNwXQh9GMjaU8uTqKLECsqyib47g5dMvo",
-      "xrp": 338941987,
-      "spendableXrp": 338941987,
+      "xrp": 338928415,
+      "spendableXrp": 338928415,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.339,
@@ -3467,8 +3467,8 @@
     {
       "rank": 41,
       "address": "rB1kVfLSxpXCw7sLCBcm5LFZYzkS6xmwSK",
-      "xrp": 335623857,
-      "spendableXrp": 335623857,
+      "xrp": 335668564,
+      "spendableXrp": 335668564,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.3357,
@@ -3571,11 +3571,11 @@
     {
       "rank": 47,
       "address": "rstryhbE73v18SnJ3R8j1FSNYFWCSdELEd",
-      "xrp": 252485380,
-      "spendableXrp": 252485380,
+      "xrp": 252526325,
+      "spendableXrp": 252526325,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.2525,
+      "pctOfSupply": 0.2526,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -3607,11 +3607,11 @@
     {
       "rank": 50,
       "address": "rJE96gv7iVJ3i3kuMydn4c2bCMasAoZb56",
-      "xrp": 201757294,
-      "spendableXrp": 201757294,
+      "xrp": 202603421,
+      "spendableXrp": 202603421,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.2018,
+      "pctOfSupply": 0.2026,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -3759,11 +3759,11 @@
     {
       "rank": 58,
       "address": "rsyDbFZwxUqXEzwknqzCvYxk2davoQCUDC",
-      "xrp": 190790843,
-      "spendableXrp": 190790843,
+      "xrp": 191122465,
+      "spendableXrp": 191122465,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.1908,
+      "pctOfSupply": 0.1912,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -3771,11 +3771,11 @@
     {
       "rank": 59,
       "address": "rpLru1mHkBEgmE6zw2gXP2HcSyHg3hCt69",
-      "xrp": 181237062,
-      "spendableXrp": 181237062,
+      "xrp": 181167943,
+      "spendableXrp": 181167943,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.1813,
+      "pctOfSupply": 0.1812,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -3935,11 +3935,11 @@
     {
       "rank": 72,
       "address": "rfkXSaCZKTg1EZzec2rLDyrWHxRVJdtVXj",
-      "xrp": 145258915,
-      "spendableXrp": 15258915,
+      "xrp": 145396042,
+      "spendableXrp": 15396042,
       "escrowedXrp": 130000000,
       "escrows": 1,
-      "pctOfSupply": 0.1453,
+      "pctOfSupply": 0.1454,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -4086,24 +4086,24 @@
     },
     {
       "rank": 84,
-      "address": "rN3t4Epm69GXM1Bx42Ne1opfai7eUvmopY",
-      "xrp": 111660500,
-      "spendableXrp": 111660500,
+      "address": "rfumbc2NDjHaDCpgfJRLSafRJNKi6CuwVH",
+      "xrp": 113523386,
+      "spendableXrp": 113523386,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.1117,
+      "pctOfSupply": 0.1135,
       "domain": null,
       "label": null,
       "labelDropped": null
     },
     {
       "rank": 85,
-      "address": "rfumbc2NDjHaDCpgfJRLSafRJNKi6CuwVH",
-      "xrp": 110343767,
-      "spendableXrp": 110343767,
+      "address": "rN3t4Epm69GXM1Bx42Ne1opfai7eUvmopY",
+      "xrp": 111660500,
+      "spendableXrp": 111660500,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.1104,
+      "pctOfSupply": 0.1117,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -4147,11 +4147,11 @@
     {
       "rank": 89,
       "address": "rKFpP1JCf3KQd5tst7DhYmTzgCrC72GXeV",
-      "xrp": 107248450,
-      "spendableXrp": 107248450,
+      "xrp": 107583214,
+      "spendableXrp": 107583214,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.1073,
+      "pctOfSupply": 0.1076,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -4807,8 +4807,8 @@
     {
       "rank": 144,
       "address": "rpNF4938Y8zCrqFP2owDHjMUdpAxMs49JD",
-      "xrp": 96964979,
-      "spendableXrp": 96964979,
+      "xrp": 96982336,
+      "spendableXrp": 96982336,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.097,
@@ -4975,11 +4975,11 @@
     {
       "rank": 158,
       "address": "rnJrjec2vrTJAAQUTMTjj7U6xdXrk9N4mT",
-      "xrp": 85473485,
-      "spendableXrp": 85473485,
+      "xrp": 86152063,
+      "spendableXrp": 86152063,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.0855,
+      "pctOfSupply": 0.0862,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -5011,11 +5011,11 @@
     {
       "rank": 161,
       "address": "rpVu7CQHTGqWDvBzm3TB2drmZBmh6jGNz4",
-      "xrp": 77275401,
-      "spendableXrp": 77275401,
+      "xrp": 77751947,
+      "spendableXrp": 77751947,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.0773,
+      "pctOfSupply": 0.0778,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -5034,24 +5034,24 @@
     },
     {
       "rank": 163,
-      "address": "r4wf7enWPxyHtbizyV7ZHiZi5XgwHh4Rzn",
-      "xrp": 75648447,
-      "spendableXrp": 75648447,
-      "escrowedXrp": 0,
-      "escrows": 0,
-      "pctOfSupply": 0.0757,
-      "domain": null,
-      "label": null,
-      "labelDropped": null
-    },
-    {
-      "rank": 164,
       "address": "rnaiDK2aDkDCCoRk3n9oyzbrtBcGPdHL2t",
       "xrp": 75315361,
       "spendableXrp": 75315361,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0753,
+      "domain": null,
+      "label": null,
+      "labelDropped": null
+    },
+    {
+      "rank": 164,
+      "address": "r4wf7enWPxyHtbizyV7ZHiZi5XgwHh4Rzn",
+      "xrp": 70594447,
+      "spendableXrp": 70594447,
+      "escrowedXrp": 0,
+      "escrows": 0,
+      "pctOfSupply": 0.0706,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -5179,8 +5179,8 @@
     {
       "rank": 175,
       "address": "rL8db2YDnYvCrrJmi5wjuwLRBF5fC7n9VD",
-      "xrp": 61146698,
-      "spendableXrp": 61146698,
+      "xrp": 61146695,
+      "spendableXrp": 61146695,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0612,
@@ -5251,11 +5251,11 @@
     {
       "rank": 181,
       "address": "rwSY8Fwq6PKKDUtjScSi7ZVap3BJHi6oRs",
-      "xrp": 57590205,
-      "spendableXrp": 57590205,
+      "xrp": 57694065,
+      "spendableXrp": 57694065,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.0576,
+      "pctOfSupply": 0.0577,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -5274,18 +5274,6 @@
     },
     {
       "rank": 183,
-      "address": "rhDTe4SW6Tg4g3uWy66xJUuitsNYaRGgHZ",
-      "xrp": 56821139,
-      "spendableXrp": 56821139,
-      "escrowedXrp": 0,
-      "escrows": 0,
-      "pctOfSupply": 0.0568,
-      "domain": null,
-      "label": null,
-      "labelDropped": null
-    },
-    {
-      "rank": 184,
       "address": "rhGtj7Sncif8uo4oZgY44TUBU3Yaske6C5",
       "xrp": 56500015,
       "spendableXrp": 56500015,
@@ -5297,7 +5285,7 @@
       "labelDropped": null
     },
     {
-      "rank": 185,
+      "rank": 184,
       "address": "r3xgZFifiDcpqUi8AWiiuuSvfbJHmAksfq",
       "xrp": 56382912,
       "spendableXrp": 56382912,
@@ -5309,10 +5297,22 @@
       "labelDropped": null
     },
     {
+      "rank": 185,
+      "address": "rhDTe4SW6Tg4g3uWy66xJUuitsNYaRGgHZ",
+      "xrp": 55569058,
+      "spendableXrp": 55569058,
+      "escrowedXrp": 0,
+      "escrows": 0,
+      "pctOfSupply": 0.0556,
+      "domain": null,
+      "label": null,
+      "labelDropped": null
+    },
+    {
       "rank": 186,
       "address": "rJPpUyVkDif8mLEYd6gDLcyT8WNWwCrexY",
-      "xrp": 55315155,
-      "spendableXrp": 55315155,
+      "xrp": 55315101,
+      "spendableXrp": 55315101,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0553,
@@ -5799,11 +5799,11 @@
     {
       "rank": 226,
       "address": "rMCVBYFYtVJy6F4gUSd7RrM8GXApM6MNDN",
-      "xrp": 45243218,
-      "spendableXrp": 45243218,
+      "xrp": 45351173,
+      "spendableXrp": 45351173,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.0452,
+      "pctOfSupply": 0.0454,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -5907,8 +5907,8 @@
     {
       "rank": 235,
       "address": "rwh2r5ESARRSymmKhxhaXb8Eae7aTWvYwc",
-      "xrp": 43207088,
-      "spendableXrp": 43207088,
+      "xrp": 43217945,
+      "spendableXrp": 43217945,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0432,
@@ -6194,18 +6194,6 @@
     },
     {
       "rank": 259,
-      "address": "r9nsQj5fGr1TcDpCGqntaVWYqt53qS7mSN",
-      "xrp": 35675804,
-      "spendableXrp": 35675804,
-      "escrowedXrp": 0,
-      "escrows": 0,
-      "pctOfSupply": 0.0357,
-      "domain": null,
-      "label": null,
-      "labelDropped": null
-    },
-    {
-      "rank": 260,
       "address": "rJnv7NpK1vn5joLDsMBwJaTeF4Pgiaf88Q",
       "xrp": 35545302,
       "spendableXrp": 35545302,
@@ -6217,7 +6205,7 @@
       "labelDropped": null
     },
     {
-      "rank": 261,
+      "rank": 260,
       "address": "r9gWwyN8pdqHWDaunfP7aCPdaJXmeyYA7w",
       "xrp": 35464849,
       "spendableXrp": 35464849,
@@ -6229,7 +6217,7 @@
       "labelDropped": null
     },
     {
-      "rank": 262,
+      "rank": 261,
       "address": "rNqw8PsdZz9JVSRJSY4ffLHFt6DNaw29nE",
       "xrp": 35138837,
       "spendableXrp": 35138837,
@@ -6241,7 +6229,7 @@
       "labelDropped": null
     },
     {
-      "rank": 263,
+      "rank": 262,
       "address": "rLGi47ByYrkTvRyXrsnrnG2pQQuQJt2xUr",
       "xrp": 35000011,
       "spendableXrp": 35000011,
@@ -6253,7 +6241,7 @@
       "labelDropped": null
     },
     {
-      "rank": 264,
+      "rank": 263,
       "address": "rJNivno2XKCt4gCGw7jcAHbhkDebGXueYr",
       "xrp": 34849350,
       "spendableXrp": 34849350,
@@ -6265,7 +6253,7 @@
       "labelDropped": null
     },
     {
-      "rank": 265,
+      "rank": 264,
       "address": "rs2bjBQYGjUkn2XBojZtyB1gPzdPQgDuun",
       "xrp": 33875340,
       "spendableXrp": 33875340,
@@ -6277,7 +6265,7 @@
       "labelDropped": null
     },
     {
-      "rank": 266,
+      "rank": 265,
       "address": "rUtk1B4eVGBa7Xp8wTb7NVvwoEb2yXXbD3",
       "xrp": 33699990,
       "spendableXrp": 33699990,
@@ -6289,13 +6277,25 @@
       "labelDropped": null
     },
     {
-      "rank": 267,
+      "rank": 266,
       "address": "rD1mtG62xhTMHrwaC1q9NbQX3CtvoTFw9o",
       "xrp": 33695056,
       "spendableXrp": 33695056,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0337,
+      "domain": null,
+      "label": null,
+      "labelDropped": null
+    },
+    {
+      "rank": 267,
+      "address": "r9nsQj5fGr1TcDpCGqntaVWYqt53qS7mSN",
+      "xrp": 33615091,
+      "spendableXrp": 33615091,
+      "escrowedXrp": 0,
+      "escrows": 0,
+      "pctOfSupply": 0.0336,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -6434,18 +6434,6 @@
     },
     {
       "rank": 279,
-      "address": "rUVtjZ5Kg4TJ4osZCJooq3hunjuACtNx4W",
-      "xrp": 29617250,
-      "spendableXrp": 29617250,
-      "escrowedXrp": 0,
-      "escrows": 0,
-      "pctOfSupply": 0.0296,
-      "domain": null,
-      "label": null,
-      "labelDropped": null
-    },
-    {
-      "rank": 280,
       "address": "rsPz2Sp4kURuuqoory5JZvGnULd5bkFKGm",
       "xrp": 29477560,
       "spendableXrp": 29477560,
@@ -6457,7 +6445,7 @@
       "labelDropped": null
     },
     {
-      "rank": 281,
+      "rank": 280,
       "address": "rp8Ygdyi2u7DZuMbchpFKBpsgSeg4LXDFQ",
       "xrp": 29252134,
       "spendableXrp": 29252134,
@@ -6469,7 +6457,7 @@
       "labelDropped": null
     },
     {
-      "rank": 282,
+      "rank": 281,
       "address": "rU5NDVnQ6nHBvD33en6HjWipY67PJ7hcXG",
       "xrp": 29125922,
       "spendableXrp": 29125922,
@@ -6481,7 +6469,7 @@
       "labelDropped": null
     },
     {
-      "rank": 283,
+      "rank": 282,
       "address": "rMLkooqqwYqotG79PxsfKTPaYz7v1fUzwy",
       "xrp": 29122809,
       "spendableXrp": 29122809,
@@ -6493,7 +6481,7 @@
       "labelDropped": null
     },
     {
-      "rank": 284,
+      "rank": 283,
       "address": "rfT7D5hxnLu2bkN9Wv9hQKKprWeXa7mn9p",
       "xrp": 28855685,
       "spendableXrp": 28855685,
@@ -6505,7 +6493,7 @@
       "labelDropped": null
     },
     {
-      "rank": 285,
+      "rank": 284,
       "address": "rpTkick8mgXh63Vx8ERif92CTLxE6PrK5k",
       "xrp": 28750052,
       "spendableXrp": 28750052,
@@ -6517,7 +6505,7 @@
       "labelDropped": null
     },
     {
-      "rank": 286,
+      "rank": 285,
       "address": "rBZ2EUPTFNRQTtAdm583MxKWwQmHKcRwUR",
       "xrp": 28750050,
       "spendableXrp": 28750050,
@@ -6529,7 +6517,7 @@
       "labelDropped": null
     },
     {
-      "rank": 287,
+      "rank": 286,
       "address": "rLBS3ZQG1MnLTXJESFD9Q4pAVnGrtU4VPP",
       "xrp": 28730808,
       "spendableXrp": 28730808,
@@ -6541,7 +6529,7 @@
       "labelDropped": null
     },
     {
-      "rank": 288,
+      "rank": 287,
       "address": "rGBd4yrHiDbKc2Yzo7fUFjWfFXmXXMeZqy",
       "xrp": 28007849,
       "spendableXrp": 28007849,
@@ -6553,7 +6541,7 @@
       "labelDropped": null
     },
     {
-      "rank": 289,
+      "rank": 288,
       "address": "r3Yg4mv2YyBkgdUvctgbnTYtYu3w69rVAS",
       "xrp": 27983800,
       "spendableXrp": 27983800,
@@ -6565,7 +6553,7 @@
       "labelDropped": null
     },
     {
-      "rank": 290,
+      "rank": 289,
       "address": "rf9HoxMbbc7esbskFxdvjpPgjVdtRb4Mru",
       "xrp": 27983800,
       "spendableXrp": 27983800,
@@ -6577,7 +6565,7 @@
       "labelDropped": null
     },
     {
-      "rank": 291,
+      "rank": 290,
       "address": "rntSEfdZsxinHymMJDTbxFfZcgwPLBtPb9",
       "xrp": 27983788,
       "spendableXrp": 27983788,
@@ -6589,10 +6577,10 @@
       "labelDropped": null
     },
     {
-      "rank": 292,
+      "rank": 291,
       "address": "rPvKH3CoiKnne5wAYphhsWgqAEMf1tRAE7",
-      "xrp": 27636150,
-      "spendableXrp": 27636150,
+      "xrp": 27632722,
+      "spendableXrp": 27632722,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0276,
@@ -6601,7 +6589,7 @@
       "labelDropped": null
     },
     {
-      "rank": 293,
+      "rank": 292,
       "address": "rHc1sXK1khFG72JMAH3W74rGVTakznNsBm",
       "xrp": 27551278,
       "spendableXrp": 27551278,
@@ -6613,10 +6601,22 @@
       "labelDropped": null
     },
     {
+      "rank": 293,
+      "address": "rUVtjZ5Kg4TJ4osZCJooq3hunjuACtNx4W",
+      "xrp": 27529951,
+      "spendableXrp": 27529951,
+      "escrowedXrp": 0,
+      "escrows": 0,
+      "pctOfSupply": 0.0275,
+      "domain": null,
+      "label": null,
+      "labelDropped": null
+    },
+    {
       "rank": 294,
       "address": "rUWUJ2F3aZknSd8PVutoMnxowMK792maTD",
-      "xrp": 27106653,
-      "spendableXrp": 27106653,
+      "xrp": 27098560,
+      "spendableXrp": 27098560,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0271,
@@ -6927,8 +6927,8 @@
     {
       "rank": 320,
       "address": "rsbfd5ZYWqy6XXf6hndPbRjDAzfmWc1CeQ",
-      "xrp": 23072418,
-      "spendableXrp": 23072418,
+      "xrp": 23118735,
+      "spendableXrp": 23118735,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0231,
@@ -7047,11 +7047,11 @@
     {
       "rank": 330,
       "address": "r9XEBjPDV7wwHEUNHhSwVLmgKB16gXBNvB",
-      "xrp": 21752284,
-      "spendableXrp": 21752284,
+      "xrp": 21738365,
+      "spendableXrp": 21738365,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.0218,
+      "pctOfSupply": 0.0217,
       "domain": null,
       "label": null,
       "labelDropped": null
@@ -7527,8 +7527,8 @@
     {
       "rank": 370,
       "address": "rJnUXy7x3RW58Kien2eFtZEY2Pa3HBvpQ2",
-      "xrp": 18547800,
-      "spendableXrp": 18547800,
+      "xrp": 18548624,
+      "spendableXrp": 18548624,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0186,
@@ -7658,21 +7658,21 @@
     },
     {
       "rank": 381,
-      "address": "rBNCyNEwpaEbGP9nqkQeYcvwYAwwKkRzTR",
-      "xrp": 17734951,
-      "spendableXrp": 17734951,
+      "address": "rUHDGGUSVPS6HcGrr5r67EQ4LTC4Kis3HR",
+      "xrp": 17643306,
+      "spendableXrp": 17643306,
       "escrowedXrp": 0,
       "escrows": 0,
-      "pctOfSupply": 0.0177,
+      "pctOfSupply": 0.0176,
       "domain": null,
       "label": null,
       "labelDropped": null
     },
     {
       "rank": 382,
-      "address": "rUHDGGUSVPS6HcGrr5r67EQ4LTC4Kis3HR",
-      "xrp": 17643306,
-      "spendableXrp": 17643306,
+      "address": "rBNCyNEwpaEbGP9nqkQeYcvwYAwwKkRzTR",
+      "xrp": 17634951,
+      "spendableXrp": 17634951,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0176,
@@ -8463,8 +8463,8 @@
     {
       "rank": 448,
       "address": "rPBMDP7CGiKzMvPx6SsCGgeDsrsUyv1K1b",
-      "xrp": 15069268,
-      "spendableXrp": 15069268,
+      "xrp": 15068047,
+      "spendableXrp": 15068047,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0151,
@@ -8619,8 +8619,8 @@
     {
       "rank": 461,
       "address": "rUcPodpLjJpsKrJAm982t7VK6dXNXyGM3g",
-      "xrp": 14150409,
-      "spendableXrp": 14150409,
+      "xrp": 14150423,
+      "spendableXrp": 14150423,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0142,
@@ -8679,8 +8679,8 @@
     {
       "rank": 466,
       "address": "raY6iQwV9WBDJtMtfRuA2rwFxj6CMRQCdQ",
-      "xrp": 13692142,
-      "spendableXrp": 13692142,
+      "xrp": 13712313,
+      "spendableXrp": 13712313,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0137,
@@ -8715,8 +8715,8 @@
     {
       "rank": 469,
       "address": "rwBkBmv1RbgsWLXhWM8uEoVwY974iWshv4",
-      "xrp": 13248763,
-      "spendableXrp": 13248763,
+      "xrp": 13283865,
+      "spendableXrp": 13283865,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0133,
@@ -8774,6 +8774,18 @@
     },
     {
       "rank": 474,
+      "address": "rBPzKpfEh6Pv9qjh6gt9E66BL8UVbcZxHP",
+      "xrp": 12937768,
+      "spendableXrp": 12937768,
+      "escrowedXrp": 0,
+      "escrows": 0,
+      "pctOfSupply": 0.0129,
+      "domain": null,
+      "label": null,
+      "labelDropped": null
+    },
+    {
+      "rank": 475,
       "address": "rKpLnRJGm9JgayQkHSoM3suSbDrXfSUMZR",
       "xrp": 12934602,
       "spendableXrp": 12934602,
@@ -8785,7 +8797,7 @@
       "labelDropped": null
     },
     {
-      "rank": 475,
+      "rank": 476,
       "address": "rfMEHmGqgKsVhNv4MMiGFLUrnhgqokGUGb",
       "xrp": 12828537,
       "spendableXrp": 12828537,
@@ -8797,22 +8809,10 @@
       "labelDropped": null
     },
     {
-      "rank": 476,
+      "rank": 477,
       "address": "ruxrSZWzbxUJ8hdHkkp4nPLpMYPdjeWkj",
       "xrp": 12742550,
       "spendableXrp": 12742550,
-      "escrowedXrp": 0,
-      "escrows": 0,
-      "pctOfSupply": 0.0127,
-      "domain": null,
-      "label": null,
-      "labelDropped": null
-    },
-    {
-      "rank": 477,
-      "address": "rBPzKpfEh6Pv9qjh6gt9E66BL8UVbcZxHP",
-      "xrp": 12714815,
-      "spendableXrp": 12714815,
       "escrowedXrp": 0,
       "escrows": 0,
       "pctOfSupply": 0.0127,
@@ -9100,11 +9100,11 @@
   "topLabelled": 44,
   "topWithEscrow": 9,
   "concentration": {
-    "top100Xrp": 62411351548,
-    "top100PctOfXrp": 62.42,
+    "top100Xrp": 62416253496,
+    "top100PctOfXrp": 62.43,
     "exchangeAccounts": 21,
-    "exchangeXrp": 12031569358,
-    "exExchangeXrp": 50379782190,
+    "exchangeXrp": 12031625514,
+    "exExchangeXrp": 50384627982,
     "exExchangePctOfXrp": 50.39,
     "rippleAccounts": 10,
     "rippleXrp": 32122954437,
@@ -9114,7 +9114,7 @@
     "founderXrp": 3732688388,
     "founderPctOfXrp": 3.73,
     "residualAccounts": 57,
-    "residualXrp": 14524139365,
+    "residualXrp": 14528985157,
     "residualPctOfXrp": 14.53,
     "largestIndividual": {
       "rank": 30,
@@ -9126,9 +9126,9 @@
     "labelledAccounts": 43,
     "basis": "Shares are of all XRP in funded accounts, spendable and escrowed together. An exchange wallet holds balances for many customers, so excluding those is the closer read on how concentrated ownership is."
   },
-  "xrpUsd": 0.789034,
+  "xrpUsd": 0.769129,
   "xrpUsdSource": "Flare FTSOv2 XRP/USD oracle",
-  "xrpKrw": 1071,
+  "xrpKrw": 1041,
   "xrpKrwSource": "Upbit KRW-XRP",
   "yieldComparison": {
     "receiptTokenHolders": 12691,
@@ -10766,15 +10766,15 @@
     },
     {
       "d": "2026-12-20",
-      "accounts": 8450671,
-      "xrpHeld": 99985424477,
+      "accounts": 8452233,
+      "xrpHeld": 99985424093,
       "tiers": {
         "1": 42954,
         "5": 7203,
         "10": 2054,
         "25": 100,
         "50": 20,
-        "0.01": 3544051,
+        "0.01": 3552221,
         "0.1": 265766
       }
     }
